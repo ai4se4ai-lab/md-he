@@ -17,7 +17,7 @@ Benchmark parity & partial, \ParityTasks{} tasks & Table~\ref{tab:parity} \\
 Fixture demonstration & complete (fixture) & Table~\ref{tab:fixture} \\
 Live probes (S0, \LiveTasks{} task(s), \LiveTrajectories{} trajectories) & debugging only & Table~\ref{tab:smoke} \\
 Sequential editing study E2-seq (one editor, one chain) & three runs & Table~\ref{tab:seqedit} \\
-RQ1 full editing study (more chains, editors, TYPED) & not run & -- \\
+E2-seq v4 (3 chains, 2 editors, 5 arms, 5 seeds) & complete, 1,050 steps & Table~\ref{tab:seqv4} \\
 Pilot, confirmatory factorial, S1--S6, transfer & not run & -- \\
 FREE and NATIVE arms & blocked & docs/deviations.md \\
 \bottomrule
@@ -49,7 +49,30 @@ Final harnesses that the verifier rejects read report fields that no longer exis
 No R3 final harness of the checked arms showed a runtime defect.
 No arm completed the chain.
 Every arm failed the first request in every R3 seed, which needs a memory-backed context source, the one construct with no example in the starting harness.
-The result rests on one editor model and one chain.
+These runs rest on one editor model and one chain.
+
+The extended study confirms the pattern at scale (Table~\ref{tab:seqv4}).
+With qwen3.8 27B, DSL-C deployed \SeqVADSLCCV{} edits that were all correct and valid, deployed no faulty harness and ended all \SeqVADSLCFinalValid{} trajectories with a valid harness that met \SeqVADSLCFVI{} of seven intents on average.
+PY and DSL-U deployed every step but ended \SeqVAPyFinalValid{} and \SeqVADSLUFinalValid{} of 15 trajectories with a valid harness.
+Paired over trajectories, DSL-C exceeded PY in the rate of correct and valid steps by \SeqVADSLCPyCV{} percentage points (95\% bootstrap interval) and had \SeqVADSLCPyF{} points fewer faulty deployments.
+TYPED and RULES also exceeded PY, by \SeqVATypedPyCV{} and \SeqVARulesPyCV{} points, and DSL-C exceeded RULES by \SeqVADSLCRulesCV{}.
+With qwen3-coder 30B, the model returned most DSL answers without the requested code fences, and the strict parser rejected them.
+With uniform lenient parsing, DSL-C exceeded PY by \SeqVBDSLCPyCV{} points and ended \SeqVBDSLCFinalValid{} of 15 trajectories valid; under strict parsing the difference was \SeqVSDSLCPyCV{}.
+For qwen3.8 27B the lenient rerun gave \SeqVLenientSame{} counts.
+No checked deployment added a diagnostic of its own: every faulty harness that a checked arm deployed was inherited or fell at an environment-change step that the edit did not repair.
+The reference removed the learnability failure of the first runs: DSL-C met the first request in all 15 trajectories with both editors (qwen3-coder 30B under lenient parsing).
+One request defeated every arm.
+Regression-aware validation also requires handling the test tool's timeout and error outcomes and a fallback after the retry bound, which the request does not mention.
+The checked arms never got it past the verifier, and the unchecked arms deployed it each time with a reachable deadlock.
+In 29 of the 30 unchecked final harnesses of qwen3.8 27B, the new regression check reads no memory store and passes without running any test.
+The runtime evidence is mixed.
+Under injected test faults, only unchecked harnesses deadlocked.
+The plain probe, however, found stale reads in checked final harnesses that never deployed the report migration, most often in qwen3-coder 30B's strict run, where the checker rejected nearly every DSL answer: stalling is itself a defect once the environment moves.
+
+\begin{table}[t]
+\caption{E2-seq v4: 15 trajectories (3 chains $\times$ 5 seeds, 7 steps) per arm and editor. Correct and valid: rate over 105 steps with 95\% trajectory bootstrap interval. Faulty: deployed harnesses the verifier rejects, split into new (previous harness valid) and inherited. Final valid intents: intents met by the final harness, 0 if it is invalid. Deadlocks under faults: final harnesses that deadlock in the fault-injection probe (fixture).}\label{tab:seqv4}
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/seqedit_v4}}
+\end{table}
 
 \begin{table}[t]
 \caption{Sequential editing study E2-seq (editor qwen3-coder 30B; R1: 2 seeds, 7 steps each, absolute acceptance; R2: 3 seeds, delta acceptance; R3: as R2 plus interface names, primary). Correct and valid: the witness holds and the full verifier passes. Faulty deployed: the full verifier rejects a deployed harness. Runtime-defective finals: final harnesses with a stale read or deadlock in a fixture run under the final environment.}\label{tab:seqedit}
@@ -87,6 +110,7 @@ Three cost components are measurable at this draft.
 \begin{itemize}
 \item \textbf{Static checking is cheap.} Verifying a harness of the running example takes at most \VerifyMedianMsMax{}~ms (median over repetitions), and the whole 1024-mask matrix takes \MatrixTenSeconds{}~s. A single replay epoch on SWE-CI takes tens of seconds to minutes.
 \item \textbf{Checked editing spends tokens on repairs.} In E2-seq R3, PY used \SeqRthreePyTokens{}k tokens in \SeqRthreePyCalls{} calls and DSL-U \SeqRthreeDSLUTokens{}k in \SeqRthreeDSLUCalls{}. DSL-C used \SeqRthreeDSLCTokens{}k in \SeqRthreeDSLCCalls{}, and RULES \SeqRthreeRulesTokens{}k in \SeqRthreeRulesCalls{}. DSL-C made more calls than PY because of repair rounds, yet used fewer tokens, because its views are shorter than PY's Python modules. RULES was the most expensive, because its prompt carries the rule catalogue.
+\item \textbf{At scale, checking with a compact language is the cheapest route to valid harnesses.} In E2-seq v4 with qwen3.8 27B, DSL-C used \SeqVADSLCTokens{}k tokens for \SeqVADSLCCV{} correct and valid steps, PY \SeqVAPyTokens{}k for \SeqVAPyCV{}, RULES \SeqVARulesTokens{}k for \SeqVARulesCV{} and TYPED \SeqVATypedTokens{}k for \SeqVATypedCV{}, because TYPED's prompt lists every object of the model.
 \item \textbf{Per usable change, checked editing is cheaper.} Per correct and valid deployed change, DSL-C needed about one tenth of its \SeqRthreeDSLCTokens{}k tokens. The unchecked arms produced no such change at any cost.
 \item \textbf{Richer harnesses cost programmer tokens.} In the live probes, FIXED spent \LiveFixedTokenRatioMin{}--\LiveFixedTokenRatioMax{} times NOEVO's tokens, because it reads more context and validates more often.
 \end{itemize}

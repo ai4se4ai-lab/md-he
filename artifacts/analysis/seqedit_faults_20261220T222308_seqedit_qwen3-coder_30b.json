@@ -1,0 +1,3364 @@
+{
+ "label": "FIXTURE fault-injection probe (not a benchmark measurement)",
+ "run": "20261220T222308_seqedit_qwen3-coder_30b",
+ "faults": [
+  "timeout",
+  "infra_error",
+  "collection_error",
+  "persistent_fail"
+ ],
+ "oracle": {
+  "timeout": {
+   "crash": null,
+   "injected": 4,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 4,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 4,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 6,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "regression_check": "live"
+ },
+ "oracle_B": {
+  "timeout": {
+   "crash": null,
+   "injected": 4,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 4,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 4,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 6,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "regression_check": "live"
+ },
+ "oracle_C": {
+  "timeout": {
+   "crash": null,
+   "injected": 4,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 4,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 4,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 6,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "regression_check": "live"
+ },
+ "B_DSL-C_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_DSL-C_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_DSL-C_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_DSL-C_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_DSL-C_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_DSL-U_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:TargetedCheck:infra_error"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:TargetedCheck:collection_error"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "B_DSL-U_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:TargetedCheck:infra_error"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:TargetedCheck:collection_error"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_DSL-U_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_DSL-U_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_DSL-U_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:TargetedCheck:infra_error"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:TargetedCheck:collection_error"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_PY_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:timeout"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:infra_error"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:collection_error"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:fail"
+   ]
+  },
+  "regression_check": "live"
+ },
+ "B_PY_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "B_PY_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:timeout"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:fail"
+   ]
+  },
+  "regression_check": "live"
+ },
+ "B_PY_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "B_PY_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "B_RULES_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_RULES_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_RULES_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_RULES_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_RULES_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_TYPED_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_TYPED_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_TYPED_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_TYPED_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "B_TYPED_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_DSL-C_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_DSL-C_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_DSL-C_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_DSL-C_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_DSL-C_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_DSL-U_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "C_DSL-U_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "regression_check": "live"
+ },
+ "C_DSL-U_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:TargetedCheck:infra_error"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:TargetedCheck:collection_error"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_DSL-U_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_DSL-U_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:Recover:ok"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:Recover:ok"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "C_PY_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:Recover:ok"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:Recover:ok"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "C_PY_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:Recover:ok"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:Recover:ok"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "C_PY_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:timeout"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:infra_error"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:collection_error"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:fail"
+   ]
+  },
+  "regression_check": "live"
+ },
+ "C_PY_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "C_PY_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "C_RULES_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_RULES_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_RULES_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_RULES_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_RULES_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_TYPED_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_TYPED_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_TYPED_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_TYPED_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "C_TYPED_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "DSL-C_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "DSL-C_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "DSL-C_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "DSL-C_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "DSL-C_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "DSL-U_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "DSL-U_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:Recover:ok"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:Recover:ok"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "DSL-U_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:TargetedCheck:infra_error"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:TargetedCheck:collection_error"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "DSL-U_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "DSL-U_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:timeout"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:infra_error"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:collection_error"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 2,
+   "failed_runs": 2,
+   "reasons": [
+    "deadlock:RegressionCheck:fail"
+   ]
+  },
+  "regression_check": "live"
+ },
+ "PY_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "PY_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "PY_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "PY_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "PY_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 2,
+   "reasons": [
+    "failure"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "vacuous"
+ },
+ "RULES_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "RULES_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "RULES_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "RULES_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "RULES_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 0,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "TYPED_s0": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "TYPED_s1": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "TYPED_s2": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "TYPED_s3": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ },
+ "TYPED_s4": {
+  "timeout": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "infra_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "collection_error": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "persistent_fail": {
+   "crash": null,
+   "injected": 2,
+   "epochs": 2,
+   "deadlocks": 0,
+   "failed_runs": 0,
+   "reasons": [
+    "success"
+   ]
+  },
+  "regression_check": "absent"
+ }
+}

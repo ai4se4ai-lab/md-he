@@ -324,8 +324,28 @@ _BLOCK = re.compile(r"```[^\n]*\n(.*?)```", re.S)
 _VIEWLINE = re.compile(r"^\s*#?\s*VIEW:\s*(Behaviour|Information|Capability|Operations)\s*$", re.M)
 
 
+# D19: also accept unfenced answers made of `# VIEW: <name>` sections (format leniency, identical for all text arms).
+LENIENT_VIEWS = True
+
+
 def _parse_views(text: str) -> dict[str, str]:
-    """Fenced blocks labelled by a `# VIEW: <name>` line inside the block or just before it."""
+    """Fenced blocks labelled by a `# VIEW: <name>` line inside the block or just before it.
+
+    With LENIENT_VIEWS, an answer without any labelled fenced block is split at its `# VIEW:` lines instead.
+    """
+    out = _parse_fenced_views(text)
+    if out or not LENIENT_VIEWS:
+        return out
+    heads = list(_VIEWLINE.finditer(text))
+    for i, h in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(text)
+        body = re.sub(r"^\s*```[^\n]*$", "", text[h.end():end], flags=re.M).strip()
+        if body:
+            out[h.group(1)] = body + "\n"
+    return out
+
+
+def _parse_fenced_views(text: str) -> dict[str, str]:
     out, prev_end = {}, 0
     for mb in _BLOCK.finditer(text):
         body = mb.group(1)
@@ -479,7 +499,8 @@ def run_seqedit(out: Path, provider, seeds=(0, 1), arms=ARMS, temperature: float
     out.mkdir(parents=True, exist_ok=True)
     (out / "design.json").write_text(json.dumps({"chains": {c: CHAINS[c] for c in chains}, "arms": list(arms),
                                                  "seeds": list(seeds), "temperature": temperature, "editor": editor,
-                                                 "ref_on": REF_ON, "spec_on": SPEC_ON}, indent=2))
+                                                 "ref_on": REF_ON, "spec_on": SPEC_ON,
+                                                 "lenient_views": LENIENT_VIEWS}, indent=2))
     for chain_id in chains:
         chain = CHAINS[chain_id]
         oracle = oracle_chain(chain, lib)

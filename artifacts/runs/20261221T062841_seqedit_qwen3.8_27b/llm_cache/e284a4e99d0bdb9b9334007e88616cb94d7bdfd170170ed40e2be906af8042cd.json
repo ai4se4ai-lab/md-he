@@ -1,0 +1,1 @@
+{"text": "[\n  {\"op\": \"set\", \"id\": \"ContextPolicy:LocalizeCtx\", \"attr\": \"tokenLimit\", \"value\": 5000},\n  {\"op\": \"set\", \"id\": \"ContextSource:LocalizeCtx.files\", \"attr\": \"priority\", \"value\": 5}\n]", "input_tokens": 9446, "output_tokens": 71, "model": "qwen3.8:27b"}

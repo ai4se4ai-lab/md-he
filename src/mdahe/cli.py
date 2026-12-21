@@ -136,6 +136,9 @@ def cmd_seqedit(a) -> int:
     from .experiments.seqedit import ARMS, run_seqedit
     from .providers.base import CachingProvider, OllamaProvider
     d = _new_run_dir("seqedit", a.model.replace(":", "_").replace("/", "_"))
+    if a.reuse_cache:  # identical requests replay the recorded completion (D10 common random numbers)
+        import shutil
+        shutil.copytree(Path(a.reuse_cache), d / "llm_cache", dirs_exist_ok=True)
     prov = CachingProvider(OllamaProvider(a.model, num_ctx=32768), d / "llm_cache")
     res = run_seqedit(d, prov, seeds=tuple(range(a.seeds)), arms=a.arms or ARMS, temperature=a.temperature,
                       chains=tuple(a.chains), editor=a.model)
@@ -197,7 +200,7 @@ def main(argv=None) -> int:
     b.add_argument("--tasks", nargs="*")
     b.add_argument("--download", action="store_true")
     r = sub.add_parser("run")
-    r.add_argument("--profile", required=True, choices=["smoke", "pilot", "confirmatory", "extended", "exhaustive"])
+    r.add_argument("--profile", required=True, choices=["smoke", "pilot", "confirmatory", "extended", "sequence", "exhaustive"])
     r.add_argument("--resume", action="store_true")
     r.add_argument("--models", nargs="*")
     r.add_argument("--tasks", nargs="*")
@@ -215,6 +218,7 @@ def main(argv=None) -> int:
     se.add_argument("--arms", nargs="*")
     se.add_argument("--temperature", type=float, default=0.0)
     se.add_argument("--chains", nargs="*", default=["A"], choices=["A", "B", "C"])
+    se.add_argument("--reuse-cache", help="llm_cache directory of an earlier run with the same model")
     f = sub.add_parser("freeze")
     f.add_argument("--config", default=str(EXPERIMENTS_DIR / "study.yaml"))
     sub.add_parser("audit").add_argument("--all", action="store_true")

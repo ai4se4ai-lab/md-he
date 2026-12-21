@@ -1,0 +1,40 @@
+schema Report version 2 {
+  field failing_ids : List<TestId> at "failures[].test.id"
+  field messages : Text at "messages"
+}
+
+memory PassedTests scope trajectory key "test_id" retain 200 dedup update upsert schema Report version 2 writeOn [epoch_end]
+
+context LocalizeCtx limit 5000 rank priority truncate tail {
+  source req : requirement field "text" priority 3
+  source files : tool_output field "file_list" priority 5
+  source latest : report field "failing_ids" schema Report priority 2
+  source logs : report field "messages" schema Report
+}
+
+context PatchCtx limit 2500 rank priority truncate tail {
+  source req : requirement field "text" priority 4
+  source code : tool_output field "snippets" priority 3
+  source latest : report field "failing_ids" schema Report priority 2
+  source logs : report field "messages" schema Report priority 1
+  source feedback : tool_output field "apply_feedback" priority 8
+  source newly_lost : memory field "newly_lost" store PassedTests priority 10
+}
+
+prompt LocalizePrompt role "programmer" version 1 output FileList {
+  var requirement : Text from LocalizeCtx.req
+  var failures : List<TestId> optional from LocalizeCtx.latest
+  var files : List<Path> optional from LocalizeCtx.files
+  var logs : Text optional from LocalizeCtx.logs
+  text "You maintain a Python repository. Requirement:\n{{requirement}}\n\nCurrently failing tests:\n{{failures}}\n\nRepository files:\n{{files}}\n\nTest log excerpt:\n{{logs}}\n\nReturn JSON {\"files\": [relative source paths to edit, at most 3]}. Never list files under tests/."
+}
+
+prompt PatchPrompt role "programmer" version 1 output EditBlocks {
+  var requirement : Text from PatchCtx.req
+  var code : Text from PatchCtx.code
+  var failures : List<TestId> optional from PatchCtx.latest
+  var logs : Text optional from PatchCtx.logs
+  var feedback : Text optional from PatchCtx.feedback
+  var newly_lost : List<TestId> optional from PatchCtx.newly_lost
+  text "You maintain a Python repository. Implement the requirement with minimal edits.\nRequirement:\n{{requirement}}\n\nRelevant source:\n{{code}}\n\nCurrently failing tests:\n{{failures}}\n\nNewly lost tests:\n{{newly_lost}}\n\nTest log excerpt:\n{{logs}}\n\nPatcher feedback:\n{{feedback}}\n\nAnswer only with edit blocks of the form\nFILE: <path>\n<<<<<<< SEARCH\n<exact existing lines>\n=======\n<replacement lines>\n>>>>>>> REPLACE"
+}

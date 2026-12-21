@@ -13,7 +13,7 @@ models:
   programmer: qwen3-coder:30b
   alternates: [qwen3.8:27b, qwen2.5-coder:7b-instruct-q8_0]
 decoding: {temperature: 0.0, max_output_tokens: 2048, num_ctx: 16384}
-proposer: rule-based-v1           # frozen; same for every edit-capable arm
+proposer: rule-based-v2           # frozen; same for every edit-capable arm (v2: migrations first, D21)
 architect: deterministic-v1       # deviation D3 (docs/deviations.md)
 host_policy: {max_llm_calls: 40, max_tokens: 400000, max_tool_calls: 120, max_test_runs: 12, max_wall_seconds: 7200}
 primary_conditions: [S0, S5]

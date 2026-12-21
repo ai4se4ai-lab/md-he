@@ -49,6 +49,18 @@ All witnesses hold on an oracle chain built with the rule engine, and each is fa
 We count a deployed harness as faulty when the full verifier rejects it.
 Because the verifier is part of the approach, we also run every final harness for four epochs in the runtime interpreter on a fixture under the final environment and record stale reads and deadlocks.
 
+The extended study (E2-seq v4) removes the main limits of the first runs.
+It adds two chains that apply the same seven requests in other orders, while keeping the order of the environment changes, so some components must be added after a shift and follow the new environment from the start.
+The library composites alone fail in these orders, so the oracle chain reconciles each composite with the environment using library rules; on the first chain this changes nothing.
+A fifth arm, TYPED, writes typed graph operations checked by the full verifier.
+Every prompt includes a one-page reference: an unrelated example harness that uses every construct, rendered in the arm's own notation (the metamodel and example operations for TYPED; RULES keeps its rule catalogue).
+Every request ends with the same sentence asking the editor to keep earlier changes consistent with the current environment.
+Seeds change the order of views, objects and rule catalogue in the prompt.
+Two editor models, qwen3-coder 30B and qwen3.8 27B, each run three chains with five seeds and five arms, for 1,050 edit steps.
+We resample trajectories (chain and seed) with a percentile bootstrap ($B=10{,}000$) and pair arm contrasts by trajectory; three chains are too few to resample, so chain-level results are descriptive.
+After the first run, the view parser was made to accept answers without code fences, identically for all text arms, and both editors were rerun; the first runs remain the primary record.
+A fault-injection probe complements the runtime probe: the programmer's targeted test runs time out, fail to collect, report an infrastructure error or keep failing, and we record deadlocks.
+
 \subsection{Pairing and determinism}
 Paired contrasts require that two arms in the same state receive the same model output.
 Two observations from development runs showed that this does not hold by default.

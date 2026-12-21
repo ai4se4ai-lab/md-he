@@ -11,7 +11,7 @@ import json
 import sys
 from pathlib import Path
 
-ARMS = ["PY", "DSL-U", "DSL-C", "RULES"]
+ARMS = ["PY", "DSL-U", "DSL-C", "TYPED", "RULES"]
 
 
 def summarise_run(run: Path) -> dict:
@@ -21,11 +21,11 @@ def summarise_run(run: Path) -> dict:
         rs = [r for r in rows if r["arm"] == arm]
         if not rs:
             continue
-        seeds = sorted({r["seed"] for r in rs})
-        finals = [max((r for r in rs if r["seed"] == s), key=lambda r: r["step"]) for s in seeds]
+        trajs = sorted({(r.get("chain", "A"), r["seed"]) for r in rs})
+        finals = [max((r for r in rs if (r.get("chain", "A"), r["seed"]) == t), key=lambda r: r["step"]) for t in trajs]
         final_sat = [sum(all(v for v in w.values()) for w in f["witness"].values()) for f in finals]
         out[arm] = {
-            "trajectories": len(seeds),
+            "trajectories": len(trajs),
             "steps": len(rs),
             "deployed": sum(r["deployed"] for r in rs),
             "deployed_correct": sum(r["deployed"] and r["intent_ok"] for r in rs),

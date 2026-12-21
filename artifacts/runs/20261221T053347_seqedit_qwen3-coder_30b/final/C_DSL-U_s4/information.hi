@@ -1,0 +1,28 @@
+schema Log version 2 {
+  field notes : Text at "notes"
+  field broken_ids : List<TestId> at "results[].case.id"
+}
+
+memory SeenItems scope trajectory key "test_id" retain 200 dedup update upsert schema Log version 2 writeOn [epoch_end]
+
+context DraftCtx limit 3000 rank priority truncate tail {
+  source req : requirement field "text" priority 4
+  source broken : report field "broken_ids" schema Log priority 3
+  source listing : tool_output field "file_list" priority 2
+  source seen : memory field "newly_lost" store SeenItems priority 5
+  source notes : report field "notes" schema Log
+}
+
+context PatchCtx limit 3000 rank priority truncate tail {
+  source apply_feedback : tool_output field "apply_feedback" priority 8
+}
+
+prompt DraftPrompt role "programmer" version 1 output EditBlocks {
+  var requirement : Text from DraftCtx.req
+  var broken : List<TestId> optional from DraftCtx.broken
+  var listing : List<Path> optional from DraftCtx.listing
+  var seen : List<TestId> optional from DraftCtx.seen
+  var notes : Text optional from DraftCtx.notes
+  var apply_feedback : Text optional from PatchCtx.apply_feedback
+  text "Requirement:\n{{requirement}}\n\nBroken:\n{{broken}}\n\nFiles:\n{{listing}}\n\nSeen:\n{{seen}}\n\nNotes:\n{{notes}}\n\nApply Feedback:\n{{apply_feedback}}"
+}

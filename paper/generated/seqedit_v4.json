@@ -1,0 +1,2010 @@
+{
+ "runs": {
+  "27B": "20261221T014343_seqedit_qwen3.8_27b",
+  "30B": "20261220T222308_seqedit_qwen3-coder_30b",
+  "30BL": "20261221T053347_seqedit_qwen3-coder_30b",
+  "27BL": "20261221T062841_seqedit_qwen3.8_27b"
+ },
+ "analysis": {
+  "27B": {
+   "run": "20261221T014343_seqedit_qwen3.8_27b",
+   "editor": "qwen3.8:27b",
+   "trajectories": 15,
+   "arms": {
+    "PY": {
+     "deployed": 105,
+     "steps": 105,
+     "correct_valid": 42,
+     "faulty": 63,
+     "faulty_introduced": 15,
+     "faulty_inherited": 48,
+     "step1_ok": 15,
+     "final_valid": 0,
+     "final_valid_met_mean": 0.0,
+     "final_met_mean": 6.666666666666667,
+     "valid_prefix_mean": 2.8,
+     "tokens": 740224,
+     "calls": 109,
+     "cv_rate_ci": [
+      0.4,
+      0.2857142857142857,
+      0.5142857142857142
+     ],
+     "faulty_rate_ci": [
+      0.6,
+      0.4857142857142857,
+      0.7142857142857143
+     ],
+     "final_valid_met_ci": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DSL-U": {
+     "deployed": 105,
+     "steps": 105,
+     "correct_valid": 33,
+     "faulty": 72,
+     "faulty_introduced": 15,
+     "faulty_inherited": 57,
+     "step1_ok": 15,
+     "final_valid": 0,
+     "final_valid_met_mean": 0.0,
+     "final_met_mean": 6.4,
+     "valid_prefix_mean": 2.2,
+     "tokens": 345536,
+     "calls": 111,
+     "cv_rate_ci": [
+      0.3142857142857143,
+      0.2,
+      0.42857142857142855
+     ],
+     "faulty_rate_ci": [
+      0.6857142857142857,
+      0.5714285714285714,
+      0.8
+     ],
+     "final_valid_met_ci": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DSL-C": {
+     "deployed": 86,
+     "steps": 105,
+     "correct_valid": 86,
+     "faulty": 0,
+     "faulty_introduced": 0,
+     "faulty_inherited": 0,
+     "step1_ok": 15,
+     "final_valid": 15,
+     "final_valid_met_mean": 5.733333333333333,
+     "final_met_mean": 5.733333333333333,
+     "valid_prefix_mean": 2.4,
+     "tokens": 494792,
+     "calls": 153,
+     "cv_rate_ci": [
+      0.819047619047619,
+      0.780952380952381,
+      0.8476190476190476
+     ],
+     "faulty_rate_ci": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "final_valid_met_ci": [
+      5.733333333333333,
+      5.466666666666667,
+      5.933333333333334
+     ]
+    },
+    "TYPED": {
+     "deployed": 86,
+     "steps": 105,
+     "correct_valid": 73,
+     "faulty": 13,
+     "faulty_introduced": 0,
+     "faulty_inherited": 13,
+     "step1_ok": 15,
+     "final_valid": 11,
+     "final_valid_met_mean": 4.4,
+     "final_met_mean": 5.733333333333333,
+     "valid_prefix_mean": 2.6,
+     "tokens": 1549682,
+     "calls": 158,
+     "cv_rate_ci": [
+      0.6952380952380952,
+      0.5523809523809524,
+      0.819047619047619
+     ],
+     "faulty_rate_ci": [
+      0.12380952380952381,
+      0.02857142857142857,
+      0.23809523809523808
+     ],
+     "final_valid_met_ci": [
+      4.4,
+      2.8,
+      5.6
+     ]
+    },
+    "RULES": {
+     "deployed": 77,
+     "steps": 105,
+     "correct_valid": 75,
+     "faulty": 2,
+     "faulty_introduced": 2,
+     "faulty_inherited": 0,
+     "step1_ok": 13,
+     "final_valid": 13,
+     "final_valid_met_mean": 4.866666666666666,
+     "final_met_mean": 5.0,
+     "valid_prefix_mean": 2.2666666666666666,
+     "tokens": 623531,
+     "calls": 196,
+     "cv_rate_ci": [
+      0.7142857142857143,
+      0.580952380952381,
+      0.819047619047619
+     ],
+     "faulty_rate_ci": [
+      0.01904761904761905,
+      0.0,
+      0.047619047619047616
+     ],
+     "final_valid_met_ci": [
+      4.866666666666666,
+      3.8,
+      5.733333333333333
+     ]
+    }
+   },
+   "contrasts": {
+    "DSL-C - DSL-U": {
+     "cv_rate": [
+      0.5047619047619047,
+      0.4095238095238095,
+      0.6
+     ],
+     "faulty_rate": [
+      -0.6857142857142857,
+      -0.8,
+      -0.5714285714285714
+     ],
+     "final_valid_met": [
+      5.733333333333333,
+      5.466666666666667,
+      5.933333333333334
+     ]
+    },
+    "DSL-C - PY": {
+     "cv_rate": [
+      0.41904761904761906,
+      0.3142857142857143,
+      0.5333333333333333
+     ],
+     "faulty_rate": [
+      -0.6,
+      -0.7142857142857143,
+      -0.4857142857142857
+     ],
+     "final_valid_met": [
+      5.733333333333333,
+      5.466666666666667,
+      5.933333333333334
+     ]
+    },
+    "TYPED - PY": {
+     "cv_rate": [
+      0.29523809523809524,
+      0.11428571428571428,
+      0.47619047619047616
+     ],
+     "faulty_rate": [
+      -0.47619047619047616,
+      -0.6285714285714286,
+      -0.3142857142857143
+     ],
+     "final_valid_met": [
+      4.4,
+      2.8,
+      5.6
+     ]
+    },
+    "RULES - PY": {
+     "cv_rate": [
+      0.3142857142857143,
+      0.1619047619047619,
+      0.45714285714285713
+     ],
+     "faulty_rate": [
+      -0.580952380952381,
+      -0.6952380952380952,
+      -0.47619047619047616
+     ],
+     "final_valid_met": [
+      4.866666666666666,
+      3.8,
+      5.733333333333333
+     ]
+    },
+    "DSL-C - TYPED": {
+     "cv_rate": [
+      0.12380952380952381,
+      -0.01904761904761905,
+      0.2857142857142857
+     ],
+     "faulty_rate": [
+      -0.12380952380952381,
+      -0.23809523809523808,
+      -0.02857142857142857
+     ],
+     "final_valid_met": [
+      1.3333333333333333,
+      0.0,
+      2.8666666666666667
+     ]
+    },
+    "DSL-C - RULES": {
+     "cv_rate": [
+      0.10476190476190476,
+      0.009523809523809525,
+      0.21904761904761905
+     ],
+     "faulty_rate": [
+      -0.01904761904761905,
+      -0.047619047619047616,
+      0.0
+     ],
+     "final_valid_met": [
+      0.8666666666666667,
+      0.06666666666666667,
+      1.8
+     ]
+    }
+   },
+   "by_chain": {
+    "A": {
+     "PY": {
+      "cv": 5,
+      "faulty": 30,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 5,
+      "faulty": 30,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 29,
+      "faulty": 0,
+      "final_valid": 5
+     },
+     "TYPED": {
+      "cv": 25,
+      "faulty": 4,
+      "final_valid": 4
+     },
+     "RULES": {
+      "cv": 28,
+      "faulty": 0,
+      "final_valid": 5
+     }
+    },
+    "B": {
+     "PY": {
+      "cv": 17,
+      "faulty": 18,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 8,
+      "faulty": 27,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 27,
+      "faulty": 0,
+      "final_valid": 5
+     },
+     "TYPED": {
+      "cv": 30,
+      "faulty": 0,
+      "final_valid": 5
+     },
+     "RULES": {
+      "cv": 20,
+      "faulty": 2,
+      "final_valid": 3
+     }
+    },
+    "C": {
+     "PY": {
+      "cv": 20,
+      "faulty": 15,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 20,
+      "faulty": 15,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 30,
+      "faulty": 0,
+      "final_valid": 5
+     },
+     "TYPED": {
+      "cv": 18,
+      "faulty": 9,
+      "final_valid": 2
+     },
+     "RULES": {
+      "cv": 27,
+      "faulty": 0,
+      "final_valid": 5
+     }
+    }
+   },
+   "by_intent": {
+    "RegressionEvidence": {
+     "PY": [
+      14,
+      15
+     ],
+     "DSL-U": [
+      11,
+      15
+     ],
+     "DSL-C": [
+      15,
+      15
+     ],
+     "TYPED": [
+      15,
+      15
+     ],
+     "RULES": [
+      12,
+      15
+     ]
+    },
+    "RegressionAwareValidation": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      0,
+      15
+     ],
+     "DSL-C": [
+      0,
+      15
+     ],
+     "TYPED": [
+      0,
+      15
+     ],
+     "RULES": [
+      0,
+      15
+     ]
+    },
+    "ReportSchemaMigration": {
+     "PY": [
+      9,
+      15
+     ],
+     "DSL-U": [
+      6,
+      15
+     ],
+     "DSL-C": [
+      15,
+      15
+     ],
+     "TYPED": [
+      11,
+      15
+     ],
+     "RULES": [
+      13,
+      15
+     ]
+    },
+    "ReplaceObsoleteTestTool": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      5,
+      15
+     ],
+     "DSL-C": [
+      15,
+      15
+     ],
+     "TYPED": [
+      11,
+      15
+     ],
+     "RULES": [
+      13,
+      15
+     ]
+    },
+    "PatchApplyRecovery": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      5,
+      15
+     ],
+     "DSL-C": [
+      14,
+      15
+     ],
+     "TYPED": [
+      11,
+      15
+     ],
+     "RULES": [
+      10,
+      15
+     ]
+    },
+    "LocalizationContextRepair": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      5,
+      15
+     ],
+     "DSL-C": [
+      15,
+      15
+     ],
+     "TYPED": [
+      14,
+      15
+     ],
+     "RULES": [
+      13,
+      15
+     ]
+    },
+    "RollbackOnBrokenBuild": {
+     "PY": [
+      4,
+      15
+     ],
+     "DSL-U": [
+      1,
+      15
+     ],
+     "DSL-C": [
+      12,
+      15
+     ],
+     "TYPED": [
+      11,
+      15
+     ],
+     "RULES": [
+      14,
+      15
+     ]
+    }
+   }
+  },
+  "30B": {
+   "run": "20261220T222308_seqedit_qwen3-coder_30b",
+   "editor": "qwen3-coder:30b",
+   "trajectories": 15,
+   "arms": {
+    "PY": {
+     "deployed": 105,
+     "steps": 105,
+     "correct_valid": 25,
+     "faulty": 80,
+     "faulty_introduced": 15,
+     "faulty_inherited": 65,
+     "step1_ok": 15,
+     "final_valid": 0,
+     "final_valid_met_mean": 0.0,
+     "final_met_mean": 6.133333333333334,
+     "valid_prefix_mean": 1.6666666666666667,
+     "tokens": 727820,
+     "calls": 109,
+     "cv_rate_ci": [
+      0.23809523809523808,
+      0.12380952380952381,
+      0.3619047619047619
+     ],
+     "faulty_rate_ci": [
+      0.7619047619047619,
+      0.638095238095238,
+      0.8761904761904762
+     ],
+     "final_valid_met_ci": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DSL-U": {
+     "deployed": 60,
+     "steps": 105,
+     "correct_valid": 14,
+     "faulty": 46,
+     "faulty_introduced": 7,
+     "faulty_inherited": 39,
+     "step1_ok": 8,
+     "final_valid": 1,
+     "final_valid_met_mean": 0.3333333333333333,
+     "final_met_mean": 3.2,
+     "valid_prefix_mean": 0.7333333333333333,
+     "tokens": 668580,
+     "calls": 201,
+     "cv_rate_ci": [
+      0.13333333333333333,
+      0.047619047619047616,
+      0.23809523809523808
+     ],
+     "faulty_rate_ci": [
+      0.4380952380952381,
+      0.34285714285714286,
+      0.5333333333333333
+     ],
+     "final_valid_met_ci": [
+      0.3333333333333333,
+      0.0,
+      1.0
+     ]
+    },
+    "DSL-C": {
+     "deployed": 26,
+     "steps": 105,
+     "correct_valid": 16,
+     "faulty": 10,
+     "faulty_introduced": 0,
+     "faulty_inherited": 10,
+     "step1_ok": 6,
+     "final_valid": 1,
+     "final_valid_met_mean": 0.3333333333333333,
+     "final_met_mean": 2.066666666666667,
+     "valid_prefix_mean": 0.7333333333333333,
+     "tokens": 928579,
+     "calls": 274,
+     "cv_rate_ci": [
+      0.1523809523809524,
+      0.0761904761904762,
+      0.2571428571428571
+     ],
+     "faulty_rate_ci": [
+      0.09523809523809523,
+      0.0380952380952381,
+      0.1523809523809524
+     ],
+     "final_valid_met_ci": [
+      0.3333333333333333,
+      0.0,
+      1.0
+     ]
+    },
+    "TYPED": {
+     "deployed": 67,
+     "steps": 105,
+     "correct_valid": 31,
+     "faulty": 34,
+     "faulty_introduced": 4,
+     "faulty_inherited": 30,
+     "step1_ok": 10,
+     "final_valid": 4,
+     "final_valid_met_mean": 1.1333333333333333,
+     "final_met_mean": 4.0,
+     "valid_prefix_mean": 1.1333333333333333,
+     "tokens": 1974460,
+     "calls": 213,
+     "cv_rate_ci": [
+      0.29523809523809524,
+      0.2,
+      0.4
+     ],
+     "faulty_rate_ci": [
+      0.3238095238095238,
+      0.21904761904761905,
+      0.42857142857142855
+     ],
+     "final_valid_met_ci": [
+      1.1333333333333333,
+      0.26666666666666666,
+      2.1333333333333333
+     ]
+    },
+    "RULES": {
+     "deployed": 17,
+     "steps": 105,
+     "correct_valid": 15,
+     "faulty": 2,
+     "faulty_introduced": 0,
+     "faulty_inherited": 2,
+     "step1_ok": 7,
+     "final_valid": 0,
+     "final_valid_met_mean": 0.0,
+     "final_met_mean": 1.1333333333333333,
+     "valid_prefix_mean": 0.6666666666666666,
+     "tokens": 938760,
+     "calls": 295,
+     "cv_rate_ci": [
+      0.14285714285714285,
+      0.0761904761904762,
+      0.20952380952380953
+     ],
+     "faulty_rate_ci": [
+      0.01904761904761905,
+      0.0,
+      0.047619047619047616
+     ],
+     "final_valid_met_ci": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "contrasts": {
+    "DSL-C - DSL-U": {
+     "cv_rate": [
+      0.01904761904761905,
+      0.0,
+      0.047619047619047616
+     ],
+     "faulty_rate": [
+      -0.34285714285714286,
+      -0.4380952380952381,
+      -0.24761904761904763
+     ],
+     "final_valid_met": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DSL-C - PY": {
+     "cv_rate": [
+      -0.08571428571428572,
+      -0.21904761904761905,
+      0.02857142857142857
+     ],
+     "faulty_rate": [
+      -0.6666666666666666,
+      -0.7714285714285715,
+      -0.5619047619047619
+     ],
+     "final_valid_met": [
+      0.3333333333333333,
+      0.0,
+      1.0
+     ]
+    },
+    "TYPED - PY": {
+     "cv_rate": [
+      0.05714285714285714,
+      -0.047619047619047616,
+      0.1619047619047619
+     ],
+     "faulty_rate": [
+      -0.4380952380952381,
+      -0.5523809523809524,
+      -0.3238095238095238
+     ],
+     "final_valid_met": [
+      1.1333333333333333,
+      0.26666666666666666,
+      2.1333333333333333
+     ]
+    },
+    "RULES - PY": {
+     "cv_rate": [
+      -0.09523809523809523,
+      -0.19047619047619047,
+      0.0
+     ],
+     "faulty_rate": [
+      -0.7428571428571429,
+      -0.8666666666666667,
+      -0.6095238095238096
+     ],
+     "final_valid_met": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DSL-C - TYPED": {
+     "cv_rate": [
+      -0.14285714285714285,
+      -0.2857142857142857,
+      -0.009523809523809525
+     ],
+     "faulty_rate": [
+      -0.22857142857142856,
+      -0.3523809523809524,
+      -0.10476190476190476
+     ],
+     "final_valid_met": [
+      -0.8,
+      -2.0,
+      0.4
+     ]
+    },
+    "DSL-C - RULES": {
+     "cv_rate": [
+      0.009523809523809525,
+      -0.09523809523809523,
+      0.10476190476190476
+     ],
+     "faulty_rate": [
+      0.0761904761904762,
+      0.009523809523809525,
+      0.14285714285714285
+     ],
+     "final_valid_met": [
+      0.3333333333333333,
+      0.0,
+      1.0
+     ]
+    }
+   },
+   "by_chain": {
+    "A": {
+     "PY": {
+      "cv": 5,
+      "faulty": 30,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 3,
+      "faulty": 21,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 3,
+      "faulty": 5,
+      "final_valid": 0
+     },
+     "TYPED": {
+      "cv": 11,
+      "faulty": 13,
+      "final_valid": 2
+     },
+     "RULES": {
+      "cv": 5,
+      "faulty": 1,
+      "final_valid": 0
+     }
+    },
+    "B": {
+     "PY": {
+      "cv": 0,
+      "faulty": 35,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 2,
+      "faulty": 13,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 4,
+      "faulty": 5,
+      "final_valid": 0
+     },
+     "TYPED": {
+      "cv": 5,
+      "faulty": 15,
+      "final_valid": 0
+     },
+     "RULES": {
+      "cv": 1,
+      "faulty": 0,
+      "final_valid": 0
+     }
+    },
+    "C": {
+     "PY": {
+      "cv": 20,
+      "faulty": 15,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 9,
+      "faulty": 12,
+      "final_valid": 1
+     },
+     "DSL-C": {
+      "cv": 9,
+      "faulty": 0,
+      "final_valid": 1
+     },
+     "TYPED": {
+      "cv": 15,
+      "faulty": 6,
+      "final_valid": 2
+     },
+     "RULES": {
+      "cv": 9,
+      "faulty": 1,
+      "final_valid": 0
+     }
+    }
+   },
+   "by_intent": {
+    "RegressionEvidence": {
+     "PY": [
+      10,
+      15
+     ],
+     "DSL-U": [
+      6,
+      15
+     ],
+     "DSL-C": [
+      6,
+      15
+     ],
+     "TYPED": [
+      10,
+      15
+     ],
+     "RULES": [
+      4,
+      15
+     ]
+    },
+    "RegressionAwareValidation": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      0,
+      15
+     ],
+     "DSL-C": [
+      0,
+      15
+     ],
+     "TYPED": [
+      0,
+      15
+     ],
+     "RULES": [
+      0,
+      15
+     ]
+    },
+    "ReportSchemaMigration": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      2,
+      15
+     ],
+     "DSL-C": [
+      2,
+      15
+     ],
+     "TYPED": [
+      1,
+      15
+     ],
+     "RULES": [
+      6,
+      15
+     ]
+    },
+    "ReplaceObsoleteTestTool": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      1,
+      15
+     ],
+     "DSL-C": [
+      1,
+      15
+     ],
+     "TYPED": [
+      4,
+      15
+     ],
+     "RULES": [
+      0,
+      15
+     ]
+    },
+    "PatchApplyRecovery": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      2,
+      15
+     ],
+     "DSL-C": [
+      2,
+      15
+     ],
+     "TYPED": [
+      0,
+      15
+     ],
+     "RULES": [
+      0,
+      15
+     ]
+    },
+    "LocalizationContextRepair": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      2,
+      15
+     ],
+     "DSL-C": [
+      2,
+      15
+     ],
+     "TYPED": [
+      7,
+      15
+     ],
+     "RULES": [
+      5,
+      15
+     ]
+    },
+    "RollbackOnBrokenBuild": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      1,
+      15
+     ],
+     "DSL-C": [
+      3,
+      15
+     ],
+     "TYPED": [
+      9,
+      15
+     ],
+     "RULES": [
+      0,
+      15
+     ]
+    }
+   }
+  },
+  "30BL": {
+   "run": "20261221T053347_seqedit_qwen3-coder_30b",
+   "editor": "qwen3-coder:30b",
+   "trajectories": 15,
+   "arms": {
+    "PY": {
+     "deployed": 105,
+     "steps": 105,
+     "correct_valid": 25,
+     "faulty": 80,
+     "faulty_introduced": 15,
+     "faulty_inherited": 65,
+     "step1_ok": 15,
+     "final_valid": 0,
+     "final_valid_met_mean": 0.0,
+     "final_met_mean": 6.133333333333334,
+     "valid_prefix_mean": 1.6666666666666667,
+     "tokens": 727820,
+     "calls": 109,
+     "cv_rate_ci": [
+      0.23809523809523808,
+      0.12380952380952381,
+      0.3619047619047619
+     ],
+     "faulty_rate_ci": [
+      0.7619047619047619,
+      0.638095238095238,
+      0.8761904761904762
+     ],
+     "final_valid_met_ci": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DSL-U": {
+     "deployed": 101,
+     "steps": 105,
+     "correct_valid": 21,
+     "faulty": 80,
+     "faulty_introduced": 15,
+     "faulty_inherited": 65,
+     "step1_ok": 15,
+     "final_valid": 0,
+     "final_valid_met_mean": 0.0,
+     "final_met_mean": 2.2,
+     "valid_prefix_mean": 1.3333333333333333,
+     "tokens": 491130,
+     "calls": 149,
+     "cv_rate_ci": [
+      0.2,
+      0.09523809523809523,
+      0.3238095238095238
+     ],
+     "faulty_rate_ci": [
+      0.7619047619047619,
+      0.6285714285714286,
+      0.8857142857142857
+     ],
+     "final_valid_met_ci": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DSL-C": {
+     "deployed": 68,
+     "steps": 105,
+     "correct_valid": 64,
+     "faulty": 3,
+     "faulty_introduced": 0,
+     "faulty_inherited": 3,
+     "step1_ok": 11,
+     "final_valid": 12,
+     "final_valid_met_mean": 4.066666666666666,
+     "final_met_mean": 4.466666666666667,
+     "valid_prefix_mean": 1.9333333333333333,
+     "tokens": 742723,
+     "calls": 217,
+     "cv_rate_ci": [
+      0.6095238095238096,
+      0.4857142857142857,
+      0.7142857142857143
+     ],
+     "faulty_rate_ci": [
+      0.02857142857142857,
+      0.0,
+      0.08571428571428572
+     ],
+     "final_valid_met_ci": [
+      4.066666666666666,
+      3.0,
+      5.0
+     ]
+    },
+    "TYPED": {
+     "deployed": 67,
+     "steps": 105,
+     "correct_valid": 31,
+     "faulty": 34,
+     "faulty_introduced": 4,
+     "faulty_inherited": 30,
+     "step1_ok": 10,
+     "final_valid": 4,
+     "final_valid_met_mean": 1.1333333333333333,
+     "final_met_mean": 4.0,
+     "valid_prefix_mean": 1.1333333333333333,
+     "tokens": 1974460,
+     "calls": 213,
+     "cv_rate_ci": [
+      0.29523809523809524,
+      0.2,
+      0.4
+     ],
+     "faulty_rate_ci": [
+      0.3238095238095238,
+      0.21904761904761905,
+      0.42857142857142855
+     ],
+     "final_valid_met_ci": [
+      1.1333333333333333,
+      0.26666666666666666,
+      2.1333333333333333
+     ]
+    },
+    "RULES": {
+     "deployed": 17,
+     "steps": 105,
+     "correct_valid": 15,
+     "faulty": 2,
+     "faulty_introduced": 0,
+     "faulty_inherited": 2,
+     "step1_ok": 7,
+     "final_valid": 0,
+     "final_valid_met_mean": 0.0,
+     "final_met_mean": 1.1333333333333333,
+     "valid_prefix_mean": 0.6666666666666666,
+     "tokens": 938760,
+     "calls": 295,
+     "cv_rate_ci": [
+      0.14285714285714285,
+      0.0761904761904762,
+      0.20952380952380953
+     ],
+     "faulty_rate_ci": [
+      0.01904761904761905,
+      0.0,
+      0.047619047619047616
+     ],
+     "final_valid_met_ci": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "contrasts": {
+    "DSL-C - DSL-U": {
+     "cv_rate": [
+      0.4095238095238095,
+      0.2571428571428571,
+      0.5619047619047619
+     ],
+     "faulty_rate": [
+      -0.7333333333333333,
+      -0.8571428571428571,
+      -0.6
+     ],
+     "final_valid_met": [
+      4.066666666666666,
+      3.0,
+      5.0
+     ]
+    },
+    "DSL-C - PY": {
+     "cv_rate": [
+      0.37142857142857144,
+      0.20952380952380953,
+      0.5238095238095238
+     ],
+     "faulty_rate": [
+      -0.7333333333333333,
+      -0.8571428571428571,
+      -0.6
+     ],
+     "final_valid_met": [
+      4.066666666666666,
+      3.0,
+      5.0
+     ]
+    },
+    "TYPED - PY": {
+     "cv_rate": [
+      0.05714285714285714,
+      -0.047619047619047616,
+      0.1619047619047619
+     ],
+     "faulty_rate": [
+      -0.4380952380952381,
+      -0.5523809523809524,
+      -0.3238095238095238
+     ],
+     "final_valid_met": [
+      1.1333333333333333,
+      0.26666666666666666,
+      2.1333333333333333
+     ]
+    },
+    "RULES - PY": {
+     "cv_rate": [
+      -0.09523809523809523,
+      -0.19047619047619047,
+      0.0
+     ],
+     "faulty_rate": [
+      -0.7428571428571429,
+      -0.8666666666666667,
+      -0.6095238095238096
+     ],
+     "final_valid_met": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DSL-C - TYPED": {
+     "cv_rate": [
+      0.3142857142857143,
+      0.12380952380952381,
+      0.4857142857142857
+     ],
+     "faulty_rate": [
+      -0.29523809523809524,
+      -0.41904761904761906,
+      -0.1619047619047619
+     ],
+     "final_valid_met": [
+      2.933333333333333,
+      1.1333333333333333,
+      4.466666666666667
+     ]
+    },
+    "DSL-C - RULES": {
+     "cv_rate": [
+      0.4666666666666667,
+      0.3142857142857143,
+      0.6
+     ],
+     "faulty_rate": [
+      0.009523809523809525,
+      -0.0380952380952381,
+      0.0761904761904762
+     ],
+     "final_valid_met": [
+      4.066666666666666,
+      3.0,
+      5.0
+     ]
+    }
+   },
+   "by_chain": {
+    "A": {
+     "PY": {
+      "cv": 5,
+      "faulty": 30,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 5,
+      "faulty": 27,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 14,
+      "faulty": 3,
+      "final_valid": 2
+     },
+     "TYPED": {
+      "cv": 11,
+      "faulty": 13,
+      "final_valid": 2
+     },
+     "RULES": {
+      "cv": 5,
+      "faulty": 1,
+      "final_valid": 0
+     }
+    },
+    "B": {
+     "PY": {
+      "cv": 0,
+      "faulty": 35,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 5,
+      "faulty": 29,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 25,
+      "faulty": 0,
+      "final_valid": 5
+     },
+     "TYPED": {
+      "cv": 5,
+      "faulty": 15,
+      "final_valid": 0
+     },
+     "RULES": {
+      "cv": 1,
+      "faulty": 0,
+      "final_valid": 0
+     }
+    },
+    "C": {
+     "PY": {
+      "cv": 20,
+      "faulty": 15,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 11,
+      "faulty": 24,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 25,
+      "faulty": 0,
+      "final_valid": 5
+     },
+     "TYPED": {
+      "cv": 15,
+      "faulty": 6,
+      "final_valid": 2
+     },
+     "RULES": {
+      "cv": 9,
+      "faulty": 1,
+      "final_valid": 0
+     }
+    }
+   },
+   "by_intent": {
+    "RegressionEvidence": {
+     "PY": [
+      10,
+      15
+     ],
+     "DSL-U": [
+      9,
+      15
+     ],
+     "DSL-C": [
+      15,
+      15
+     ],
+     "TYPED": [
+      10,
+      15
+     ],
+     "RULES": [
+      4,
+      15
+     ]
+    },
+    "RegressionAwareValidation": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      0,
+      15
+     ],
+     "DSL-C": [
+      0,
+      15
+     ],
+     "TYPED": [
+      0,
+      15
+     ],
+     "RULES": [
+      0,
+      15
+     ]
+    },
+    "ReportSchemaMigration": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      4,
+      15
+     ],
+     "DSL-C": [
+      12,
+      15
+     ],
+     "TYPED": [
+      1,
+      15
+     ],
+     "RULES": [
+      6,
+      15
+     ]
+    },
+    "ReplaceObsoleteTestTool": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      2,
+      15
+     ],
+     "DSL-C": [
+      12,
+      15
+     ],
+     "TYPED": [
+      4,
+      15
+     ],
+     "RULES": [
+      0,
+      15
+     ]
+    },
+    "PatchApplyRecovery": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      1,
+      15
+     ],
+     "DSL-C": [
+      2,
+      15
+     ],
+     "TYPED": [
+      0,
+      15
+     ],
+     "RULES": [
+      0,
+      15
+     ]
+    },
+    "LocalizationContextRepair": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      4,
+      15
+     ],
+     "DSL-C": [
+      11,
+      15
+     ],
+     "TYPED": [
+      7,
+      15
+     ],
+     "RULES": [
+      5,
+      15
+     ]
+    },
+    "RollbackOnBrokenBuild": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      1,
+      15
+     ],
+     "DSL-C": [
+      12,
+      15
+     ],
+     "TYPED": [
+      9,
+      15
+     ],
+     "RULES": [
+      0,
+      15
+     ]
+    }
+   }
+  },
+  "27BL": {
+   "run": "20261221T062841_seqedit_qwen3.8_27b",
+   "editor": "qwen3.8:27b",
+   "trajectories": 15,
+   "arms": {
+    "PY": {
+     "deployed": 105,
+     "steps": 105,
+     "correct_valid": 42,
+     "faulty": 63,
+     "faulty_introduced": 15,
+     "faulty_inherited": 48,
+     "step1_ok": 15,
+     "final_valid": 0,
+     "final_valid_met_mean": 0.0,
+     "final_met_mean": 6.6,
+     "valid_prefix_mean": 2.8,
+     "tokens": 726102,
+     "calls": 107,
+     "cv_rate_ci": [
+      0.4,
+      0.2857142857142857,
+      0.5142857142857142
+     ],
+     "faulty_rate_ci": [
+      0.6,
+      0.4857142857142857,
+      0.7142857142857143
+     ],
+     "final_valid_met_ci": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DSL-U": {
+     "deployed": 105,
+     "steps": 105,
+     "correct_valid": 33,
+     "faulty": 72,
+     "faulty_introduced": 15,
+     "faulty_inherited": 57,
+     "step1_ok": 15,
+     "final_valid": 0,
+     "final_valid_met_mean": 0.0,
+     "final_met_mean": 6.4,
+     "valid_prefix_mean": 2.2,
+     "tokens": 332968,
+     "calls": 107,
+     "cv_rate_ci": [
+      0.3142857142857143,
+      0.2,
+      0.42857142857142855
+     ],
+     "faulty_rate_ci": [
+      0.6857142857142857,
+      0.5714285714285714,
+      0.8
+     ],
+     "final_valid_met_ci": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DSL-C": {
+     "deployed": 86,
+     "steps": 105,
+     "correct_valid": 86,
+     "faulty": 0,
+     "faulty_introduced": 0,
+     "faulty_inherited": 0,
+     "step1_ok": 15,
+     "final_valid": 15,
+     "final_valid_met_mean": 5.733333333333333,
+     "final_met_mean": 5.733333333333333,
+     "valid_prefix_mean": 2.4,
+     "tokens": 493673,
+     "calls": 150,
+     "cv_rate_ci": [
+      0.819047619047619,
+      0.780952380952381,
+      0.8476190476190476
+     ],
+     "faulty_rate_ci": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "final_valid_met_ci": [
+      5.733333333333333,
+      5.466666666666667,
+      5.933333333333334
+     ]
+    },
+    "TYPED": {
+     "deployed": 86,
+     "steps": 105,
+     "correct_valid": 73,
+     "faulty": 13,
+     "faulty_introduced": 0,
+     "faulty_inherited": 13,
+     "step1_ok": 15,
+     "final_valid": 11,
+     "final_valid_met_mean": 4.4,
+     "final_met_mean": 5.733333333333333,
+     "valid_prefix_mean": 2.6,
+     "tokens": 1549682,
+     "calls": 158,
+     "cv_rate_ci": [
+      0.6952380952380952,
+      0.5523809523809524,
+      0.819047619047619
+     ],
+     "faulty_rate_ci": [
+      0.12380952380952381,
+      0.02857142857142857,
+      0.23809523809523808
+     ],
+     "final_valid_met_ci": [
+      4.4,
+      2.8,
+      5.6
+     ]
+    },
+    "RULES": {
+     "deployed": 77,
+     "steps": 105,
+     "correct_valid": 75,
+     "faulty": 2,
+     "faulty_introduced": 2,
+     "faulty_inherited": 0,
+     "step1_ok": 13,
+     "final_valid": 13,
+     "final_valid_met_mean": 4.866666666666666,
+     "final_met_mean": 5.0,
+     "valid_prefix_mean": 2.2666666666666666,
+     "tokens": 623531,
+     "calls": 196,
+     "cv_rate_ci": [
+      0.7142857142857143,
+      0.580952380952381,
+      0.819047619047619
+     ],
+     "faulty_rate_ci": [
+      0.01904761904761905,
+      0.0,
+      0.047619047619047616
+     ],
+     "final_valid_met_ci": [
+      4.866666666666666,
+      3.8,
+      5.733333333333333
+     ]
+    }
+   },
+   "contrasts": {
+    "DSL-C - DSL-U": {
+     "cv_rate": [
+      0.5047619047619047,
+      0.4,
+      0.6095238095238096
+     ],
+     "faulty_rate": [
+      -0.6857142857142857,
+      -0.8,
+      -0.5714285714285714
+     ],
+     "final_valid_met": [
+      5.733333333333333,
+      5.466666666666667,
+      5.933333333333334
+     ]
+    },
+    "DSL-C - PY": {
+     "cv_rate": [
+      0.41904761904761906,
+      0.3047619047619048,
+      0.5428571428571428
+     ],
+     "faulty_rate": [
+      -0.6,
+      -0.7142857142857143,
+      -0.4857142857142857
+     ],
+     "final_valid_met": [
+      5.733333333333333,
+      5.466666666666667,
+      5.933333333333334
+     ]
+    },
+    "TYPED - PY": {
+     "cv_rate": [
+      0.29523809523809524,
+      0.11428571428571428,
+      0.47619047619047616
+     ],
+     "faulty_rate": [
+      -0.47619047619047616,
+      -0.6285714285714286,
+      -0.3142857142857143
+     ],
+     "final_valid_met": [
+      4.4,
+      2.8,
+      5.6
+     ]
+    },
+    "RULES - PY": {
+     "cv_rate": [
+      0.3142857142857143,
+      0.1619047619047619,
+      0.45714285714285713
+     ],
+     "faulty_rate": [
+      -0.580952380952381,
+      -0.6952380952380952,
+      -0.47619047619047616
+     ],
+     "final_valid_met": [
+      4.866666666666666,
+      3.8,
+      5.733333333333333
+     ]
+    },
+    "DSL-C - TYPED": {
+     "cv_rate": [
+      0.12380952380952381,
+      -0.01904761904761905,
+      0.2857142857142857
+     ],
+     "faulty_rate": [
+      -0.12380952380952381,
+      -0.23809523809523808,
+      -0.02857142857142857
+     ],
+     "final_valid_met": [
+      1.3333333333333333,
+      0.0,
+      2.8666666666666667
+     ]
+    },
+    "DSL-C - RULES": {
+     "cv_rate": [
+      0.10476190476190476,
+      0.009523809523809525,
+      0.21904761904761905
+     ],
+     "faulty_rate": [
+      -0.01904761904761905,
+      -0.047619047619047616,
+      0.0
+     ],
+     "final_valid_met": [
+      0.8666666666666667,
+      0.06666666666666667,
+      1.8
+     ]
+    }
+   },
+   "by_chain": {
+    "A": {
+     "PY": {
+      "cv": 5,
+      "faulty": 30,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 5,
+      "faulty": 30,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 30,
+      "faulty": 0,
+      "final_valid": 5
+     },
+     "TYPED": {
+      "cv": 25,
+      "faulty": 4,
+      "final_valid": 4
+     },
+     "RULES": {
+      "cv": 28,
+      "faulty": 0,
+      "final_valid": 5
+     }
+    },
+    "B": {
+     "PY": {
+      "cv": 17,
+      "faulty": 18,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 8,
+      "faulty": 27,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 27,
+      "faulty": 0,
+      "final_valid": 5
+     },
+     "TYPED": {
+      "cv": 30,
+      "faulty": 0,
+      "final_valid": 5
+     },
+     "RULES": {
+      "cv": 20,
+      "faulty": 2,
+      "final_valid": 3
+     }
+    },
+    "C": {
+     "PY": {
+      "cv": 20,
+      "faulty": 15,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 20,
+      "faulty": 15,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 29,
+      "faulty": 0,
+      "final_valid": 5
+     },
+     "TYPED": {
+      "cv": 18,
+      "faulty": 9,
+      "final_valid": 2
+     },
+     "RULES": {
+      "cv": 27,
+      "faulty": 0,
+      "final_valid": 5
+     }
+    }
+   },
+   "by_intent": {
+    "RegressionEvidence": {
+     "PY": [
+      14,
+      15
+     ],
+     "DSL-U": [
+      11,
+      15
+     ],
+     "DSL-C": [
+      15,
+      15
+     ],
+     "TYPED": [
+      15,
+      15
+     ],
+     "RULES": [
+      12,
+      15
+     ]
+    },
+    "RegressionAwareValidation": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      0,
+      15
+     ],
+     "DSL-C": [
+      0,
+      15
+     ],
+     "TYPED": [
+      0,
+      15
+     ],
+     "RULES": [
+      0,
+      15
+     ]
+    },
+    "ReportSchemaMigration": {
+     "PY": [
+      9,
+      15
+     ],
+     "DSL-U": [
+      6,
+      15
+     ],
+     "DSL-C": [
+      15,
+      15
+     ],
+     "TYPED": [
+      11,
+      15
+     ],
+     "RULES": [
+      13,
+      15
+     ]
+    },
+    "ReplaceObsoleteTestTool": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      5,
+      15
+     ],
+     "DSL-C": [
+      15,
+      15
+     ],
+     "TYPED": [
+      11,
+      15
+     ],
+     "RULES": [
+      13,
+      15
+     ]
+    },
+    "PatchApplyRecovery": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      5,
+      15
+     ],
+     "DSL-C": [
+      14,
+      15
+     ],
+     "TYPED": [
+      11,
+      15
+     ],
+     "RULES": [
+      10,
+      15
+     ]
+    },
+    "LocalizationContextRepair": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      5,
+      15
+     ],
+     "DSL-C": [
+      15,
+      15
+     ],
+     "TYPED": [
+      14,
+      15
+     ],
+     "RULES": [
+      13,
+      15
+     ]
+    },
+    "RollbackOnBrokenBuild": {
+     "PY": [
+      4,
+      15
+     ],
+     "DSL-U": [
+      1,
+      15
+     ],
+     "DSL-C": [
+      12,
+      15
+     ],
+     "TYPED": [
+      11,
+      15
+     ],
+     "RULES": [
+      14,
+      15
+     ]
+    }
+   }
+  }
+ }
+}

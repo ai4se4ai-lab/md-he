@@ -1,0 +1,1096 @@
+{
+ "label": "FIXTURE runtime probe (not a benchmark measurement)",
+ "run": "20261221T014343_seqedit_qwen3.8_27b",
+ "oracle": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "oracle_B": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "oracle_C": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_DSL-C_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_DSL-C_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_DSL-C_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_DSL-C_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_DSL-C_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_DSL-U_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_DSL-U_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_DSL-U_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_DSL-U_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_DSL-U_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_PY_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_PY_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_PY_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_PY_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_PY_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_RULES_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_RULES_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_RULES_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_RULES_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_RULES_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_TYPED_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_TYPED_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_TYPED_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_TYPED_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "B_TYPED_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_DSL-C_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_DSL-C_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_DSL-C_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_DSL-C_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_DSL-C_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_DSL-U_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_DSL-U_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_DSL-U_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_DSL-U_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 4,
+  "failed_runs": 4,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "deadlock:RegressionCheck:fail"
+  ]
+ },
+ "C_DSL-U_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_PY_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_PY_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_PY_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_PY_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_PY_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_RULES_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_RULES_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_RULES_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_RULES_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_RULES_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_TYPED_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 8,
+  "incompatible_writes": 5,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_TYPED_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_TYPED_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_TYPED_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "C_TYPED_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-C_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-C_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-C_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-C_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-C_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-U_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-U_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-U_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-U_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-U_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "PY_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "PY_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "PY_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "PY_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "PY_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "RULES_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "RULES_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "RULES_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "RULES_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "RULES_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "TYPED_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "TYPED_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "TYPED_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "TYPED_s3": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "TYPED_s4": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ }
+}

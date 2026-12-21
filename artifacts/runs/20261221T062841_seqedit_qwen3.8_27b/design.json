@@ -1,0 +1,113 @@
+{
+  "chains": {
+    "A": [
+      [
+        "RegressionEvidence",
+        "S0"
+      ],
+      [
+        "RegressionAwareValidation",
+        "S0"
+      ],
+      [
+        "ReportSchemaMigration",
+        "S1"
+      ],
+      [
+        "ReplaceObsoleteTestTool",
+        "S5"
+      ],
+      [
+        "PatchApplyRecovery",
+        "S5"
+      ],
+      [
+        "LocalizationContextRepair",
+        "S5"
+      ],
+      [
+        "RollbackOnBrokenBuild",
+        "S5"
+      ]
+    ],
+    "B": [
+      [
+        "PatchApplyRecovery",
+        "S0"
+      ],
+      [
+        "RollbackOnBrokenBuild",
+        "S0"
+      ],
+      [
+        "ReportSchemaMigration",
+        "S1"
+      ],
+      [
+        "RegressionEvidence",
+        "S1"
+      ],
+      [
+        "RegressionAwareValidation",
+        "S1"
+      ],
+      [
+        "ReplaceObsoleteTestTool",
+        "S5"
+      ],
+      [
+        "LocalizationContextRepair",
+        "S5"
+      ]
+    ],
+    "C": [
+      [
+        "LocalizationContextRepair",
+        "S0"
+      ],
+      [
+        "RegressionEvidence",
+        "S0"
+      ],
+      [
+        "ReportSchemaMigration",
+        "S1"
+      ],
+      [
+        "ReplaceObsoleteTestTool",
+        "S5"
+      ],
+      [
+        "RegressionAwareValidation",
+        "S5"
+      ],
+      [
+        "RollbackOnBrokenBuild",
+        "S5"
+      ],
+      [
+        "PatchApplyRecovery",
+        "S5"
+      ]
+    ]
+  },
+  "arms": [
+    "PY",
+    "DSL-U",
+    "DSL-C",
+    "TYPED",
+    "RULES"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "temperature": 0.3,
+  "editor": "qwen3.8:27b",
+  "ref_on": true,
+  "spec_on": true,
+  "lenient_views": true
+}

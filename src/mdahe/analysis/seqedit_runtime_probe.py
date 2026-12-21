@@ -47,8 +47,11 @@ def probe(art: HarnessArtifact, horizon: int = 4) -> dict:
 def main(argv: list[str]) -> int:
     from ..experiments.seqedit import oracle_final
     run = Path(argv[0])
-    res = {"label": "FIXTURE runtime probe (not a benchmark measurement)", "run": run.name,
-           "oracle": probe(oracle_final())}
+    res = {"label": "FIXTURE runtime probe (not a benchmark measurement)", "run": run.name}
+    chains = sorted({d.name.split("_")[0] for d in (run / "final").iterdir() if d.name[:2] in ("B_", "C_")})
+    res["oracle"] = probe(oracle_final())
+    for c in chains:
+        res[f"oracle_{c}"] = probe(oracle_final(chain_id=c))
     for d in sorted((run / "final").iterdir()):
         res[d.name] = probe(HarnessArtifact.read(d))
     dest = Path("artifacts/analysis") / f"seqedit_runtime_{run.name}.json"

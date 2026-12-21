@@ -1,0 +1,683 @@
+{"chain": "A", "seed": 0, "arm": "PY", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 37.5}
+{"chain": "A", "seed": 0, "arm": "PY", "step": 2, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 22, "seconds": 21.3}
+{"chain": "A", "seed": 0, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 22, "seconds": 27.7}
+{"chain": "A", "seed": 0, "arm": "PY", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 36, "seconds": 19.4}
+{"chain": "A", "seed": 0, "arm": "PY", "step": 5, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 38, "seconds": 38.0}
+{"chain": "A", "seed": 0, "arm": "PY", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 38, "seconds": 29.7}
+{"chain": "A", "seed": 0, "arm": "PY", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 42, "seconds": 44.6}
+{"chain": "A", "seed": 0, "arm": "DSL-U", "step": 1, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 3, "seconds": 44.8}
+{"chain": "A", "seed": 0, "arm": "DSL-U", "step": 2, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 14, "seconds": 8.9}
+{"chain": "A", "seed": 0, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 14, "seconds": 15.3}
+{"chain": "A", "seed": 0, "arm": "DSL-U", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 28, "seconds": 10.2}
+{"chain": "A", "seed": 0, "arm": "DSL-U", "step": 5, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 29, "seconds": 17.2}
+{"chain": "A", "seed": 0, "arm": "DSL-U", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 30, "seconds": 13.5}
+{"chain": "A", "seed": 0, "arm": "DSL-U", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 10.9}
+{"chain": "A", "seed": 0, "arm": "DSL-C", "step": 1, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 3, "seconds": 0.0}
+{"chain": "A", "seed": 0, "arm": "DSL-C", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 21, "seconds": 17.7}
+{"chain": "A", "seed": 0, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 26, "seconds": 35.9}
+{"chain": "A", "seed": 0, "arm": "DSL-C", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 43.4}
+{"chain": "A", "seed": 0, "arm": "DSL-C", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 37, "seconds": 46.1}
+{"chain": "A", "seed": 0, "arm": "DSL-C", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 25.3}
+{"chain": "A", "seed": 0, "arm": "DSL-C", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 45, "seconds": 9.3}
+{"chain": "A", "seed": 0, "arm": "TYPED", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 5.5}
+{"chain": "A", "seed": 0, "arm": "TYPED", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 27, "seconds": 40.6}
+{"chain": "A", "seed": 0, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 29, "seconds": 3.0}
+{"chain": "A", "seed": 0, "arm": "TYPED", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 30, "seconds": 16.2}
+{"chain": "A", "seed": 0, "arm": "TYPED", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 34, "seconds": 18.7}
+{"chain": "A", "seed": 0, "arm": "TYPED", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 35, "seconds": 2.2}
+{"chain": "A", "seed": 0, "arm": "TYPED", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 46, "seconds": 14.1}
+{"chain": "A", "seed": 0, "arm": "RULES", "step": 1, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 3, "seconds": 18.0}
+{"chain": "A", "seed": 0, "arm": "RULES", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 21, "seconds": 12.3}
+{"chain": "A", "seed": 0, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 26, "seconds": 9.2}
+{"chain": "A", "seed": 0, "arm": "RULES", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 23.3}
+{"chain": "A", "seed": 0, "arm": "RULES", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 37, "seconds": 18.9}
+{"chain": "A", "seed": 0, "arm": "RULES", "step": 6, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 39, "seconds": 21.1}
+{"chain": "A", "seed": 0, "arm": "RULES", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 47, "seconds": 25.1}
+{"chain": "A", "seed": 1, "arm": "PY", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 37.3}
+{"chain": "A", "seed": 1, "arm": "PY", "step": 2, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 21, "seconds": 21.9}
+{"chain": "A", "seed": 1, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 21, "seconds": 35.1}
+{"chain": "A", "seed": 1, "arm": "PY", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 29, "seconds": 19.1}
+{"chain": "A", "seed": 1, "arm": "PY", "step": 5, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 31, "seconds": 37.8}
+{"chain": "A", "seed": 1, "arm": "PY", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 31, "seconds": 29.9}
+{"chain": "A", "seed": 1, "arm": "PY", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 39, "seconds": 24.4}
+{"chain": "A", "seed": 1, "arm": "DSL-U", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 15.7}
+{"chain": "A", "seed": 1, "arm": "DSL-U", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 27, "seconds": 42.3}
+{"chain": "A", "seed": 1, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 36.2}
+{"chain": "A", "seed": 1, "arm": "DSL-U", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 35, "seconds": 14.7}
+{"chain": "A", "seed": 1, "arm": "DSL-U", "step": 5, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 31.4}
+{"chain": "A", "seed": 1, "arm": "DSL-U", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 16.8}
+{"chain": "A", "seed": 1, "arm": "DSL-U", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 49, "seconds": 16.5}
+{"chain": "A", "seed": 1, "arm": "DSL-C", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 0.0}
+{"chain": "A", "seed": 1, "arm": "DSL-C", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 27, "seconds": 0.0}
+{"chain": "A", "seed": 1, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 0.0}
+{"chain": "A", "seed": 1, "arm": "DSL-C", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 40, "seconds": 29.9}
+{"chain": "A", "seed": 1, "arm": "DSL-C", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 44, "seconds": 47.5}
+{"chain": "A", "seed": 1, "arm": "DSL-C", "step": 6, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 46, "seconds": 45.3}
+{"chain": "A", "seed": 1, "arm": "DSL-C", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 54, "seconds": 47.5}
+{"chain": "A", "seed": 1, "arm": "TYPED", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 7.7}
+{"chain": "A", "seed": 1, "arm": "TYPED", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 27, "seconds": 53.7}
+{"chain": "A", "seed": 1, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 2, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 31, "seconds": 8.2}
+{"chain": "A", "seed": 1, "arm": "TYPED", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 9.5}
+{"chain": "A", "seed": 1, "arm": "TYPED", "step": 5, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 16.9}
+{"chain": "A", "seed": 1, "arm": "TYPED", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 37, "seconds": 4.9}
+{"chain": "A", "seed": 1, "arm": "TYPED", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 3, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 48, "seconds": 25.4}
+{"chain": "A", "seed": 1, "arm": "RULES", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 3, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 6, "seconds": 10.4}
+{"chain": "A", "seed": 1, "arm": "RULES", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 24, "seconds": 17.5}
+{"chain": "A", "seed": 1, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 25, "seconds": 5.1}
+{"chain": "A", "seed": 1, "arm": "RULES", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 32, "seconds": 21.3}
+{"chain": "A", "seed": 1, "arm": "RULES", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 8.3}
+{"chain": "A", "seed": 1, "arm": "RULES", "step": 6, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 38, "seconds": 13.6}
+{"chain": "A", "seed": 1, "arm": "RULES", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 46, "seconds": 15.6}
+{"chain": "A", "seed": 2, "arm": "PY", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 34.2}
+{"chain": "A", "seed": 2, "arm": "PY", "step": 2, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 24, "seconds": 21.8}
+{"chain": "A", "seed": 2, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 24, "seconds": 27.4}
+{"chain": "A", "seed": 2, "arm": "PY", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 26, "seconds": 18.9}
+{"chain": "A", "seed": 2, "arm": "PY", "step": 5, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 28, "seconds": 41.1}
+{"chain": "A", "seed": 2, "arm": "PY", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 28, "seconds": 30.0}
+{"chain": "A", "seed": 2, "arm": "PY", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 35, "seconds": 23.9}
+{"chain": "A", "seed": 2, "arm": "DSL-U", "step": 1, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 3, "seconds": 63.8}
+{"chain": "A", "seed": 2, "arm": "DSL-U", "step": 2, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 18, "seconds": 8.9}
+{"chain": "A", "seed": 2, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 23, "seconds": 31.7}
+{"chain": "A", "seed": 2, "arm": "DSL-U", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 30, "seconds": 60.9}
+{"chain": "A", "seed": 2, "arm": "DSL-U", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 49.2}
+{"chain": "A", "seed": 2, "arm": "DSL-U", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 15.7}
+{"chain": "A", "seed": 2, "arm": "DSL-U", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 39, "seconds": 10.0}
+{"chain": "A", "seed": 2, "arm": "DSL-C", "step": 1, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 3, "seconds": 0.0}
+{"chain": "A", "seed": 2, "arm": "DSL-C", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 21, "seconds": 23.8}
+{"chain": "A", "seed": 2, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 26, "seconds": 45.2}
+{"chain": "A", "seed": 2, "arm": "DSL-C", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 44.8}
+{"chain": "A", "seed": 2, "arm": "DSL-C", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 37, "seconds": 80.9}
+{"chain": "A", "seed": 2, "arm": "DSL-C", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 29.3}
+{"chain": "A", "seed": 2, "arm": "DSL-C", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 42, "seconds": 9.0}
+{"chain": "A", "seed": 2, "arm": "TYPED", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 7.7}
+{"chain": "A", "seed": 2, "arm": "TYPED", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 27, "seconds": 49.2}
+{"chain": "A", "seed": 2, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 28, "seconds": 4.5}
+{"chain": "A", "seed": 2, "arm": "TYPED", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 30, "seconds": 8.4}
+{"chain": "A", "seed": 2, "arm": "TYPED", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 34, "seconds": 18.3}
+{"chain": "A", "seed": 2, "arm": "TYPED", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 35, "seconds": 2.2}
+{"chain": "A", "seed": 2, "arm": "TYPED", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 46, "seconds": 15.0}
+{"chain": "A", "seed": 2, "arm": "RULES", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 6, "seconds": 6.5}
+{"chain": "A", "seed": 2, "arm": "RULES", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 24, "seconds": 17.8}
+{"chain": "A", "seed": 2, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 29, "seconds": 7.2}
+{"chain": "A", "seed": 2, "arm": "RULES", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 27.0}
+{"chain": "A", "seed": 2, "arm": "RULES", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 40, "seconds": 24.6}
+{"chain": "A", "seed": 2, "arm": "RULES", "step": 6, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 42, "seconds": 43.5}
+{"chain": "A", "seed": 2, "arm": "RULES", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 50, "seconds": 44.1}
+{"chain": "A", "seed": 3, "arm": "PY", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 34.5}
+{"chain": "A", "seed": 3, "arm": "PY", "step": 2, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 22, "seconds": 38.7}
+{"chain": "A", "seed": 3, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 22, "seconds": 64.5}
+{"chain": "A", "seed": 3, "arm": "PY", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 36, "seconds": 22.4}
+{"chain": "A", "seed": 3, "arm": "PY", "step": 5, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 40, "seconds": 39.2}
+{"chain": "A", "seed": 3, "arm": "PY", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 40, "seconds": 30.4}
+{"chain": "A", "seed": 3, "arm": "PY", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 44, "seconds": 24.6}
+{"chain": "A", "seed": 3, "arm": "DSL-U", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 16.0}
+{"chain": "A", "seed": 3, "arm": "DSL-U", "step": 2, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 19, "seconds": 16.8}
+{"chain": "A", "seed": 3, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 25, "seconds": 25.7}
+{"chain": "A", "seed": 3, "arm": "DSL-U", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 27, "seconds": 16.7}
+{"chain": "A", "seed": 3, "arm": "DSL-U", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 31, "seconds": 50.1}
+{"chain": "A", "seed": 3, "arm": "DSL-U", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 32, "seconds": 13.2}
+{"chain": "A", "seed": 3, "arm": "DSL-U", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 40, "seconds": 29.1}
+{"chain": "A", "seed": 3, "arm": "DSL-C", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 0.0}
+{"chain": "A", "seed": 3, "arm": "DSL-C", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 27, "seconds": 18.0}
+{"chain": "A", "seed": 3, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 28.5}
+{"chain": "A", "seed": 3, "arm": "DSL-C", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 40, "seconds": 42.6}
+{"chain": "A", "seed": 3, "arm": "DSL-C", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 44, "seconds": 48.2}
+{"chain": "A", "seed": 3, "arm": "DSL-C", "step": 6, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 46, "seconds": 38.9}
+{"chain": "A", "seed": 3, "arm": "DSL-C", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 54, "seconds": 46.8}
+{"chain": "A", "seed": 3, "arm": "TYPED", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 7.7}
+{"chain": "A", "seed": 3, "arm": "TYPED", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 27, "seconds": 43.7}
+{"chain": "A", "seed": 3, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 31, "seconds": 4.2}
+{"chain": "A", "seed": 3, "arm": "TYPED", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 13.2}
+{"chain": "A", "seed": 3, "arm": "TYPED", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 37, "seconds": 18.8}
+{"chain": "A", "seed": 3, "arm": "TYPED", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 38, "seconds": 2.2}
+{"chain": "A", "seed": 3, "arm": "TYPED", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 49, "seconds": 14.9}
+{"chain": "A", "seed": 3, "arm": "RULES", "step": 1, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 3, "seconds": 24.7}
+{"chain": "A", "seed": 3, "arm": "RULES", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 21, "seconds": 15.2}
+{"chain": "A", "seed": 3, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 23, "seconds": 7.4}
+{"chain": "A", "seed": 3, "arm": "RULES", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 30, "seconds": 23.4}
+{"chain": "A", "seed": 3, "arm": "RULES", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 7.0}
+{"chain": "A", "seed": 3, "arm": "RULES", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 3, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 11.0}
+{"chain": "A", "seed": 3, "arm": "RULES", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 42, "seconds": 12.9}
+{"chain": "A", "seed": 4, "arm": "PY", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 34.3}
+{"chain": "A", "seed": 4, "arm": "PY", "step": 2, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 22, "seconds": 21.4}
+{"chain": "A", "seed": 4, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 22, "seconds": 27.9}
+{"chain": "A", "seed": 4, "arm": "PY", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 30, "seconds": 22.8}
+{"chain": "A", "seed": 4, "arm": "PY", "step": 5, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 32, "seconds": 41.1}
+{"chain": "A", "seed": 4, "arm": "PY", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 32, "seconds": 30.0}
+{"chain": "A", "seed": 4, "arm": "PY", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 40, "seconds": 39.7}
+{"chain": "A", "seed": 4, "arm": "DSL-U", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 16.1}
+{"chain": "A", "seed": 4, "arm": "DSL-U", "step": 2, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 19, "seconds": 9.4}
+{"chain": "A", "seed": 4, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 25, "seconds": 45.1}
+{"chain": "A", "seed": 4, "arm": "DSL-U", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 2, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 25, "seconds": 34.8}
+{"chain": "A", "seed": 4, "arm": "DSL-U", "step": 5, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 26, "seconds": 17.9}
+{"chain": "A", "seed": 4, "arm": "DSL-U", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 30, "seconds": 18.2}
+{"chain": "A", "seed": 4, "arm": "DSL-U", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 37, "seconds": 10.6}
+{"chain": "A", "seed": 4, "arm": "DSL-C", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 0.0}
+{"chain": "A", "seed": 4, "arm": "DSL-C", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 27, "seconds": 25.3}
+{"chain": "A", "seed": 4, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 52.0}
+{"chain": "A", "seed": 4, "arm": "DSL-C", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 40, "seconds": 59.3}
+{"chain": "A", "seed": 4, "arm": "DSL-C", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 44, "seconds": 49.7}
+{"chain": "A", "seed": 4, "arm": "DSL-C", "step": 6, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 46, "seconds": 61.6}
+{"chain": "A", "seed": 4, "arm": "DSL-C", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 49, "seconds": 32.7}
+{"chain": "A", "seed": 4, "arm": "TYPED", "step": 1, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 7.8}
+{"chain": "A", "seed": 4, "arm": "TYPED", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 27, "seconds": 49.7}
+{"chain": "A", "seed": 4, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 9.4}
+{"chain": "A", "seed": 4, "arm": "TYPED", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 35, "seconds": 12.0}
+{"chain": "A", "seed": 4, "arm": "TYPED", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 39, "seconds": 18.3}
+{"chain": "A", "seed": 4, "arm": "TYPED", "step": 6, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 40, "seconds": 2.2}
+{"chain": "A", "seed": 4, "arm": "TYPED", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 52, "seconds": 19.1}
+{"chain": "A", "seed": 4, "arm": "RULES", "step": 1, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 3, "seconds": 13.3}
+{"chain": "A", "seed": 4, "arm": "RULES", "step": 2, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 21, "seconds": 17.9}
+{"chain": "A", "seed": 4, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 26, "seconds": 11.4}
+{"chain": "A", "seed": 4, "arm": "RULES", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 21.1}
+{"chain": "A", "seed": 4, "arm": "RULES", "step": 5, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 37, "seconds": 20.8}
+{"chain": "A", "seed": 4, "arm": "RULES", "step": 6, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 39, "seconds": 12.7}
+{"chain": "A", "seed": 4, "arm": "RULES", "step": 7, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 47, "seconds": 26.9}
+{"chain": "B", "seed": 0, "arm": "PY", "step": 1, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 6, "seconds": 36.2}
+{"chain": "B", "seed": 0, "arm": "PY", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 9, "seconds": 21.3}
+{"chain": "B", "seed": 0, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 9, "seconds": 26.3}
+{"chain": "B", "seed": 0, "arm": "PY", "step": 4, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 16, "seconds": 40.2}
+{"chain": "B", "seed": 0, "arm": "PY", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 24, "seconds": 23.3}
+{"chain": "B", "seed": 0, "arm": "PY", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 43.0}
+{"chain": "B", "seed": 0, "arm": "PY", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 30.6}
+{"chain": "B", "seed": 0, "arm": "DSL-U", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 65.5}
+{"chain": "B", "seed": 0, "arm": "DSL-U", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 15, "seconds": 24.2}
+{"chain": "B", "seed": 0, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 20, "seconds": 0.0}
+{"chain": "B", "seed": 0, "arm": "DSL-U", "step": 4, "intent": "RegressionEvidence", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 29, "seconds": 31.1}
+{"chain": "B", "seed": 0, "arm": "DSL-U", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 41, "seconds": 9.5}
+{"chain": "B", "seed": 0, "arm": "DSL-U", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 48, "seconds": 40.4}
+{"chain": "B", "seed": 0, "arm": "DSL-U", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 45, "seconds": 12.1}
+{"chain": "B", "seed": 0, "arm": "DSL-C", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 0.0}
+{"chain": "B", "seed": 0, "arm": "DSL-C", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 15, "seconds": 0.0}
+{"chain": "B", "seed": 0, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 20, "seconds": 0.0}
+{"chain": "B", "seed": 0, "arm": "DSL-C", "step": 4, "intent": "RegressionEvidence", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 29, "seconds": 0.0}
+{"chain": "B", "seed": 0, "arm": "DSL-C", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 44, "seconds": 18.1}
+{"chain": "B", "seed": 0, "arm": "DSL-C", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 51, "seconds": 38.7}
+{"chain": "B", "seed": 0, "arm": "DSL-C", "step": 7, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 53, "seconds": 46.6}
+{"chain": "B", "seed": 0, "arm": "TYPED", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 18.0}
+{"chain": "B", "seed": 0, "arm": "TYPED", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 20, "seconds": 13.2}
+{"chain": "B", "seed": 0, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 25, "seconds": 15.8}
+{"chain": "B", "seed": 0, "arm": "TYPED", "step": 4, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 5.4}
+{"chain": "B", "seed": 0, "arm": "TYPED", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 49, "seconds": 41.7}
+{"chain": "B", "seed": 0, "arm": "TYPED", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 51, "seconds": 8.5}
+{"chain": "B", "seed": 0, "arm": "TYPED", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 51, "seconds": 5.1}
+{"chain": "B", "seed": 0, "arm": "RULES", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 9.9}
+{"chain": "B", "seed": 0, "arm": "RULES", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 15, "seconds": 11.2}
+{"chain": "B", "seed": 0, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 20, "seconds": 0.0}
+{"chain": "B", "seed": 0, "arm": "RULES", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 23, "seconds": 43.5}
+{"chain": "B", "seed": 0, "arm": "RULES", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 38, "seconds": 23.0}
+{"chain": "B", "seed": 0, "arm": "RULES", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 45, "seconds": 20.1}
+{"chain": "B", "seed": 0, "arm": "RULES", "step": 7, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 47, "seconds": 26.3}
+{"chain": "B", "seed": 1, "arm": "PY", "step": 1, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 7, "seconds": 33.0}
+{"chain": "B", "seed": 1, "arm": "PY", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 10, "seconds": 21.1}
+{"chain": "B", "seed": 1, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 10, "seconds": 37.1}
+{"chain": "B", "seed": 1, "arm": "PY", "step": 4, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 17, "seconds": 40.9}
+{"chain": "B", "seed": 1, "arm": "PY", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 27, "seconds": 23.3}
+{"chain": "B", "seed": 1, "arm": "PY", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 43, "seconds": 19.9}
+{"chain": "B", "seed": 1, "arm": "PY", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 43, "seconds": 42.7}
+{"chain": "B", "seed": 1, "arm": "DSL-U", "step": 1, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 6, "seconds": 14.2}
+{"chain": "B", "seed": 1, "arm": "DSL-U", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 6, "seconds": 8.9}
+{"chain": "B", "seed": 1, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 11, "seconds": 35.2}
+{"chain": "B", "seed": 1, "arm": "DSL-U", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 14, "seconds": 45.9}
+{"chain": "B", "seed": 1, "arm": "DSL-U", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 29, "seconds": 50.6}
+{"chain": "B", "seed": 1, "arm": "DSL-U", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 27.0}
+{"chain": "B", "seed": 1, "arm": "DSL-U", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 16.0}
+{"chain": "B", "seed": 1, "arm": "DSL-C", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 47.6}
+{"chain": "B", "seed": 1, "arm": "DSL-C", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 8, "seconds": 8.5}
+{"chain": "B", "seed": 1, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 13, "seconds": 51.3}
+{"chain": "B", "seed": 1, "arm": "DSL-C", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 16, "seconds": 63.1}
+{"chain": "B", "seed": 1, "arm": "DSL-C", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 31, "seconds": 47.3}
+{"chain": "B", "seed": 1, "arm": "DSL-C", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 38, "seconds": 40.2}
+{"chain": "B", "seed": 1, "arm": "DSL-C", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 3, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 43, "seconds": 45.7}
+{"chain": "B", "seed": 1, "arm": "TYPED", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 16.7}
+{"chain": "B", "seed": 1, "arm": "TYPED", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 3, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 20, "seconds": 17.5}
+{"chain": "B", "seed": 1, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 25, "seconds": 14.1}
+{"chain": "B", "seed": 1, "arm": "TYPED", "step": 4, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 5.1}
+{"chain": "B", "seed": 1, "arm": "TYPED", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 49, "seconds": 40.5}
+{"chain": "B", "seed": 1, "arm": "TYPED", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 59, "seconds": 14.9}
+{"chain": "B", "seed": 1, "arm": "TYPED", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 60, "seconds": 5.0}
+{"chain": "B", "seed": 1, "arm": "RULES", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 9.7}
+{"chain": "B", "seed": 1, "arm": "RULES", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 15, "seconds": 10.8}
+{"chain": "B", "seed": 1, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 20, "seconds": 7.3}
+{"chain": "B", "seed": 1, "arm": "RULES", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 23, "seconds": 17.7}
+{"chain": "B", "seed": 1, "arm": "RULES", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 38, "seconds": 36.4}
+{"chain": "B", "seed": 1, "arm": "RULES", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 45, "seconds": 22.8}
+{"chain": "B", "seed": 1, "arm": "RULES", "step": 7, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 47, "seconds": 11.2}
+{"chain": "B", "seed": 2, "arm": "PY", "step": 1, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 7, "seconds": 35.5}
+{"chain": "B", "seed": 2, "arm": "PY", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 7, "seconds": 21.0}
+{"chain": "B", "seed": 2, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 7, "seconds": 34.1}
+{"chain": "B", "seed": 2, "arm": "PY", "step": 4, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 14, "seconds": 39.9}
+{"chain": "B", "seed": 2, "arm": "PY", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 25, "seconds": 23.4}
+{"chain": "B", "seed": 2, "arm": "PY", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 41, "seconds": 23.6}
+{"chain": "B", "seed": 2, "arm": "PY", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 41, "seconds": 39.4}
+{"chain": "B", "seed": 2, "arm": "DSL-U", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 47.3}
+{"chain": "B", "seed": 2, "arm": "DSL-U", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 8, "seconds": 8.4}
+{"chain": "B", "seed": 2, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 13, "seconds": 34.9}
+{"chain": "B", "seed": 2, "arm": "DSL-U", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 16, "seconds": 47.0}
+{"chain": "B", "seed": 2, "arm": "DSL-U", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 31, "seconds": 67.8}
+{"chain": "B", "seed": 2, "arm": "DSL-U", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 42, "seconds": 15.2}
+{"chain": "B", "seed": 2, "arm": "DSL-U", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 46, "seconds": 15.6}
+{"chain": "B", "seed": 2, "arm": "DSL-C", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 0.0}
+{"chain": "B", "seed": 2, "arm": "DSL-C", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 8, "seconds": 0.0}
+{"chain": "B", "seed": 2, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 13, "seconds": 0.0}
+{"chain": "B", "seed": 2, "arm": "DSL-C", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 16, "seconds": 0.0}
+{"chain": "B", "seed": 2, "arm": "DSL-C", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 31, "seconds": 0.0}
+{"chain": "B", "seed": 2, "arm": "DSL-C", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 3, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 40, "seconds": 29.5}
+{"chain": "B", "seed": 2, "arm": "DSL-C", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 41, "seconds": 31.0}
+{"chain": "B", "seed": 2, "arm": "TYPED", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 16.8}
+{"chain": "B", "seed": 2, "arm": "TYPED", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 3, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 19, "seconds": 17.5}
+{"chain": "B", "seed": 2, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 24, "seconds": 18.6}
+{"chain": "B", "seed": 2, "arm": "TYPED", "step": 4, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 5.3}
+{"chain": "B", "seed": 2, "arm": "TYPED", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 48, "seconds": 59.6}
+{"chain": "B", "seed": 2, "arm": "TYPED", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 50, "seconds": 10.2}
+{"chain": "B", "seed": 2, "arm": "TYPED", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 50, "seconds": 5.0}
+{"chain": "B", "seed": 2, "arm": "RULES", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 7.7}
+{"chain": "B", "seed": 2, "arm": "RULES", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 15, "seconds": 8.0}
+{"chain": "B", "seed": 2, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 20, "seconds": 10.6}
+{"chain": "B", "seed": 2, "arm": "RULES", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 23, "seconds": 19.8}
+{"chain": "B", "seed": 2, "arm": "RULES", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 38, "seconds": 28.6}
+{"chain": "B", "seed": 2, "arm": "RULES", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 45, "seconds": 24.0}
+{"chain": "B", "seed": 2, "arm": "RULES", "step": 7, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 47, "seconds": 24.1}
+{"chain": "B", "seed": 3, "arm": "PY", "step": 1, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 7, "seconds": 32.9}
+{"chain": "B", "seed": 3, "arm": "PY", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 7, "seconds": 21.1}
+{"chain": "B", "seed": 3, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 7, "seconds": 26.5}
+{"chain": "B", "seed": 3, "arm": "PY", "step": 4, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 14, "seconds": 36.7}
+{"chain": "B", "seed": 3, "arm": "PY", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 27, "seconds": 42.2}
+{"chain": "B", "seed": 3, "arm": "PY", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 51, "seconds": 40.4}
+{"chain": "B", "seed": 3, "arm": "PY", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 51, "seconds": 19.3}
+{"chain": "B", "seed": 3, "arm": "DSL-U", "step": 1, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 5, "seconds": 15.2}
+{"chain": "B", "seed": 3, "arm": "DSL-U", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 13, "seconds": 25.5}
+{"chain": "B", "seed": 3, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 18, "seconds": 28.9}
+{"chain": "B", "seed": 3, "arm": "DSL-U", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 21, "seconds": 48.6}
+{"chain": "B", "seed": 3, "arm": "DSL-U", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 47.6}
+{"chain": "B", "seed": 3, "arm": "DSL-U", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 39, "seconds": 15.4}
+{"chain": "B", "seed": 3, "arm": "DSL-U", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 40, "seconds": 12.5}
+{"chain": "B", "seed": 3, "arm": "DSL-C", "step": 1, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 5, "seconds": 0.0}
+{"chain": "B", "seed": 3, "arm": "DSL-C", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 13, "seconds": 0.0}
+{"chain": "B", "seed": 3, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 18, "seconds": 0.0}
+{"chain": "B", "seed": 3, "arm": "DSL-C", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 21, "seconds": 0.0}
+{"chain": "B", "seed": 3, "arm": "DSL-C", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 0.0}
+{"chain": "B", "seed": 3, "arm": "DSL-C", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 43, "seconds": 27.1}
+{"chain": "B", "seed": 3, "arm": "DSL-C", "step": 7, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 45, "seconds": 36.7}
+{"chain": "B", "seed": 3, "arm": "TYPED", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 16.7}
+{"chain": "B", "seed": 3, "arm": "TYPED", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 19, "seconds": 11.3}
+{"chain": "B", "seed": 3, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 24, "seconds": 16.5}
+{"chain": "B", "seed": 3, "arm": "TYPED", "step": 4, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 5.1}
+{"chain": "B", "seed": 3, "arm": "TYPED", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 48, "seconds": 42.4}
+{"chain": "B", "seed": 3, "arm": "TYPED", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 56, "seconds": 15.3}
+{"chain": "B", "seed": 3, "arm": "TYPED", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 57, "seconds": 5.0}
+{"chain": "B", "seed": 3, "arm": "RULES", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 7.4}
+{"chain": "B", "seed": 3, "arm": "RULES", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 15, "seconds": 9.8}
+{"chain": "B", "seed": 3, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 17, "seconds": 0.0}
+{"chain": "B", "seed": 3, "arm": "RULES", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 20, "seconds": 16.2}
+{"chain": "B", "seed": 3, "arm": "RULES", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 35, "seconds": 15.4}
+{"chain": "B", "seed": 3, "arm": "RULES", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 42, "seconds": 22.3}
+{"chain": "B", "seed": 3, "arm": "RULES", "step": 7, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 44, "seconds": 14.4}
+{"chain": "B", "seed": 4, "arm": "PY", "step": 1, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 7, "seconds": 35.8}
+{"chain": "B", "seed": 4, "arm": "PY", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 7, "seconds": 21.2}
+{"chain": "B", "seed": 4, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 7, "seconds": 33.4}
+{"chain": "B", "seed": 4, "arm": "PY", "step": 4, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 14, "seconds": 37.1}
+{"chain": "B", "seed": 4, "arm": "PY", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 26, "seconds": 23.3}
+{"chain": "B", "seed": 4, "arm": "PY", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 42, "seconds": 20.3}
+{"chain": "B", "seed": 4, "arm": "PY", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 42, "seconds": 29.7}
+{"chain": "B", "seed": 4, "arm": "DSL-U", "step": 1, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 6, "seconds": 30.9}
+{"chain": "B", "seed": 4, "arm": "DSL-U", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": false, "distance_to_oracle": 6, "seconds": 9.1}
+{"chain": "B", "seed": 4, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 11, "seconds": 38.8}
+{"chain": "B", "seed": 4, "arm": "DSL-U", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 14, "seconds": 45.3}
+{"chain": "B", "seed": 4, "arm": "DSL-U", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 29, "seconds": 50.2}
+{"chain": "B", "seed": 4, "arm": "DSL-U", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 51.9}
+{"chain": "B", "seed": 4, "arm": "DSL-U", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 15.8}
+{"chain": "B", "seed": 4, "arm": "DSL-C", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 32.5}
+{"chain": "B", "seed": 4, "arm": "DSL-C", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 8, "seconds": 8.7}
+{"chain": "B", "seed": 4, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 13, "seconds": 36.2}
+{"chain": "B", "seed": 4, "arm": "DSL-C", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 16, "seconds": 62.3}
+{"chain": "B", "seed": 4, "arm": "DSL-C", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 31, "seconds": 67.7}
+{"chain": "B", "seed": 4, "arm": "DSL-C", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 38, "seconds": 63.6}
+{"chain": "B", "seed": 4, "arm": "DSL-C", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 41, "seconds": 30.6}
+{"chain": "B", "seed": 4, "arm": "TYPED", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 18.3}
+{"chain": "B", "seed": 4, "arm": "TYPED", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 20, "seconds": 13.2}
+{"chain": "B", "seed": 4, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 25, "seconds": 11.6}
+{"chain": "B", "seed": 4, "arm": "TYPED", "step": 4, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 5.3}
+{"chain": "B", "seed": 4, "arm": "TYPED", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 49, "seconds": 57.6}
+{"chain": "B", "seed": 4, "arm": "TYPED", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 59, "seconds": 6.8}
+{"chain": "B", "seed": 4, "arm": "TYPED", "step": 7, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 60, "seconds": 5.1}
+{"chain": "B", "seed": 4, "arm": "RULES", "step": 1, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 7, "seconds": 9.3}
+{"chain": "B", "seed": 4, "arm": "RULES", "step": 2, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 15, "seconds": 9.7}
+{"chain": "B", "seed": 4, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 20, "seconds": 0.0}
+{"chain": "B", "seed": 4, "arm": "RULES", "step": 4, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 23, "seconds": 17.8}
+{"chain": "B", "seed": 4, "arm": "RULES", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 38, "seconds": 15.0}
+{"chain": "B", "seed": 4, "arm": "RULES", "step": 6, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 45, "seconds": 27.6}
+{"chain": "B", "seed": 4, "arm": "RULES", "step": 7, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 47, "seconds": 16.6}
+{"chain": "C", "seed": 0, "arm": "PY", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 1, "seconds": 22.1}
+{"chain": "C", "seed": 0, "arm": "PY", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 37.1}
+{"chain": "C", "seed": 0, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 27.0}
+{"chain": "C", "seed": 0, "arm": "PY", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 20.3}
+{"chain": "C", "seed": 0, "arm": "PY", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 24, "seconds": 21.6}
+{"chain": "C", "seed": 0, "arm": "PY", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 22.8}
+{"chain": "C", "seed": 0, "arm": "PY", "step": 7, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 38.3}
+{"chain": "C", "seed": 0, "arm": "DSL-U", "step": 1, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 2, "seconds": 63.7}
+{"chain": "C", "seed": 0, "arm": "DSL-U", "step": 2, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 5, "seconds": 66.0}
+{"chain": "C", "seed": 0, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 10, "seconds": 0.0}
+{"chain": "C", "seed": 0, "arm": "DSL-U", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 12, "seconds": 0.0}
+{"chain": "C", "seed": 0, "arm": "DSL-U", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 24, "seconds": 9.7}
+{"chain": "C", "seed": 0, "arm": "DSL-U", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 32, "seconds": 28.2}
+{"chain": "C", "seed": 0, "arm": "DSL-U", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 71.5}
+{"chain": "C", "seed": 0, "arm": "DSL-C", "step": 1, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 2, "seconds": 0.0}
+{"chain": "C", "seed": 0, "arm": "DSL-C", "step": 2, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 5, "seconds": 0.0}
+{"chain": "C", "seed": 0, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 10, "seconds": 0.0}
+{"chain": "C", "seed": 0, "arm": "DSL-C", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 15, "seconds": 0.0}
+{"chain": "C", "seed": 0, "arm": "DSL-C", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 35, "seconds": 68.2}
+{"chain": "C", "seed": 0, "arm": "DSL-C", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 43, "seconds": 44.3}
+{"chain": "C", "seed": 0, "arm": "DSL-C", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 47, "seconds": 65.8}
+{"chain": "C", "seed": 0, "arm": "TYPED", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 1, "seconds": 3.6}
+{"chain": "C", "seed": 0, "arm": "TYPED", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 7.9}
+{"chain": "C", "seed": 0, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 15, "seconds": 16.0}
+{"chain": "C", "seed": 0, "arm": "TYPED", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 26, "seconds": 9.4}
+{"chain": "C", "seed": 0, "arm": "TYPED", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 46, "seconds": 51.5}
+{"chain": "C", "seed": 0, "arm": "TYPED", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 50, "seconds": 19.9}
+{"chain": "C", "seed": 0, "arm": "TYPED", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 54, "seconds": 15.5}
+{"chain": "C", "seed": 0, "arm": "RULES", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 0, "seconds": 2.2}
+{"chain": "C", "seed": 0, "arm": "RULES", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 3, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 7, "seconds": 12.6}
+{"chain": "C", "seed": 0, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 7, "seconds": 5.9}
+{"chain": "C", "seed": 0, "arm": "RULES", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 12, "seconds": 22.3}
+{"chain": "C", "seed": 0, "arm": "RULES", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 32, "seconds": 34.0}
+{"chain": "C", "seed": 0, "arm": "RULES", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 40, "seconds": 14.8}
+{"chain": "C", "seed": 0, "arm": "RULES", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 44, "seconds": 13.4}
+{"chain": "C", "seed": 1, "arm": "PY", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 1, "seconds": 24.9}
+{"chain": "C", "seed": 1, "arm": "PY", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 26.6}
+{"chain": "C", "seed": 1, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 27.0}
+{"chain": "C", "seed": 1, "arm": "PY", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 17.2}
+{"chain": "C", "seed": 1, "arm": "PY", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 25, "seconds": 21.5}
+{"chain": "C", "seed": 1, "arm": "PY", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 37, "seconds": 23.0}
+{"chain": "C", "seed": 1, "arm": "PY", "step": 7, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 35, "seconds": 38.9}
+{"chain": "C", "seed": 1, "arm": "DSL-U", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 2, "seconds": 19.1}
+{"chain": "C", "seed": 1, "arm": "DSL-U", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 10, "seconds": 16.1}
+{"chain": "C", "seed": 1, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 10, "seconds": 15.9}
+{"chain": "C", "seed": 1, "arm": "DSL-U", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 195, "seconds": 11.2}
+{"chain": "C", "seed": 1, "arm": "DSL-U", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 215, "seconds": 8.5}
+{"chain": "C", "seed": 1, "arm": "DSL-U", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 221, "seconds": 8.5}
+{"chain": "C", "seed": 1, "arm": "DSL-U", "step": 7, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 233, "seconds": 13.3}
+{"chain": "C", "seed": 1, "arm": "DSL-C", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 2, "seconds": 0.0}
+{"chain": "C", "seed": 1, "arm": "DSL-C", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 10, "seconds": 0.0}
+{"chain": "C", "seed": 1, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 10, "seconds": 0.0}
+{"chain": "C", "seed": 1, "arm": "DSL-C", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 15, "seconds": 42.3}
+{"chain": "C", "seed": 1, "arm": "DSL-C", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 35, "seconds": 49.9}
+{"chain": "C", "seed": 1, "arm": "DSL-C", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 43, "seconds": 31.8}
+{"chain": "C", "seed": 1, "arm": "DSL-C", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 47, "seconds": 69.2}
+{"chain": "C", "seed": 1, "arm": "TYPED", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 1, "seconds": 3.7}
+{"chain": "C", "seed": 1, "arm": "TYPED", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 7.8}
+{"chain": "C", "seed": 1, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 2, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 10, "seconds": 10.2}
+{"chain": "C", "seed": 1, "arm": "TYPED", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 10, "seconds": 12.1}
+{"chain": "C", "seed": 1, "arm": "TYPED", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 30, "seconds": 56.5}
+{"chain": "C", "seed": 1, "arm": "TYPED", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 41, "seconds": 12.1}
+{"chain": "C", "seed": 1, "arm": "TYPED", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 45, "seconds": 18.4}
+{"chain": "C", "seed": 1, "arm": "RULES", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 1, "seconds": 2.8}
+{"chain": "C", "seed": 1, "arm": "RULES", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 8, "seconds": 3.4}
+{"chain": "C", "seed": 1, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 14, "seconds": 9.6}
+{"chain": "C", "seed": 1, "arm": "RULES", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 19, "seconds": 29.0}
+{"chain": "C", "seed": 1, "arm": "RULES", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 39, "seconds": 33.1}
+{"chain": "C", "seed": 1, "arm": "RULES", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 47, "seconds": 16.0}
+{"chain": "C", "seed": 1, "arm": "RULES", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 51, "seconds": 16.4}
+{"chain": "C", "seed": 2, "arm": "PY", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 1, "seconds": 24.6}
+{"chain": "C", "seed": 2, "arm": "PY", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 33.8}
+{"chain": "C", "seed": 2, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 27.1}
+{"chain": "C", "seed": 2, "arm": "PY", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 17.1}
+{"chain": "C", "seed": 2, "arm": "PY", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 22, "seconds": 21.6}
+{"chain": "C", "seed": 2, "arm": "PY", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 23.4}
+{"chain": "C", "seed": 2, "arm": "PY", "step": 7, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 32, "seconds": 39.0}
+{"chain": "C", "seed": 2, "arm": "DSL-U", "step": 1, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 2, "seconds": 62.6}
+{"chain": "C", "seed": 2, "arm": "DSL-U", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 11, "seconds": 15.6}
+{"chain": "C", "seed": 2, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 17, "seconds": 44.6}
+{"chain": "C", "seed": 2, "arm": "DSL-U", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 22, "seconds": 64.7}
+{"chain": "C", "seed": 2, "arm": "DSL-U", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 42, "seconds": 49.3}
+{"chain": "C", "seed": 2, "arm": "DSL-U", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 41, "seconds": 16.1}
+{"chain": "C", "seed": 2, "arm": "DSL-U", "step": 7, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 44, "seconds": 17.5}
+{"chain": "C", "seed": 2, "arm": "DSL-C", "step": 1, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 2, "seconds": 0.0}
+{"chain": "C", "seed": 2, "arm": "DSL-C", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 11, "seconds": 0.0}
+{"chain": "C", "seed": 2, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 17, "seconds": 0.0}
+{"chain": "C", "seed": 2, "arm": "DSL-C", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 22, "seconds": 0.0}
+{"chain": "C", "seed": 2, "arm": "DSL-C", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 42, "seconds": 0.0}
+{"chain": "C", "seed": 2, "arm": "DSL-C", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 50, "seconds": 32.3}
+{"chain": "C", "seed": 2, "arm": "DSL-C", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 54, "seconds": 49.6}
+{"chain": "C", "seed": 2, "arm": "TYPED", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 1, "seconds": 3.6}
+{"chain": "C", "seed": 2, "arm": "TYPED", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 7.3}
+{"chain": "C", "seed": 2, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 8, "seconds": 8.2}
+{"chain": "C", "seed": 2, "arm": "TYPED", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 8, "seconds": 8.8}
+{"chain": "C", "seed": 2, "arm": "TYPED", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 28, "seconds": 52.0}
+{"chain": "C", "seed": 2, "arm": "TYPED", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 39, "seconds": 12.0}
+{"chain": "C", "seed": 2, "arm": "TYPED", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 43, "seconds": 19.9}
+{"chain": "C", "seed": 2, "arm": "RULES", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 1, "seconds": 2.8}
+{"chain": "C", "seed": 2, "arm": "RULES", "step": 2, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 4, "seconds": 15.4}
+{"chain": "C", "seed": 2, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 9, "seconds": 11.8}
+{"chain": "C", "seed": 2, "arm": "RULES", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 14, "seconds": 23.7}
+{"chain": "C", "seed": 2, "arm": "RULES", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 27.3}
+{"chain": "C", "seed": 2, "arm": "RULES", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 42, "seconds": 26.0}
+{"chain": "C", "seed": 2, "arm": "RULES", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 46, "seconds": 15.6}
+{"chain": "C", "seed": 3, "arm": "PY", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 1, "seconds": 30.2}
+{"chain": "C", "seed": 3, "arm": "PY", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 33.7}
+{"chain": "C", "seed": 3, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 26.7}
+{"chain": "C", "seed": 3, "arm": "PY", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 21, "seconds": 17.1}
+{"chain": "C", "seed": 3, "arm": "PY", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 39.7}
+{"chain": "C", "seed": 3, "arm": "PY", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 31, "seconds": 23.9}
+{"chain": "C", "seed": 3, "arm": "PY", "step": 7, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 34, "seconds": 39.9}
+{"chain": "C", "seed": 3, "arm": "DSL-U", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 2, "seconds": 7.2}
+{"chain": "C", "seed": 3, "arm": "DSL-U", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 10, "seconds": 15.7}
+{"chain": "C", "seed": 3, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 10, "seconds": 12.9}
+{"chain": "C", "seed": 3, "arm": "DSL-U", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 10, "seconds": 16.4}
+{"chain": "C", "seed": 3, "arm": "DSL-U", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 30, "seconds": 43.2}
+{"chain": "C", "seed": 3, "arm": "DSL-U", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 38, "seconds": 25.4}
+{"chain": "C", "seed": 3, "arm": "DSL-U", "step": 7, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 38, "seconds": 16.9}
+{"chain": "C", "seed": 3, "arm": "DSL-C", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 2, "seconds": 0.0}
+{"chain": "C", "seed": 3, "arm": "DSL-C", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 10, "seconds": 0.0}
+{"chain": "C", "seed": 3, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 10, "seconds": 0.0}
+{"chain": "C", "seed": 3, "arm": "DSL-C", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 10, "seconds": 0.0}
+{"chain": "C", "seed": 3, "arm": "DSL-C", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 30, "seconds": 0.0}
+{"chain": "C", "seed": 3, "arm": "DSL-C", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 38, "seconds": 0.0}
+{"chain": "C", "seed": 3, "arm": "DSL-C", "step": 7, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 38, "seconds": 0.0}
+{"chain": "C", "seed": 3, "arm": "TYPED", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 1, "seconds": 4.6}
+{"chain": "C", "seed": 3, "arm": "TYPED", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 7.8}
+{"chain": "C", "seed": 3, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 13, "seconds": 7.1}
+{"chain": "C", "seed": 3, "arm": "TYPED", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 13, "seconds": 13.0}
+{"chain": "C", "seed": 3, "arm": "TYPED", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 33, "seconds": 43.6}
+{"chain": "C", "seed": 3, "arm": "TYPED", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 44, "seconds": 14.2}
+{"chain": "C", "seed": 3, "arm": "TYPED", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 48, "seconds": 19.1}
+{"chain": "C", "seed": 3, "arm": "RULES", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 0, "seconds": 1.8}
+{"chain": "C", "seed": 3, "arm": "RULES", "step": 2, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 3, "seconds": 34.2}
+{"chain": "C", "seed": 3, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 6, "seconds": 7.2}
+{"chain": "C", "seed": 3, "arm": "RULES", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 11, "seconds": 21.9}
+{"chain": "C", "seed": 3, "arm": "RULES", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 31, "seconds": 15.3}
+{"chain": "C", "seed": 3, "arm": "RULES", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 39, "seconds": 26.9}
+{"chain": "C", "seed": 3, "arm": "RULES", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 43, "seconds": 7.1}
+{"chain": "C", "seed": 4, "arm": "PY", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 1, "seconds": 24.5}
+{"chain": "C", "seed": 4, "arm": "PY", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 34.1}
+{"chain": "C", "seed": 4, "arm": "PY", "step": 3, "intent": "ReportSchemaMigration", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 9, "seconds": 27.2}
+{"chain": "C", "seed": 4, "arm": "PY", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 21, "seconds": 17.2}
+{"chain": "C", "seed": 4, "arm": "PY", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 37, "seconds": 21.5}
+{"chain": "C", "seed": 4, "arm": "PY", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 37, "seconds": 23.3}
+{"chain": "C", "seed": 4, "arm": "PY", "step": 7, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 39, "seconds": 38.5}
+{"chain": "C", "seed": 4, "arm": "DSL-U", "step": 1, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 2, "seconds": 51.2}
+{"chain": "C", "seed": 4, "arm": "DSL-U", "step": 2, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 5, "seconds": 46.3}
+{"chain": "C", "seed": 4, "arm": "DSL-U", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 10, "seconds": 53.2}
+{"chain": "C", "seed": 4, "arm": "DSL-U", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 12, "seconds": 14.8}
+{"chain": "C", "seed": 4, "arm": "DSL-U", "step": 5, "intent": "RegressionAwareValidation", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 27, "seconds": 16.7}
+{"chain": "C", "seed": 4, "arm": "DSL-U", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 39, "seconds": 10.2}
+{"chain": "C", "seed": 4, "arm": "DSL-U", "step": 7, "intent": "PatchApplyRecovery", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 37, "seconds": 35.0}
+{"chain": "C", "seed": 4, "arm": "DSL-C", "step": 1, "intent": "LocalizationContextRepair", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 2, "seconds": 0.0}
+{"chain": "C", "seed": 4, "arm": "DSL-C", "step": 2, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 5, "seconds": 0.0}
+{"chain": "C", "seed": 4, "arm": "DSL-C", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 10, "seconds": 0.0}
+{"chain": "C", "seed": 4, "arm": "DSL-C", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 15, "seconds": 48.6}
+{"chain": "C", "seed": 4, "arm": "DSL-C", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 35, "seconds": 46.5}
+{"chain": "C", "seed": 4, "arm": "DSL-C", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 43, "seconds": 44.8}
+{"chain": "C", "seed": 4, "arm": "DSL-C", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 47, "seconds": 45.9}
+{"chain": "C", "seed": 4, "arm": "TYPED", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 2, "seconds": 4.6}
+{"chain": "C", "seed": 4, "arm": "TYPED", "step": 2, "intent": "RegressionEvidence", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 10, "seconds": 7.9}
+{"chain": "C", "seed": 4, "arm": "TYPED", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 16, "seconds": 11.5}
+{"chain": "C", "seed": 4, "arm": "TYPED", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 16, "seconds": 10.8}
+{"chain": "C", "seed": 4, "arm": "TYPED", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 36, "seconds": 41.1}
+{"chain": "C", "seed": 4, "arm": "TYPED", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": true, "attempts": 3, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 48, "seconds": 28.4}
+{"chain": "C", "seed": 4, "arm": "TYPED", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 52, "seconds": 18.7}
+{"chain": "C", "seed": 4, "arm": "RULES", "step": 1, "intent": "LocalizationContextRepair", "deployed": true, "attempts": 1, "intent_ok": true, "chain_ok": true, "harness_valid": true, "distance_to_oracle": 0, "seconds": 2.2}
+{"chain": "C", "seed": 4, "arm": "RULES", "step": 2, "intent": "RegressionEvidence", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": true, "distance_to_oracle": 3, "seconds": 24.1}
+{"chain": "C", "seed": 4, "arm": "RULES", "step": 3, "intent": "ReportSchemaMigration", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 8, "seconds": 8.1}
+{"chain": "C", "seed": 4, "arm": "RULES", "step": 4, "intent": "ReplaceObsoleteTestTool", "deployed": true, "attempts": 2, "intent_ok": true, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 20, "seconds": 12.6}
+{"chain": "C", "seed": 4, "arm": "RULES", "step": 5, "intent": "RegressionAwareValidation", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 40, "seconds": 54.3}
+{"chain": "C", "seed": 4, "arm": "RULES", "step": 6, "intent": "RollbackOnBrokenBuild", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 48, "seconds": 16.8}
+{"chain": "C", "seed": 4, "arm": "RULES", "step": 7, "intent": "PatchApplyRecovery", "deployed": false, "attempts": 3, "intent_ok": false, "chain_ok": false, "harness_valid": false, "distance_to_oracle": 52, "seconds": 13.4}
+{
+  "DSL-C": {
+    "steps": 105,
+    "deployed": 26,
+    "intent_ok": 26,
+    "deployed_but_intent_wrong": 0,
+    "latent_faults_deployed": 10,
+    "harness_valid_steps": 36,
+    "chain_ok_steps": 11,
+    "final_chain_ok": 0,
+    "trajectories": 15,
+    "mean_final_distance": 46.666666666666664,
+    "calls": 274,
+    "tokens": 928579,
+    "longest_correct_prefix": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3,
+      0,
+      4,
+      0
+    ]
+  },
+  "DSL-U": {
+    "steps": 105,
+    "deployed": 60,
+    "intent_ok": 54,
+    "deployed_but_intent_wrong": 6,
+    "latent_faults_deployed": 46,
+    "harness_valid_steps": 28,
+    "chain_ok_steps": 17,
+    "final_chain_ok": 0,
+    "trajectories": 15,
+    "mean_final_distance": 52.266666666666666,
+    "calls": 201,
+    "tokens": 668580,
+    "longest_correct_prefix": [
+      0,
+      1,
+      0,
+      2,
+      2,
+      0,
+      2,
+      0,
+      1,
+      2,
+      0,
+      3,
+      0,
+      4,
+      0
+    ]
+  },
+  "PY": {
+    "steps": 105,
+    "deployed": 105,
+    "intent_ok": 101,
+    "deployed_but_intent_wrong": 4,
+    "latent_faults_deployed": 80,
+    "harness_valid_steps": 25,
+    "chain_ok_steps": 71,
+    "final_chain_ok": 3,
+    "trajectories": 15,
+    "mean_final_distance": 39.0,
+    "calls": 109,
+    "tokens": 727820,
+    "longest_correct_prefix": [
+      7,
+      6,
+      3,
+      7,
+      6,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "RULES": {
+    "steps": 105,
+    "deployed": 17,
+    "intent_ok": 17,
+    "deployed_but_intent_wrong": 0,
+    "latent_faults_deployed": 2,
+    "harness_valid_steps": 38,
+    "chain_ok_steps": 10,
+    "final_chain_ok": 0,
+    "trajectories": 15,
+    "mean_final_distance": 46.666666666666664,
+    "calls": 295,
+    "tokens": 938760,
+    "longest_correct_prefix": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      2,
+      1,
+      1,
+      1
+    ]
+  },
+  "TYPED": {
+    "steps": 105,
+    "deployed": 67,
+    "intent_ok": 60,
+    "deployed_but_intent_wrong": 7,
+    "latent_faults_deployed": 34,
+    "harness_valid_steps": 49,
+    "chain_ok_steps": 17,
+    "final_chain_ok": 0,
+    "trajectories": 15,
+    "mean_final_distance": 50.733333333333334,
+    "calls": 213,
+    "tokens": 1974460,
+    "longest_correct_prefix": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      4,
+      2,
+      2
+    ]
+  }
+}
+records: /home/majid/Documents/PROJECTS/md-he/artifacts/runs/20261220T222308_seqedit_qwen3-coder_30b

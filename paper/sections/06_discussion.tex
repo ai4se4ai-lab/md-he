@@ -4,7 +4,7 @@ The live smoke run exposed a failure class that the initial harness could not ha
 The structural results show that most detection power comes from the capability and information components, where typed ports and report bindings live.
 The sequential editing study shows where the approach helps first.
 Each unchecked harness edit carried defects into the next, so a chain of plausible edits produced harnesses that met many intents and were all invalid.
-Checked edits advanced more slowly but never introduced a fault.
+Checked edits advanced more slowly but never introduced a fault, and the extended study with three intent orders and two editors shows the same pattern with larger margins.
 Acceptance must compare against the incumbent's own diagnostics, because once the environment moves, a checked editor that insists on a fully valid result stalls on an outdated harness that is itself defective.
 \subsection*{When checking pays off}
 Static checking costs milliseconds, and a single rejected candidate saves at least one replay epoch.
@@ -12,14 +12,18 @@ The checks therefore pay off as soon as a meaningful share of candidates is inva
 E2-seq shows that this share is high for LLM-written edits.
 Every unchecked deployment in R2 and R3 was invalid, so in that setting checking is cheap insurance.
 The trade-off appears in progress, not in cost: checked arms deployed fewer changes.
-We expect better diagnostics and language documentation to close more of that gap than weaker checks would, which the extended study will test.
-The first request failed in every arm and seed, for the same construct each time.
+A one-page notation reference closed most of that gap: with it, the checked DSL arm of qwen3.8 27B deployed 86 of 105 steps, all valid, against 105 deployments of the unchecked arms, which ended no trajectory with a valid harness.
+Two costs remain.
+A checked editor that cannot get a migration past the verifier keeps an outdated harness, which reads stale fields after the shift.
+And an unchecked editor can satisfy a request's visible interface while the component does nothing, as the vacuous regression checks show; neither a witness nor a fixture run reveals this, only a check of the data flow.
 
 \subsection*{Guidance for practitioners}
 \begin{itemize}
 \item Check every harness change before deployment, and accept it when it introduces no new diagnostic, rather than requiring a fully valid result.
 \item Write change requests that name the components, fields and states they expect, because an editor cannot infer interface names that a request leaves implicit.
-\item Keep examples of every construct in the editor's prompt, because the construct without an example was the one that every representation failed.
+\item Keep examples of every construct in the editor's prompt, because the construct without an example was the one that every representation failed, and a one-page reference removed the failure.
+\item Make the parser accept what the editor actually writes, uniformly for every representation, because format rejections turn checking into stalling.
+\item Watch for checked editors that stall on a migration; a stalled harness becomes defective when the environment moves.
 \item Expect the main return of modelling in repeated change under environment shifts, not in a stable setting, where the fixture showed identical behaviour.
 \end{itemize}
 

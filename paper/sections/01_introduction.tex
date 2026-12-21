@@ -38,12 +38,12 @@ At this draft, the evaluation comprises:
 \item an environment parity check of \ParityTasks{} SWE-CI tasks;
 \item structural fault matrices over all 16 view masks and all \MatrixTenMasks{} component masks;
 \item a fixture demonstration;
-\item a sequential editing study with a local 30B editor model;
+\item a sequential editing study with two local editor models, three orders of seven changes and five representations (1,050 edit steps in its extended form);
 \item live debugging probes.
 \end{itemize}
 The main finding so far concerns sequences of harness changes.
 When an LLM edits the harness without checks, defects carry from one change into the next.
-With checks, every deployed change was valid, at the price of fewer deployed changes.
+With checks, no deployed change introduced a fault, and with the stronger editor every checked trajectory ended with a valid harness, against none of the unchecked ones.
 The confirmatory benchmark runs for RQ2--RQ4 are still to come.
 
 The paper makes the following contributions, each backed by an artefact in the replication package.
@@ -53,7 +53,7 @@ The paper makes the following contributions, each backed by an artefact in the r
 \item A library of \NumPrimitiveRules{} primitive and \NumCompositeRules{} composite typed graph rewrites for harness evolution, with explicit preserved interfaces and transactional composition, organised as a taxonomy of ten kinds of harness evolution.
 \item A verifier that returns PASS, FAIL or UNKNOWN with replayable witnesses, covering behaviour, data flow, typing, tool contracts, governance and budget.
 \item An adapted SWE-CI pipeline for arm64 hosts with an environment parity check against the published task metadata.
-\item Evidence that checked, modelled editing prevents compounding defects across a chain of LLM-written harness changes (\SeqCheckedFaulty{} of \SeqCheckedDeployed{} checked deployments faulty, against \SeqUncheckedFaulty{} of \SeqUncheckedDeployed{} unchecked), and that the benefit comes from checking rather than from the modelling syntax (RQ1).
+\item Evidence that checked, modelled editing prevents compounding defects across a chain of LLM-written harness changes (\SeqCheckedFaulty{} of \SeqCheckedDeployed{} checked deployments faulty in the first runs, against \SeqUncheckedFaulty{} of \SeqUncheckedDeployed{} unchecked; in the extended study, \SeqVADSLCFinalValid{} of 15 checked DSL trajectories against \SeqVAPyFinalValid{} of 15 unchecked Python trajectories end valid), and that the benefit comes from checking rather than from the modelling syntax (RQ1).
 \item Structural evidence that static detection is non-additive across views: only the full model detects all seeded faults, and \MatrixTenDetectNone{} of \MatrixTenMasks{} component masks detect none (RQ4).
 \item Two methodological lessons for paired experiments with local models: arms need a shared response cache and normalised logs, and harness change requests must name the interface elements they expect.
 \end{itemize}

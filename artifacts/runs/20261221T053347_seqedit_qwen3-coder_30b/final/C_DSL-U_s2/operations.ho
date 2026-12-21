@@ -1,0 +1,9 @@
+budget llm 6 tokens 40000 tools 20 tests 2 wall 1200 exhaust Abort {
+  alloc drafting llm 4
+  alloc checking tests 2 reserved
+}
+
+governance permissions [write_repo, exec_tests] scope ["**", "!tests/**"] {
+  gate DoneGate require_validation guard Done via Audit
+  gate SubmitGate require_validation guard Done via RegressionCheck
+}

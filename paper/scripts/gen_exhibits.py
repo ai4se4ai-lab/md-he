@@ -350,11 +350,64 @@ def seqedit():
     mac("SeqCheckedDeployed", checked["dep"]); mac("SeqCheckedFaulty", checked["faulty"])
 
 
+V4_RUNS = {"27B": "20261221T014343_seqedit_qwen3.8_27b", "30B": "20261220T222308_seqedit_qwen3-coder_30b",
+           "30BL": "20261221T053347_seqedit_qwen3-coder_30b", "27BL": "20261221T062841_seqedit_qwen3.8_27b"}
+V4_LABEL = {"27B": "qwen3.8 27B", "30B": "qwen3-coder 30B (strict)", "30BL": "qwen3-coder 30B (lenient)"}
+V4_ARM = {"PY": "Py", "DSL-U": "DSLU", "DSL-C": "DSLC", "TYPED": "Typed", "RULES": "Rules"}
+
+
+def seqedit_v4():
+    from mdahe.analysis.seqedit_fault_probe import FAULTS
+    from mdahe.analysis.seqedit_v4 import analyse
+    runs = REPO / "artifacts" / "runs"
+    if not all((runs / v / "rows.jsonl").exists() for v in V4_RUNS.values()):
+        (TAB / "seqedit_v4.tex").write_text("\\awaiting{E2-seq v4 runs}\n")
+        return
+    res = {k: analyse(runs / v) for k, v in V4_RUNS.items()}
+    lines = [r"\begin{tabular}{llrrrrrrr}", r"\toprule",
+             r"Editor & Arm & Deployed & Correct and valid (95\% CI) & Faulty: new/inherited & Final valid & "
+             r"Final valid intents (95\% CI) & Deadlocks under faults & Tokens (k) \\", r"\midrule"]
+    for k in ("27B", "30B", "30BL"):
+        r = res[k]
+        fp = REPO / "artifacts" / "analysis" / f"seqedit_faults_{V4_RUNS[k]}.json"
+        faults = json.loads(fp.read_text()) if fp.exists() else {}
+        for arm, a in r["arms"].items():
+            e, lo, hi = a["cv_rate_ci"]
+            fe, flo, fhi = a["final_valid_met_ci"]
+            fin = [v for n, v in faults.items() if isinstance(v, dict) and n.split("_s")[0].split("_")[-1] == arm
+                   and not n.startswith("oracle")]
+            dl = (f"{sum(1 for v in fin if any(v[f].get('crash') or v[f].get('deadlocks') for f in FAULTS))}/{len(fin)}"
+                  if fin else "--")
+            lines.append(f"{V4_LABEL[k]} & {arm} & {a['deployed']}/{a['steps']} & {a['correct_valid']} "
+                         f"({100*e:.0f}\\% [{100*lo:.0f}, {100*hi:.0f}]) & {a['faulty_introduced']}/{a['faulty_inherited']} & "
+                         f"{a['final_valid']}/{r['trajectories']} & {fe:.2f} [{flo:.2f}, {fhi:.2f}] & {dl} & "
+                         f"{a['tokens']/1000:.0f} \\\\")
+            if k in ("27B", "30BL"):
+                tag = ("A" if k == "27B" else "B") + V4_ARM[arm]
+                mac(f"SeqV{tag}CV", a["correct_valid"]); mac(f"SeqV{tag}Faulty", a["faulty"])
+                mac(f"SeqV{tag}FinalValid", a["final_valid"]); mac(f"SeqV{tag}Tokens", round(a["tokens"] / 1000))
+                mac(f"SeqV{tag}FVI", f"{fe:.1f}")
+        if k != "30BL":
+            lines.append(r"\addlinespace")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "seqedit_v4.tex").write_text("\n".join(lines) + "\n")
+    for k, tag in (("27B", "A"), ("30BL", "B"), ("30B", "S")):
+        for c, ct in (("DSL-C - PY", "DSLCPy"), ("DSL-C - DSL-U", "DSLCDSLU"), ("TYPED - PY", "TypedPy"),
+                      ("RULES - PY", "RulesPy"), ("DSL-C - RULES", "DSLCRules"), ("DSL-C - TYPED", "DSLCTyped")):
+            for meas, mt in (("cv_rate", "CV"), ("faulty_rate", "F")):
+                e, lo, hi = res[k]["contrasts"][c][meas]
+                mac(f"SeqV{tag}{ct}{mt}", f"{100*e:+.0f} [{100*lo:+.0f}, {100*hi:+.0f}]")
+    same = all(res["27B"]["arms"][a]["correct_valid"] == res["27BL"]["arms"][a]["correct_valid"] and
+               res["27B"]["arms"][a]["faulty"] == res["27BL"]["arms"][a]["faulty"] for a in res["27B"]["arms"])
+    mac("SeqVLenientSame", "identical" if same else "different")
+    (GEN / "seqedit_v4.json").write_text(json.dumps({"runs": V4_RUNS, "analysis": res}, indent=1, default=str))
+
+
 def main():
     GEN.mkdir(parents=True, exist_ok=True)
     TAB.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
-    parity(); matrix(); verifier_costs(); rules(); metamodel_stats(); tests(); fixture(); live(); seqedit(); class_diagram()
+    parity(); matrix(); verifier_costs(); rules(); metamodel_stats(); tests(); fixture(); live(); seqedit(); seqedit_v4(); class_diagram()
     evolution_exhibits()
     mac("GeneratedAt", time.strftime("%Y-%m-%d"))
     (GEN / "values.json").write_text(json.dumps(values, indent=2, default=str))

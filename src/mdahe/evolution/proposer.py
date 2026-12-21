@@ -7,6 +7,12 @@ and given in prose to LLM editors).  The same proposer, opportunity limits and
 selection algorithm are used for every edit-capable arm.  Slot 2 deterministically
 offers an exploratory alternative (which may be invalid or counterproductive)
 so that rejection paths are exercised under identical conditions for all arms.
+
+v2 (deviation D21): contract-driven migrations (ReportSchemaMigration,
+ReplaceObsoleteTestTool) take the primary slot ahead of every other intent.  In
+v1, RollbackOnBrokenBuild was inserted first, and with two proposals per boundary
+(one primary slot) it displaced triggered migrations at every boundary that
+also showed a broken build (first S7 run, report 5.10).
 """
 from __future__ import annotations
 
@@ -80,7 +86,8 @@ def intent(iid: str) -> dict:
 
 
 class RuleBasedProposer:
-    name = "rule-based-v1"
+    name = "rule-based-v2"
+    MIGRATIONS = ("ReportSchemaMigration", "ReplaceObsoleteTestTool")
 
     def propose(self, ev: dict, model: HarnessModel, slots: int, boundary: int = 0) -> list[dict]:
         names = {o.attrs.get("name") for o in model.all()}
@@ -120,6 +127,7 @@ class RuleBasedProposer:
             out.append("SafeRecoveryOnExhaustion")
         if ev["displaced"] and ev["invalid_outputs"]:
             out.append("ContextCompressionWithEvidence")
+        out = [i for i in out if i in self.MIGRATIONS] + [i for i in out if i not in self.MIGRATIONS]
         primary = out[: max(0, slots - 1)] if slots > 1 else out[:1]
         alt = EXPLORATORY[max(0, boundary // 2 - 1) % len(EXPLORATORY)] if slots > len(primary) else None
         res = [intent(i) for i in primary]

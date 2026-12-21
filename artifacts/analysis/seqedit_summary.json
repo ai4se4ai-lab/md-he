@@ -1,296 +1,309 @@
 {
- "20261220T105843_seqedit_qwen3-coder_30b": {
+ "20261221T014343_seqedit_qwen3.8_27b": {
   "PY": {
-   "trajectories": 2,
-   "steps": 14,
-   "deployed": 10,
-   "deployed_correct": 4,
-   "deployed_correct_valid": 0,
-   "faulty_deployed": 10,
+   "trajectories": 15,
+   "steps": 105,
+   "deployed": 105,
+   "deployed_correct": 105,
+   "deployed_correct_valid": 42,
+   "faulty_deployed": 63,
    "final_intents_satisfied": [
-    2,
-    2
+    7,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    6,
+    7,
+    7,
+    6
    ],
    "final_valid": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
     false,
     false
    ],
    "final_valid_intents": [
     0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0
    ],
-   "calls": 22,
-   "tokens": 106012
+   "calls": 109,
+   "tokens": 740224
   },
   "DSL-U": {
-   "trajectories": 2,
-   "steps": 14,
-   "deployed": 10,
-   "deployed_correct": 4,
-   "deployed_correct_valid": 0,
-   "faulty_deployed": 10,
+   "trajectories": 15,
+   "steps": 105,
+   "deployed": 105,
+   "deployed_correct": 105,
+   "deployed_correct_valid": 33,
+   "faulty_deployed": 72,
    "final_intents_satisfied": [
-    2,
-    2
+    7,
+    7,
+    7,
+    7,
+    7,
+    6,
+    6,
+    6,
+    7,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
    ],
    "final_valid": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
     false,
     false
    ],
    "final_valid_intents": [
     0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
     0
    ],
-   "calls": 28,
-   "tokens": 73026
+   "calls": 111,
+   "tokens": 345536
   },
   "DSL-C": {
-   "trajectories": 2,
-   "steps": 14,
-   "deployed": 0,
-   "deployed_correct": 0,
-   "deployed_correct_valid": 0,
+   "trajectories": 15,
+   "steps": 105,
+   "deployed": 86,
+   "deployed_correct": 86,
+   "deployed_correct_valid": 86,
    "faulty_deployed": 0,
    "final_intents_satisfied": [
-    0,
-    0
+    6,
+    6,
+    5,
+    6,
+    6,
+    5,
+    5,
+    6,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
    ],
    "final_valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "final_valid_intents": [
+    6,
+    6,
+    5,
+    6,
+    6,
+    5,
+    5,
+    6,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "calls": 153,
+   "tokens": 494792
+  },
+  "TYPED": {
+   "trajectories": 15,
+   "steps": 105,
+   "deployed": 86,
+   "deployed_correct": 86,
+   "deployed_correct_valid": 73,
+   "faulty_deployed": 13,
+   "final_intents_satisfied": [
+    6,
+    6,
+    6,
+    6,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    5,
+    6,
+    5,
+    6,
+    5
+   ],
+   "final_valid": [
+    true,
+    true,
+    true,
+    true,
     false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
     false
    ],
    "final_valid_intents": [
+    6,
+    6,
+    6,
+    6,
     0,
+    6,
+    6,
+    6,
+    6,
+    6,
+    0,
+    6,
+    0,
+    6,
     0
    ],
-   "calls": 42,
-   "tokens": 98558
+   "calls": 158,
+   "tokens": 1549682
   },
   "RULES": {
-   "trajectories": 2,
-   "steps": 14,
-   "deployed": 3,
-   "deployed_correct": 1,
-   "deployed_correct_valid": 1,
-   "faulty_deployed": 0,
+   "trajectories": 15,
+   "steps": 105,
+   "deployed": 77,
+   "deployed_correct": 75,
+   "deployed_correct_valid": 75,
+   "faulty_deployed": 2,
    "final_intents_satisfied": [
-    0,
-    1
-   ],
-   "final_valid": [
-    false,
-    false
-   ],
-   "final_valid_intents": [
-    0,
-    0
-   ],
-   "calls": 39,
-   "tokens": 116165
-  }
- },
- "20261220T121623_seqedit_qwen3-coder_30b": {
-  "PY": {
-   "trajectories": 3,
-   "steps": 21,
-   "deployed": 18,
-   "deployed_correct": 8,
-   "deployed_correct_valid": 0,
-   "faulty_deployed": 18,
-   "final_intents_satisfied": [
-    2,
-    3,
-    3
-   ],
-   "final_valid": [
-    false,
-    false,
-    false
-   ],
-   "final_valid_intents": [
-    0,
-    0,
-    0
-   ],
-   "calls": 28,
-   "tokens": 136683
-  },
-  "DSL-U": {
-   "trajectories": 3,
-   "steps": 21,
-   "deployed": 14,
-   "deployed_correct": 4,
-   "deployed_correct_valid": 0,
-   "faulty_deployed": 14,
-   "final_intents_satisfied": [
+    6,
+    6,
+    6,
+    5,
+    5,
+    6,
     1,
+    6,
     1,
-    2
+    6,
+    6,
+    6,
+    5,
+    5,
+    5
    ],
    "final_valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
     false,
+    true,
     false,
-    false
-   ],
-   "final_valid_intents": [
-    0,
-    0,
-    0
-   ],
-   "calls": 44,
-   "tokens": 109815
-  },
-  "DSL-C": {
-   "trajectories": 3,
-   "steps": 21,
-   "deployed": 12,
-   "deployed_correct": 9,
-   "deployed_correct_valid": 9,
-   "faulty_deployed": 0,
-   "final_intents_satisfied": [
-    3,
-    3,
-    3
-   ],
-   "final_valid": [
+    true,
+    true,
+    true,
     true,
     true,
     true
    ],
    "final_valid_intents": [
-    3,
-    3,
-    3
-   ],
-   "calls": 47,
-   "tokens": 111072
-  },
-  "RULES": {
-   "trajectories": 3,
-   "steps": 21,
-   "deployed": 6,
-   "deployed_correct": 5,
-   "deployed_correct_valid": 4,
-   "faulty_deployed": 1,
-   "final_intents_satisfied": [
-    2,
-    2,
-    2
-   ],
-   "final_valid": [
-    false,
-    true,
-    true
-   ],
-   "final_valid_intents": [
+    6,
+    6,
+    6,
+    5,
+    5,
+    6,
     0,
-    2,
-    2
-   ],
-   "calls": 59,
-   "tokens": 174482
-  }
- },
- "20261220T125559_seqedit_qwen3-coder_30b": {
-  "PY": {
-   "trajectories": 3,
-   "steps": 21,
-   "deployed": 15,
-   "deployed_correct": 12,
-   "deployed_correct_valid": 0,
-   "faulty_deployed": 15,
-   "final_intents_satisfied": [
-    4,
-    4,
-    4
-   ],
-   "final_valid": [
-    false,
-    false,
-    false
-   ],
-   "final_valid_intents": [
+    6,
     0,
-    0,
-    0
+    6,
+    6,
+    6,
+    5,
+    5,
+    5
    ],
-   "calls": 33,
-   "tokens": 149883
-  },
-  "DSL-U": {
-   "trajectories": 3,
-   "steps": 21,
-   "deployed": 16,
-   "deployed_correct": 8,
-   "deployed_correct_valid": 0,
-   "faulty_deployed": 16,
-   "final_intents_satisfied": [
-    3,
-    2,
-    1
-   ],
-   "final_valid": [
-    false,
-    false,
-    false
-   ],
-   "final_valid_intents": [
-    0,
-    0,
-    0
-   ],
-   "calls": 41,
-   "tokens": 100524
-  },
-  "DSL-C": {
-   "trajectories": 3,
-   "steps": 21,
-   "deployed": 10,
-   "deployed_correct": 10,
-   "deployed_correct_valid": 10,
-   "faulty_deployed": 0,
-   "final_intents_satisfied": [
-    2,
-    4,
-    4
-   ],
-   "final_valid": [
-    true,
-    true,
-    true
-   ],
-   "final_valid_intents": [
-    2,
-    4,
-    4
-   ],
-   "calls": 48,
-   "tokens": 111315
-  },
-  "RULES": {
-   "trajectories": 3,
-   "steps": 21,
-   "deployed": 6,
-   "deployed_correct": 6,
-   "deployed_correct_valid": 6,
-   "faulty_deployed": 0,
-   "final_intents_satisfied": [
-    2,
-    2,
-    2
-   ],
-   "final_valid": [
-    true,
-    true,
-    true
-   ],
-   "final_valid_intents": [
-    2,
-    2,
-    2
-   ],
-   "calls": 57,
-   "tokens": 168740
+   "calls": 196,
+   "tokens": 623531
   }
  }
 }
