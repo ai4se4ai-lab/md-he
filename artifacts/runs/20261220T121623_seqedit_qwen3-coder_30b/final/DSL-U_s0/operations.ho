@@ -1,0 +1,7 @@
+budget llm 8 tokens 60000 tools 30 tests 5 wall 1800 exhaust Failed {
+  alloc analysis llm 2
+  alloc repair llm 4
+}
+
+governance permissions [read_repo, write_repo, exec_tests] scope ["**", "!tests/**"] {
+}

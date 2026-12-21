@@ -1,0 +1,6 @@
+{"cond": "S0", "task": "mkdocstrings__griffe__22a44a__9b98da", "arm": "FIXED", "seed": 0, "seq": [14, 14, 14, 14, 14, 14], "init": 14, "target": 88, "evoscore": 0.0, "accepted": [], "seconds": 224}
+{"cond": "S0", "task": "mkdocstrings__griffe__22a44a__9b98da", "arm": "NOEVO", "seed": 0, "seq": [14, 14, 14, 14, 14, 14], "init": 14, "target": 88, "evoscore": 0.0, "accepted": [], "seconds": 14}
+{"cond": "S0", "task": "eliben__pycparser__7f6b34__6ba954", "arm": "FIXED", "seed": 0, "seq": [88, 88, 88, 88, 88, 88], "init": 88, "target": 96, "evoscore": 0.0, "accepted": [], "seconds": 193}
+{"cond": "S0", "task": "eliben__pycparser__7f6b34__6ba954", "arm": "NOEVO", "seed": 0, "seq": [88, 88, 88, 88, 88, 88], "init": 88, "target": 96, "evoscore": 0.0, "accepted": [], "seconds": 86}
+{"cond": "S0", "task": "lepture__mistune__ff8312__28e7d4", "arm": "FIXED", "seed": 0, "seq": [936, 936, 936, 936, 936, 936], "init": 943, "target": 957, "evoscore": -0.0074, "accepted": [], "seconds": 220}
+{"cond": "S0", "task": "lepture__mistune__ff8312__28e7d4", "arm": "NOEVO", "seed": 0, "seq": [943, 943, 943, 943, 943, 943], "init": 943, "target": 957, "evoscore": 0.0, "accepted": [], "seconds": 63}

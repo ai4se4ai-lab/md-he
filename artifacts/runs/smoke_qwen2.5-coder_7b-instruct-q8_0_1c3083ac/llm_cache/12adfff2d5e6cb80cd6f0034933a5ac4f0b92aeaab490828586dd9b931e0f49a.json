@@ -1,0 +1,1 @@
+{"text": "```json\n{\n  \"files\": [\n    \"pycparser/c_parser.py\",\n    \"pycparser/c_lexer.py\",\n    \"pycparser/plyparser.py\"\n  ]\n}\n```", "input_tokens": 1729, "output_tokens": 43, "model": "qwen2.5-coder:7b-instruct-q8_0"}

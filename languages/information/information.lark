@@ -1,0 +1,44 @@
+// Information view (P, X, K).
+// P: typed prompt templates (LMQL-inspired typed holes) with a named JSON
+//    output schema.  X: stratified relational context assembly -- scope filter,
+//    then ranking, deterministic tie-breaking and token-budgeted truncation.
+// K: memory stores with scope, key, retention, expiry, dedup, update policy and
+//    schema version (migration is explicit, never implicit).
+start: item*
+?item: schema | context | memory | prompt
+
+schema: "schema" NAME "version" INT "{" sfield+ "}"
+sfield: "field" NAME ":" type_expr "at" STRING
+
+context: "context" NAME "limit" INT ctx_opt* "{" csource* "}"
+ctx_opt: "reserve" INT           -> opt_reserve
+       | "rank" NAME             -> opt_rank
+       | "truncate" NAME         -> opt_truncate
+csource: "source" NAME ":" NAME src_opt*
+src_opt: "field" STRING          -> opt_field
+       | "schema" NAME           -> opt_schema
+       | "store" NAME            -> opt_store
+       | "priority" INT          -> opt_priority
+       | "scope" NAME            -> opt_scope
+
+memory: "memory" NAME "scope" NAME "key" STRING "retain" INT mem_opt*
+mem_opt: "expiry" INT                   -> opt_expiry
+       | "dedup"                        -> opt_dedup
+       | "nodedup"                      -> opt_nodedup
+       | "update" NAME                  -> opt_update
+       | "schema" NAME "version" INT    -> opt_mschema
+       | "writeOn" name_list            -> opt_writeon
+
+prompt: "prompt" NAME "role" STRING "version" INT "output" NAME "{" pvar* "text" STRING "}"
+pvar: "var" NAME ":" type_expr OPTIONAL? ("from" NAME "." NAME)?
+OPTIONAL: "optional"
+
+type_expr: NAME ("<" type_expr ("," type_expr)* ">")?
+name_list: "[" (NAME ("," NAME)*)? "]"
+%import common.CNAME -> NAME
+%import common.INT
+%import common.ESCAPED_STRING -> STRING
+%import common.WS
+%ignore WS
+COMMENT: /#[^\n]*/
+%ignore COMMENT

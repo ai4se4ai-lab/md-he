@@ -1,0 +1,10 @@
+{
+  "mask": "1111",
+  "version": 2,
+  "parent": "85f06b687fdf4d11d9612af18f479f2129f96c169dc39aa006ec6968a9485eb6",
+  "digest": "2636e553e7901cd0ba0a77b1e5b7941048d3ef245a06b3ac307a7dd21403e57b",
+  "meta": {
+    "intent": "RegressionAwareValidation",
+    "epoch": 4
+  }
+}

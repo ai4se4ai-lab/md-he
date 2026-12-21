@@ -1,0 +1,29 @@
+id: AddBoundedRetry
+version: 1
+dimensions: [W]
+motivation: "A failed check should be retried a bounded number of times."
+params:
+  src: {type: str}
+  event: {type: str}
+  dst: {type: str}
+  visits: {type: int}
+  priority: {type: int, default: 1}
+lhs:
+  nodes:
+    wf: {cls: Workflow}
+    a: {cls: State, where: {name: $src}}
+    b: {cls: State, where: {name: $dst}}
+interface: [wf, a, b]
+nacs:
+  - nodes: {x: {cls: Transition, where: {event: $event}}}
+    edges: [[x, source, a], [x, target, b]]
+rhs:
+  nodes:
+    t: {cls: Transition, id: "Transition:$src.$event.$dst", attrs: {event: $event, priority: $priority}}
+  edges: [[wf, transitions, t], [t, source, a], [t, target, b]]
+set:
+  b: {maxVisits: $visits}
+read_set: [Workflow, State, Transition]
+write_set: [Transition, State.maxVisits]
+post: "State.allInstances()->forAll(s | s.name = '$dst' implies s.maxVisits = $visits)"
+inverse: snapshot

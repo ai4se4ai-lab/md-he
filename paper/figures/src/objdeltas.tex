@@ -1,0 +1,69 @@
+% Object-level deltas of the running example (abstract syntax, UML object notation), taken from
+% the object diff of mdahe.matrix.chain(): H0->H1 (RegressionEvidence) and H2->H3 (ReportSchemaMigration).
+\begin{tikzpicture}[font=\scriptsize,
+  obj/.style={rectangle split, rectangle split parts=2, draw, align=left, inner sep=2pt,
+              rectangle split part align={center,left}},
+  old/.style={obj, fill=white},
+  new/.style={obj, fill=view2, very thick},
+  chg/.style={obj, fill=view1, very thick},
+  comp/.style={{Diamond[length=2.4mm,width=1.6mm]}-{Latex[length=1.4mm]}},
+  link/.style={-{Straight Barb[length=1.5mm]}},
+  nlink/.style={-{Straight Barb[length=1.6mm]}, very thick},
+  byname/.style={densely dashed, -{Straight Barb[length=1.5mm]}},
+  lab/.style={font=\tiny, fill=white, inner sep=0.6pt},
+  stepno/.style={circle, draw, fill=black, text=white, font=\tiny\bfseries, inner sep=0.8pt}]
+% ---------------- (a) H0 -> H1 ----------------
+\node[anchor=west, font=\small\bfseries] at (-1.2,2.1) {(a) $H_0 \to H_1$: \texttt{RegressionEvidence} (workflow unchanged)};
+\node[old, fill=view0] (ws) at (0,0) {\underline{WritePatch : State}\nodepart{second}kind = task};
+\node[old] (pp) at (3.7,0.95) {\underline{PatchPrompt : PromptTemplate}\nodepart{second}version = 1};
+\node[old] (pc) at (3.7,-0.95) {\underline{PatchCtx : ContextPolicy}\nodepart{second}tokenLimit = 2500};
+\node[new] (tv) at (7.9,0.95) {\underline{lost : TemplateVar}\nodepart{second}type = List$\langle$TestId$\rangle$\\required = false};
+\node[new] (cs) at (7.9,-0.95) {\underline{lost : ContextSource}\nodepart{second}kind = memory\\field = "newly\_lost"\\priority = 9};
+\node[new] (ms) at (12.0,-0.95) {\underline{PassedTests : MemoryStore}\nodepart{second}scope = trajectory\\keyField = "test\_id"\\retention = 500\\updatePolicy = upsert\\writeOn = [epoch\_end]};
+\node[old] (rs) at (12.0,0.95) {\underline{Report : ReportSchema}\nodepart{second}version = 1};
+\draw[link] (ws.east) -- node[lab, above, sloped, pos=0.62]{prompt} (pp.west);
+\draw[link] (ws.east) -- node[lab, below, sloped, pos=0.62]{context} (pc.west);
+\draw[comp, very thick] (pp.east) -- node[lab, above]{variables} (pp.east -| tv.west);
+\draw[comp, very thick] (pc.east) -- node[lab, above]{sources} (pc.east -| cs.west);
+\draw[nlink] (tv.south) -- node[lab, right]{source} (cs.north);
+\draw[nlink] ([yshift=3mm]cs.east) -- node[lab, above]{memory} ([yshift=3mm]cs.east -| ms.west);
+\draw[nlink] (ms.north) -- node[lab, right]{schema} (rs.south);
+\node[stepno] at (ms.north east) {1};
+\node[stepno] at (cs.north east) {2};
+\node[stepno] at (tv.north east) {3};
+\node[font=\tiny, align=left, anchor=north west] at (-1.2,-1.75)
+  {\tikz[baseline=-0.6ex]\node[stepno]{1};~\texttt{IntroduceFailureStore}\quad
+   \tikz[baseline=-0.6ex]\node[stepno]{2};~\texttt{AddSource}\quad
+   \tikz[baseline=-0.6ex]\node[stepno]{3};~\texttt{BindRequiredEvidence}};
+% ---------------- (b) H2 -> H3 ----------------
+\begin{scope}[yshift=-4.9cm]
+\node[anchor=west, font=\small\bfseries] at (-1.2,1.55) {(b) $H_2 \to H_3$: \texttt{ReportSchemaMigration} under report v2};
+% before
+\node[old] (r0) at (0.4,0.3) {\underline{Report : ReportSchema}\nodepart{second}version = 1};
+\node[old] (f0) at (0.4,-1.3) {\underline{failed\_tests : SchemaField}\nodepart{second}path = "failed\_tests"};
+\node[old] (m0) at (4.7,0.3) {\underline{PassedTests : MemoryStore}\nodepart{second}schemaVersion = 1};
+\node[old] (s0) at (4.7,-1.3) {\underline{latest : ContextSource}\nodepart{second}kind = report\\field = "failed\_tests"};
+\draw[comp] (r0.south) -- node[lab, right]{fields} (f0.north);
+\draw[link] (m0.west) -- node[lab, above]{schema} (r0.east);
+\draw[byname] (s0.west) -- node[lab, above]{by name} (f0.east);
+\node[font=\tiny, anchor=north] at (2.5,-2.25) {$H_2$ (two such sources, in LocalizeCtx and PatchCtx)};
+\node[font=\large] at (7.0,-0.5) {$\Rightarrow$};
+% after
+\node[chg] (r1) at (9.3,0.3) {\underline{Report : ReportSchema}\nodepart{second}\textbf{version = 2}};
+\node[new] (f1) at (9.3,-1.3) {\underline{failing\_ids : SchemaField}\nodepart{second}path = "failures[].test.id"};
+\node[chg] (m1) at (13.6,0.3) {\underline{PassedTests : MemoryStore}\nodepart{second}\textbf{schemaVersion = 2}};
+\node[chg] (s1) at (13.6,-1.3) {\underline{latest : ContextSource}\nodepart{second}kind = report\\\textbf{field = "failing\_ids"}};
+\draw[comp, very thick] (r1.south) -- node[lab, right]{fields} (f1.north);
+\draw[link] (m1.west) -- node[lab, above]{schema} (r1.east);
+\draw[byname, very thick] (s1.west) -- node[lab, above]{by name} (f1.east);
+\node[font=\tiny, anchor=north] at (11.4,-2.25) {$H_3$ (record keys of stored entries migrated in the same transaction)};
+\node[stepno] at (f1.north east) {1};
+\node[stepno] at (s1.north east) {2};
+\node[stepno] at (m1.north east) {3};
+\node[font=\tiny, align=left, anchor=north west] at (-1.2,-2.75)
+  {\tikz[baseline=-0.6ex]\node[stepno]{1};~\texttt{RenameSchemaField}\quad
+   \tikz[baseline=-0.6ex]\node[stepno]{2};~\texttt{RebindSourceField} (twice)\quad
+   \tikz[baseline=-0.6ex]\node[stepno]{3};~\texttt{MigrateMemorySchema}\qquad
+   green: created, orange: attribute changed, bold: new value};
+\end{scope}
+\end{tikzpicture}

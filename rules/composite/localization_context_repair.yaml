@@ -1,0 +1,16 @@
+id: LocalizationContextRepair
+version: 1
+description: >
+  Observed with qwen3-coder:30b on SWE-CI adapted tasks (griffe, pynetbox): the long
+  failing-test list filled LocalizeCtx (1500 tokens) and displaced the repository file
+  list, so the model returned no files and the epoch ended.  The composite enlarges the
+  localization budget and ranks the file list above the failure list and logs.
+motivation: "Localization returned no files while the file list was displaced from the context."
+affected_views: [Information]
+params:
+  tokens: {type: int, default: 5000}
+steps:
+  - rule: SetTokenLimit
+    params: {ctx: LocalizeCtx, tokens: $tokens}
+  - rule: SetSourcePriority
+    params: {ctx: LocalizeCtx, src: files, priority: 5}

@@ -1,0 +1,64 @@
+id,section,locator,evidence_type,source,revision,filter,script,assumptions,status
+C01,approach,metamodel classes,implementation,src/mdahe/metamodel/spec.py,working tree,,paper/scripts/gen_exhibits.py,,generated
+C02,approach,OCL invariants,implementation,metamodel/constraints/harness.ocl,working tree,,paper/scripts/gen_exhibits.py,,generated
+C03,approach,rule counts,implementation,rules,working tree,,paper/scripts/gen_exhibits.py,,generated
+C04,approach,verifier cost table,measurement,src/mdahe/matrix.py,working tree,20 reps,paper/scripts/gen_exhibits.py,single host,generated
+C05,approach,deadlock witness,test,tests/unit/test_verifier.py,working tree,test_deadlock_witness_replayable,,,verified
+C06,approach,stale-snippet counterexample,run record,artifacts/fixture/counterexamples/regression_aware_validation_v1.yaml,working tree,,,fixture,verified
+C07,design,parity table,measurement,work/swe-ci,local,parity.json,paper/scripts/gen_exhibits.py,arm64 rebuild,generated
+C08,design,EvoScore parity,test,tests/differential/test_metrics_parity.py,working tree,3000 cases,,,verified
+C09,results,16-mask matrix,analysis,src/mdahe/matrix.py,working tree,,paper/scripts/gen_exhibits.py,synthetic faults,generated
+C10,results,1024-mask matrix,analysis,src/mdahe/matrix.py,working tree,,paper/scripts/gen_exhibits.py,synthetic faults,generated
+C11,results,fixture table,run record,artifacts/runs,working tree,latest demo,paper/scripts/gen_exhibits.py,fixture,generated
+C12,results,live smoke table,run record,artifacts/runs,working tree,smoke S0,paper/scripts/gen_exhibits.py,debugging only,generated
+C13,related,SWE-CI,prior work,arXiv:2603.03823,v4,,,,verified abstract page
+C14,related,AHE,prior work,arXiv:2604.25850,v5,,,,verified abstract page
+C15,related,Live-SWE-agent,prior work,arXiv:2511.13646,v3,,,,verified abstract page
+C15,approach,running-example delta table,implementation,src/mdahe/matrix.py,working tree,chain(),paper/scripts/gen_exhibits.py,object diff excludes root,generated
+C16,approach,rule taxonomy table,implementation,rules,working tree,,paper/scripts/gen_exhibits.py,rule listed under every dimension it writes,generated
+C17,background,Bezivin 2005,prior work,doi:10.1007/s10270-005-0079-0,,,,,to verify
+C18,background,Brambilla et al. 2017,prior work,doi:10.2200/S00751ED2V01Y201701SWE004,,,,,to verify
+C19,background,Kuehne 2006,prior work,doi:10.1007/s10270-006-0017-9,,,,,to verify
+C20,background,Steinberg et al. 2008 (EMF book),prior work,https://books.google.com/books?vid=ISBN9780321331885,,,,ISBN from memory,to verify
+C21,background,OMG OCL 2.4,prior work,https://www.omg.org/spec/OCL/2.4,,,,,to verify
+C22,background,Mens and Van Gorp 2006,prior work,doi:10.1016/j.entcs.2005.10.021,,,,,to verify
+C23,background,Czarnecki and Helsen 2006,prior work,doi:10.1147/sj.453.0621,,,,,to verify
+C24,background,Ehrig et al. 2006,prior work,doi:10.1007/3-540-31188-2,,,,,to verify
+C25,approach,class/workflow/object/rule figures,implementation,src/mdahe/metamodel/spec.py,working tree,hand laid out,,matches spec.py and chain() at 2026-12-20,verified
+C26,approach,deadlock edit fails only model_check,test,src/mdahe/matrix.py,working tree,F01_deadlock,,,verified
+C27,results,E2-seq unchecked vs checked faulty deployments (R2+R3),experiment,artifacts/runs/20261220T121623_seqedit_qwen3-coder_30b;artifacts/runs/20261220T125559_seqedit_qwen3-coder_30b,code hash 4e7df94c,arms PY DSL-U vs DSL-C RULES,paper/scripts/gen_exhibits.py,verifier as fault oracle,generated
+C28,results,E2-seq R3 correct-and-valid deployed steps per arm,experiment,artifacts/runs/20261220T125559_seqedit_qwen3-coder_30b,code hash 4e7df94c,,paper/scripts/gen_exhibits.py,independent witnesses,generated
+C29,results,E2-seq runtime probe of final harnesses,fixture,artifacts/analysis/seqedit_runtime_*.json,code hash 4e7df94c,scripted provider,src/mdahe/analysis/seqedit_runtime_probe.py,fixture paths only,generated
+C30,results,30B probes: marshmallow FIXED 907 to 909,experiment,artifacts/runs/smoke_qwen3-coder_30b_914ac504,,single seed,paper/scripts/gen_exhibits.py,debugging only,generated
+C31,related,cheng2027repair,prior work,doi:10.1016/j.ipm.2026.105185,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C32,related,zheng2026harness,prior work,doi:10.1109/EITCE70137.2026.11634633,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C33,related,aggarwal2026selfimproving,prior work,doi:10.1109/ICE/ITMC69012.2026.11814933,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C34,related,bin2026gene,prior work,doi:10.1109/ICCWAMTIP72078.2026.11769263,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C35,related,ursekar2026vero,prior work,scopus eid 2-s2.0-105057066410,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C36,related,gherghescu2026agent,prior work,scopus eid 2-s2.0-105048157927,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C37,related,peng2026coevolve,prior work,doi:10.4230/LIPIcs.ESEM.2026.80,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C38,related,rosser2025agentbreeder,prior work,scopus eid 2-s2.0-105048587324,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C39,related,wang2025evoagentx,prior work,doi:10.18653/v1/2025.emnlp-demos.47,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C40,related,xiao2026agentevo,prior work,doi:10.1007/s40747-026-02325-0,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C41,related,wei2026evomas,prior work,scopus eid 2-s2.0-105057177055,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C42,related,wang2026fusionflow,prior work,doi:10.18653/v1/2026.acl-long.1278,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C43,related,attota2025evorl,prior work,doi:10.1109/BigData66926.2025.11401641,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C44,related,spiridonov2026toward,prior work,doi:10.1145/3843282.3844443,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C45,related,thangarajah2026dcas,prior work,doi:10.1145/3832783.3834485,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C46,related,nyberg2026schemaconditioned,prior work,doi:10.1145/3843282.3844430,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C47,related,zhao2026debugging,prior work,doi:10.1145/3832783.3834492,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C48,related,nanda2026wink,prior work,doi:10.1145/3805760.3814911,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C49,related,shen2026structurally,prior work,scopus eid 2-s2.0-105057088385,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C50,related,cheng2026escaping,prior work,scopus eid 2-s2.0-105056488010,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C51,related,tan2026automatically,prior work,doi:10.1145/3786335.3813196,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C52,related,turchi2026context,prior work,doi:10.1145/3794786.3830732,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C53,related,gao2026more,prior work,doi:10.1145/3744916.3773250,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C54,related,garciadominguez2026towards,prior work,doi:10.1145/3843282.3844429,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C55,related,dao2026toward,prior work,doi:10.1145/3837062.3839543,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C56,related,ismail2026from,prior work,doi:10.1145/3837062.3838893,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C57,related,bucchiarone2015rulebased,prior work,doi:10.1007/978-3-319-15545-6_33,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C58,related,kara2026large,prior work,doi:10.1109/ACSOS69738.2026.00027,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C59,related,huang2026sebgen,prior work,doi:10.3390/electronics15204663,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C60,related,kumar2026turncost,prior work,doi:10.1145/3843779.3844635,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C61,related,badrinarayan2026docsync,prior work,doi:10.1109/ICAISET66439.2026.11541905,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata
+C62,related,jureczka2026bddbench,prior work,doi:10.1145/3843282.3844426,,Scopus/IEEE search 2026-12-20,literature/search.py,description limited to title and abstract (literature/results/abstracts.jsonl),verified-metadata

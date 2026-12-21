@@ -1,0 +1,1 @@
+{"text": "[\n  {\n    \"rule\": \"ReplaceObsoleteTestTool\",\n    \"params\": {}\n  },\n  {\n    \"rule\": \"RollbackOnBrokenBuild\",\n    \"params\": {}\n  }\n]", "input_tokens": 2753, "output_tokens": 42, "model": "qwen3-coder:30b"}

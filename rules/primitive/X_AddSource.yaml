@@ -1,0 +1,25 @@
+id: AddSource
+version: 1
+dimensions: [X, K]
+motivation: "Retained evidence (memory) is not exposed to the model invocation."
+params:
+  ctx: {type: str}
+  name: {type: str}
+  store: {type: str}
+  field: {type: str}
+  priority: {type: int, default: 0}
+lhs:
+  nodes:
+    c: {cls: ContextPolicy, where: {name: $ctx}}
+    m: {cls: MemoryStore, where: {name: $store}}
+interface: [c, m]
+nacs:
+  - nodes: {x: {cls: ContextSource, where: {name: $name}}}
+    edges: [[c, sources, x]]
+rhs:
+  nodes:
+    s: {cls: ContextSource, id: "ContextSource:$ctx.$name", attrs: {name: $name, kind: memory, field: $field, priority: $priority}}
+  edges: [[c, sources, s], [s, memory, m]]
+read_set: [ContextPolicy, ContextSource, MemoryStore]
+write_set: [ContextSource]
+inverse: snapshot

@@ -1,0 +1,18 @@
+id: SafeRecoveryOnExhaustion
+version: 1
+description: >
+  S4: when the budget is exhausted, restore the last repository snapshot that
+  did not lose previously passing tests before stopping, instead of leaving an
+  unvalidated patch in place.
+motivation: "Budget exhaustion left an unvalidated, regressing patch in the repository."
+affected_views: [Behaviour, Capability, Operations]
+params: {}
+steps:
+  - rule: AddBuiltinCapability
+    params: {name: RestoreValidated, op: restore_validated, effects: [restore_repo], out_name: restored, out_type: Verdict}
+  - rule: AddState
+    params: {name: Recover, cap: RestoreValidated}
+  - rule: AddTransition
+    params: {src: Recover, event: ok, dst: Failed}
+  - rule: SetExhaustionTarget
+    params: {old: Failed, new: Recover}

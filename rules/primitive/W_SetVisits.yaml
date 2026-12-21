@@ -1,0 +1,16 @@
+id: SetVisits
+version: 1
+dimensions: [W]
+motivation: "A state inside a bounded loop must allow as many entries as the loop bound."
+params:
+  state: {type: str}
+  visits: {type: int}
+lhs:
+  nodes:
+    s: {cls: State, where: {name: $state}}
+interface: [s]
+set:
+  s: {maxVisits: $visits}
+read_set: [State]
+write_set: [State.maxVisits]
+inverse: snapshot

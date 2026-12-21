@@ -1,0 +1,110 @@
+{
+  "task": "fixture:regression-memory",
+  "arm": "1111",
+  "mask": "1111",
+  "seed": 0,
+  "condition": "S1",
+  "init_pass": 2,
+  "target_pass": 6,
+  "sequence": [
+    2,
+    2,
+    4,
+    2,
+    5,
+    2,
+    6
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": 0.40625,
+    "Resolved": 1.0,
+    "Zero_reg.": 0.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 9,
+    "tests_ever_lost": 4,
+    "ever_passed_not_final": 0
+  },
+  "running_quality": [
+    0.0,
+    0.0,
+    0.5,
+    0.0,
+    0.75,
+    0.0,
+    1.0
+  ],
+  "ttq_epoch": 7,
+  "resolved_epoch": 7,
+  "hidden": {
+    "passed": 6,
+    "total": 6,
+    "outcomes": {
+      "tests/test_hidden.py::test_hidden_none": "passed",
+      "tests/test_hidden.py::test_hidden_ten": "passed",
+      "tests/test_hidden.py::test_hidden_bulk_threshold": "passed",
+      "tests/test_hidden.py::test_hidden_vip": "passed",
+      "tests/test_hidden.py::test_hidden_gold": "passed",
+      "tests/test_hidden.py::test_hidden_student": "passed"
+    }
+  },
+  "versions": [
+    {
+      "version": 0,
+      "digest": "845d16685b0f4bc6ca6a671f1ea61ed2efb08b4c2ca5645a3aaa5db2f63f765e",
+      "epoch": 0
+    },
+    {
+      "version": 1,
+      "digest": "85f06b687fdf4d11d9612af18f479f2129f96c169dc39aa006ec6968a9485eb6",
+      "epoch": 2,
+      "parent": "845d16685b0f4bc6ca6a671f1ea61ed2efb08b4c2ca5645a3aaa5db2f63f765e",
+      "intent": "RegressionEvidence"
+    },
+    {
+      "version": 2,
+      "digest": "5c43214673b67c6fea773db8d874c78022ab6dd3545f1cca58ae12ed2ed6368d",
+      "epoch": 4,
+      "parent": "85f06b687fdf4d11d9612af18f479f2129f96c169dc39aa006ec6968a9485eb6",
+      "intent": "ReportSchemaMigration"
+    },
+    {
+      "version": 3,
+      "digest": "e17f5e2582557bb6dc0cb0bc916a115d760c151e8b4a265ce6e1869ff01778c6",
+      "epoch": 6,
+      "parent": "5c43214673b67c6fea773db8d874c78022ab6dd3545f1cca58ae12ed2ed6368d",
+      "intent": "PlanReview"
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 15,
+      "tokens": 9050,
+      "test_runs": 7,
+      "tool_calls": 21,
+      "seconds": 2.1456240938277915
+    },
+    "evolution": {
+      "llm_calls": 35,
+      "tokens": 19417,
+      "test_runs": 19,
+      "proposal_tokens": 0,
+      "check_seconds": 0.03836712200427428,
+      "replay_seconds": 11.001159159000963,
+      "candidates": 6,
+      "rejected_static": 1,
+      "rejected_conventional": 0,
+      "rejected_empirical": 1,
+      "precondition_failures": 0,
+      "accepted": 3,
+      "opportunities": 3,
+      "migrations": 2
+    }
+  },
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 16.409397489973344,
+  "terminal": "complete"
+}

@@ -1,0 +1,24 @@
+id: ExposeTestSpecification
+version: 1
+description: >
+  Observed with qwen3-coder:30b on griffe: patches applied and validation passed, but the
+  targeted tests kept failing because the model never saw what the tests expect (the
+  requirement carries one-line failure reasons; localisation excludes tests/).  Tests are
+  public and read-only in SWE-CI.  The composite adds a step that reads the source of the
+  failing tests and exposes it to the patch prompt.
+motivation: "Applied patches repeatedly failed the targeted tests; the patch prompt never contained the tests' expectations."
+affected_views: [Behaviour, Capability, Information]
+params:
+  visits: {type: int, default: 3}
+steps:
+  - rule: AddCapability
+    params: {name: ReadTests, op: read_tests, tool: RepoReader, effects: [read_repo],
+             in_name: report, in_type: Report, out_name: test_specs, out_type: Text}
+  - rule: InsertState
+    params: {name: ReadTests, cap: ReadTests, src: ReadContext, event: ok, dst: WritePatch, out: ok, visits: $visits}
+  - rule: AddTransition
+    params: {src: ReadTests, event: error, dst: WritePatch}
+  - rule: AddToolOutputSource
+    params: {ctx: PatchCtx, name: tests, field: test_specs, priority: 4}
+  - rule: BindRequiredEvidence
+    params: {prompt: PatchPrompt, var: tests, type: Text, ctx: PatchCtx, src: tests, required: false}

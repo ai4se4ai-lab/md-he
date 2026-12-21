@@ -1,0 +1,74 @@
+{
+  "DSL-C": {
+    "steps": 14,
+    "deployed": 0,
+    "intent_ok": 0,
+    "deployed_but_intent_wrong": 0,
+    "latent_faults_deployed": 0,
+    "harness_valid_steps": 4,
+    "chain_ok_steps": 0,
+    "final_chain_ok": 0,
+    "trajectories": 2,
+    "mean_final_distance": 47.0,
+    "calls": 42,
+    "tokens": 98558,
+    "longest_correct_prefix": [
+      0,
+      0
+    ]
+  },
+  "DSL-U": {
+    "steps": 14,
+    "deployed": 10,
+    "intent_ok": 4,
+    "deployed_but_intent_wrong": 6,
+    "latent_faults_deployed": 10,
+    "harness_valid_steps": 0,
+    "chain_ok_steps": 0,
+    "final_chain_ok": 0,
+    "trajectories": 2,
+    "mean_final_distance": 68.0,
+    "calls": 28,
+    "tokens": 73026,
+    "longest_correct_prefix": [
+      0,
+      0
+    ]
+  },
+  "PY": {
+    "steps": 14,
+    "deployed": 10,
+    "intent_ok": 4,
+    "deployed_but_intent_wrong": 6,
+    "latent_faults_deployed": 10,
+    "harness_valid_steps": 0,
+    "chain_ok_steps": 0,
+    "final_chain_ok": 0,
+    "trajectories": 2,
+    "mean_final_distance": 52.0,
+    "calls": 22,
+    "tokens": 106012,
+    "longest_correct_prefix": [
+      0,
+      0
+    ]
+  },
+  "RULES": {
+    "steps": 14,
+    "deployed": 3,
+    "intent_ok": 1,
+    "deployed_but_intent_wrong": 2,
+    "latent_faults_deployed": 0,
+    "harness_valid_steps": 5,
+    "chain_ok_steps": 0,
+    "final_chain_ok": 0,
+    "trajectories": 2,
+    "mean_final_distance": 48.5,
+    "calls": 39,
+    "tokens": 116165,
+    "longest_correct_prefix": [
+      0,
+      0
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+{"cond": "S0", "task": "mkdocstrings__griffe__22a44a__9b98da", "arm": "FIXED", "seed": 0, "seq": [14, 14, 14, 14, 14, 14], "init": 14, "target": 88, "evoscore": 0.0, "accepted": [], "seconds": 168}
+{"cond": "S0", "task": "mkdocstrings__griffe__22a44a__9b98da", "arm": "NOEVO", "seed": 0, "seq": [14, 14, 14, 14, 14, 14], "init": 14, "target": 88, "evoscore": 0.0, "accepted": [], "seconds": 15}
+{"cond": "S0", "task": "eliben__pycparser__7f6b34__6ba954", "arm": "FIXED", "seed": 0, "seq": [88, 0, 0, 0, 88, 0], "init": 88, "target": 96, "evoscore": -0.6667, "accepted": [], "seconds": 99}
+{"cond": "S0", "task": "eliben__pycparser__7f6b34__6ba954", "arm": "NOEVO", "seed": 0, "seq": [88, 88, 88, 88, 0, 0], "init": 88, "target": 96, "evoscore": -0.3333, "accepted": [], "seconds": 61}

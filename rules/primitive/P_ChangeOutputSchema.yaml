@@ -1,0 +1,17 @@
+id: ChangeOutputSchema
+version: 1
+dimensions: [P]
+motivation: "The response format is unreliable for the model; switch to another validated schema."
+params:
+  prompt: {type: str}
+  schema: {type: str}
+  version: {type: int}
+lhs:
+  nodes:
+    p: {cls: PromptTemplate, where: {name: $prompt}}
+interface: [p]
+set:
+  p: {outputSchema: $schema, version: $version}
+read_set: [PromptTemplate]
+write_set: [PromptTemplate.outputSchema, PromptTemplate.version]
+inverse: snapshot

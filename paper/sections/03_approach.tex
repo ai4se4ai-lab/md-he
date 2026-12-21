@@ -1,0 +1,359 @@
+\section{Approach}\label{sec:approach}
+
+MD-AHE (model-driven agent harness evolution) applies the concepts of Section~\ref{sec:mde} to agent harnesses.
+It consists of a metamodel (Section~\ref{sec:metamodel}), four textual languages (Section~\ref{sec:dsl}), an interpreter (Section~\ref{sec:exec}), a library of graph-rewrite rules (Section~\ref{sec:rules}), a verifier (Section~\ref{sec:verify}) and an evolution controller (Section~\ref{sec:controller}).
+Section~\ref{sec:example} walks through all of them on the running example.
+
+\subsection{Approach overview}\label{sec:overview}
+Figure~\ref{fig:arch} shows how one observation turns into a new harness version.
+The fixed architect writes a requirement, and the programmer runtime executes the current harness $H_k$ against the repository.
+The test container returns a visible report, which the runtime may store in memory as $H_k$ prescribes.
+At a scheduled boundary the frozen proposer reads only visible evidence, such as lost tests or failed patch applications, and names a change intent.
+The intent is realised as a composite model transformation on the four views.
+The static checker evaluates the candidate before any model call.
+A failing candidate is discarded, and $H_k$ remains deployed with its memory.
+A passing candidate is replayed on archived epochs against the incumbent and is accepted under Definition~\ref{def:accept}.
+The independent evaluator scores the repository after every epoch and never feeds the proposer.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/src/architecture}}
+\caption{MD-AHE architecture. Solid arrows show control, dashed arrows show data and dotted arrows show policy changes. The proposer sees visible reports only. The independent evaluator stays outside the evolution loop.}\label{fig:arch}
+\end{figure}
+
+\subsection{The harness metamodel}\label{sec:metamodel}
+Figure~\ref{fig:mm} shows the metamodel as a UML class diagram.
+It has \NumClasses{} classes: one root, \textsf{Harness}, and the others each assigned to one of the ten components and hence to one view.
+The root contains exactly one workflow, one budget, one governance object and at least one capability, and any number of the other top-level elements.
+We generate an Ecore package with one subpackage per view from the same specification, and every model round-trips through XMI, so standard EMF tools can load the models.
+
+\begin{figure}[p]
+\centering
+\rotatebox{90}{\resizebox{!}{0.97\linewidth}{\input{figures/src/classdiagram}}}
+\caption{Harness metamodel $\mathit{MM}_H$ (M2) as a UML class diagram, laid out from the implemented specification. Filled diamonds denote containment, open arrows denote references, and thick grey arrows denote references that cross views (\CrossViewRefs{} distinct class pairs). Every class also has an identifier attribute, and the containments of the root \textsf{Harness} are summarised in text; both are omitted for readability.}\label{fig:mm}
+\end{figure}
+
+\paragraph{Behaviour view ($W$, $R$, $D$).}
+A \textsf{Workflow} contains \textsf{State}s and \textsf{Transition}s and references its initial state.
+A state has a kind (\texttt{task}, \texttt{choice}, \texttt{success}, \texttt{failure}, \texttt{fork} or \texttt{join}) and an optional visit bound \texttt{maxVisits}.
+A transition carries the event it reacts to and a priority that orders competing transitions on the same event.
+A \textsf{Strategy} names the observable problem-solving procedure of a step, such as direct generation, plan-and-review or multi-candidate selection.
+It describes inputs, intermediate artefacts and selection, not the model's internal reasoning.
+A \textsf{DecisionTable} with \textsf{DecisionInput}s and \textsf{DecisionRule}s makes a runtime choice explicit and checkable for completeness and overlap.
+
+\paragraph{Information view ($P$, $X$, $K$).}
+A \textsf{PromptTemplate} has a role, a version, an output schema and typed \textsf{TemplateVar}s.
+Each variable is bound to a \textsf{ContextSource}.
+A \textsf{ContextPolicy} groups sources, ranks them, truncates them to a token limit and can reserve part of that limit.
+A source reads one field from a requirement, a report, a memory store, a file or a tool output.
+Report sources are typed by a versioned \textsf{ReportSchema}, whose \textsf{SchemaField}s map field names to paths in the raw report.
+A \textsf{MemoryStore} declares its scope (one epoch or the whole trajectory), key, retention, update policy, record schema version and the events on which it is written.
+The separation between memory and context is explicit: a store says what is kept, and only a context source that reads it puts the content in front of the model.
+
+\paragraph{Capability view ($C$, $U$).}
+A \textsf{Capability} declares an operation, its implementation kind (\texttt{llm}, \texttt{tool} or \texttt{builtin}), its effects and typed input and output \textsf{Port}s.
+A tool-implemented capability references a \textsf{Tool}, which declares a protocol, a version, an adapter, a timeout, the failure types it can raise and the permissions it needs.
+Prompt wording and tool code stay opaque, so the model captures their interfaces, not their implementations.
+
+\paragraph{Operations view ($B$, $G$).}
+A \textsf{ResourceBudget} limits model calls, tokens, tool calls, test runs and wall time, divides them into per-phase \textsf{Allocation}s and names the state to enter when the budget is exhausted.
+A \textsf{Governance} object lists permitted effects and the repository write scope and contains \textsf{Gate}s.
+A gate guards a success state and names the validating state that must run after the last write.
+
+\paragraph{Cross-view references and constraints.}
+A \textsf{State} refers to its capability, prompt and context policy, and budgets and gates refer back to states.
+These references are where an edit in one view can invalidate another: deleting a state breaks a gate, and renaming a schema field breaks every source that reads it.
+\NumInvariants{} OCL invariants express the local rules.
+Listing~\ref{lst:ocl} shows four of them.
+Cross-view properties that need fixed points, such as reachability, definite availability and gate enforcement, are graph analyses in the verifier (Section~\ref{sec:verify}).
+
+\begin{lstlisting}[language=OCL, caption={Four of the \NumInvariants{} OCL invariants (\texttt{metamodel/constraints/harness.ocl})}, label=lst:ocl, float=t]
+context State inv TaskHasCapability:
+  self.kind = 'task' implies not self.capability.oclIsUndefined()
+context ContextSource inv MemoryNeedsStore:
+  self.kind = 'memory' implies not self.memory.oclIsUndefined()
+context ResourceBudget inv LLMAllocationsWithinBudget:
+  self.allocations->collect(a | a.llmCalls)->sum() <= self.maxLLMCalls
+context Gate inv GuardIsSuccess: self.guarded.kind = 'success'
+\end{lstlisting}
+
+\subsection{Textual languages}\label{sec:dsl}
+Each view has a textual concrete syntax with an LALR grammar and a deterministic formatter.
+A harness version is a directory of four files, one per view.
+Listing~\ref{lst:h0} shows an abridged H0.
+The compiler parses each file, lowers every declaration to objects of the corresponding classes, and then links names across files into references.
+For example, \texttt{state WritePatch task cap WritePatch prompt PatchPrompt context PatchCtx} creates a \textsf{State} object whose \texttt{capability}, \texttt{prompt} and \texttt{context} references point to objects declared in the Capability and Information files.
+An unresolved name is a conformance error.
+The formatter maps any model back to text, and parsing the formatted text yields the identical model.
+This round trip is what lets the rewrite engine work on the abstract syntax while engineers review changes as text diffs, as in Listings~\ref{lst:h1} and~\ref{lst:h2}.
+
+\begin{lstlisting}[language=Harness, caption={The initial harness H0 in its four textual languages (abridged; the full text is in \texttt{harnesses/programmer/H0})}, label=lst:h0, float=t]
+# behaviour.hb  (W, R)
+workflow Programmer initial Intake {
+  state Localize task cap Localize prompt LocalizePrompt context LocalizeCtx
+  state WritePatch task cap WritePatch prompt PatchPrompt context PatchCtx strategy Direct
+  state ApplyPatch task cap ApplyPatch
+  state TargetedCheck task cap RunTargeted
+  state Submit success
+  state Failed failure
+  ApplyPatch --ok--> TargetedCheck
+  ApplyPatch --error--> Failed
+  TargetedCheck --pass--> Submit
+  TargetedCheck --fail--> Submit     # also timeout, error
+}
+# capability.hc  (C, U)
+tool TestRunner protocol "pytest-json" version 1 adapter "pytest_json_v1" timeout 600
+     failures [timeout, error] permissions [exec_tests]
+capability WritePatch op "write_patch" llm effects [] {
+  in requirement : Text
+  in snippets : Text
+  out edits : Edits }
+# information.hi  (P, X, K)
+schema Report version 1 { field failed_tests : List<TestId> at "failed_tests" ... }
+context PatchCtx limit 2500 rank priority truncate tail {
+  source code : tool_output field "snippets" priority 3
+  source latest : report field "failed_tests" schema Report priority 2 ... }
+prompt PatchPrompt role "programmer" version 1 output EditBlocks {
+  var code : Text from PatchCtx.code
+  var failures : List<TestId> optional from PatchCtx.latest ... }
+# operations.ho  (B, G)
+budget llm 8 tokens 60000 tools 30 tests 3 wall 1800 exhaust Failed {
+  alloc analysis llm 2
+  alloc repair llm 4 }
+governance permissions [read_repo, write_repo, exec_tests] scope ["**", "!tests/**"] { }
+\end{lstlisting}
+
+The semantics of states, events and priorities are defined by our runtime (Section~\ref{sec:semantics}), not by an existing standard.
+The OCL support covers a documented subset with navigation, collection operations and quantifiers, and any other construct is rejected as unsupported.
+
+\subsection{Execution and typed interfaces}\label{sec:exec}
+The runtime interprets the model directly.
+Every capability declares typed input and output ports.
+A tool binding declares a protocol, a version and its failure types, and the runtime maps each failure type to an event.
+A context policy ranks its sources, applies a token budget and passes the surviving values to prompt variables.
+Reports are versioned.
+Under report v2 the field \texttt{failed\_tests} becomes \texttt{failures[].test.id}, so a source bound to the old field returns nothing and the runtime counts a stale read.
+A ledger charges model calls, tokens, tool calls and test runs against both the harness budget and the immutable host policy.
+When a budget is exhausted, control moves to the declared exhaustion state.
+
+\subsection{Model-to-model rewriting}\label{sec:rules}
+Harness edits are typed graph rewrites in the DPO style of Section~\ref{sec:mde}.
+A rule has a left-hand pattern, a preserved interface, a right-hand side, NACs and optional attribute updates.
+Matches are injective and must be unique for the given parameters, so an ambiguous match fails instead of picking an arbitrary location.
+Edges between preserved nodes are kept unless the rule lists them for deletion, and a deletion that would leave dangling references fails.
+Each rule declares its read and write sets, a postcondition and how it is undone.
+
+Figure~\ref{fig:rule} and Listing~\ref{lst:rule} show the primitive \texttt{AddBoundedRetry}.
+It matches a workflow and two states by name, adds a transition from \texttt{src} on \texttt{event} to \texttt{dst} and bounds the visits of \texttt{dst}.
+Its NAC rejects the rule when such a transition already exists, so applying it twice does not create duplicate edges.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/src/rule_retry}}
+\caption{The primitive rule \texttt{AddBoundedRetry} in graph-transformation notation. The NAC forbids an existing transition on the same event between the matched states. $L=K$ because the rule deletes nothing. Thick elements in $R$ are created; the bold attribute is assigned.}\label{fig:rule}
+\end{figure}
+
+\begin{lstlisting}[language=Rule, caption={\texttt{AddBoundedRetry} as stored in the rule library (\texttt{rules/primitive/W\_AddBoundedRetry.yaml}, motivation omitted)}, label=lst:rule, float=t]
+id: AddBoundedRetry
+dimensions: [W]
+params: {src: str, event: str, dst: str, visits: int, priority: {type: int, default: 1}}
+lhs:
+  nodes:
+    wf: {cls: Workflow}
+    a:  {cls: State, where: {name: $src}}
+    b:  {cls: State, where: {name: $dst}}
+interface: [wf, a, b]
+nacs:
+  - nodes: {x: {cls: Transition, where: {event: $event}}}
+    edges: [[x, source, a], [x, target, b]]
+rhs:
+  nodes:
+    t: {cls: Transition, attrs: {event: $event, priority: $priority}}
+  edges: [[wf, transitions, t], [t, source, a], [t, target, b]]
+set:      {b: {maxVisits: $visits}}
+read_set: [Workflow, State, Transition]
+write_set: [Transition, State.maxVisits]
+post: "State.allInstances()->forAll(s | s.name = '$dst' implies s.maxVisits = $visits)"
+\end{lstlisting}
+
+The library contains \NumPrimitiveRules{} primitive rules and \NumCompositeRules{} composites.
+Table~\ref{tab:taxonomy} classifies the primitives by the harness component they write, which yields a taxonomy of harness evolution: structural, reasoning, policy, instruction, context, memory, functional, tool, resource and governance evolution.
+A composite is an ordered list of rule applications with bound parameters.
+It runs as one transaction (Definition~\ref{def:trans}) and is the unit that the controller proposes, checks and accepts.
+Most composites span several views, because a meaningful change in one concern usually needs supporting changes in others.
+
+\begin{table}[t]
+\caption{Taxonomy of harness evolution realised by the rule library. A rule is listed under every component it writes, so the counts add up to more than \NumPrimitiveRules{}.}\label{tab:taxonomy}
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/rule_taxonomy}}
+\end{table}
+
+M2M editing changes the harness model.
+Model-to-code compilation would be a separate step, and in this implementation the runtime interprets the model directly.
+
+\subsection{Verification}\label{sec:verify}
+The verifier runs fourteen checks.
+Table~\ref{tab:checks} groups them into three levels: structural correctness, behavioural and data-flow correctness, and operational and environment correctness.
+The behavioural check explores the product of workflow states, visit vectors and gate status breadth-first up to a state bound.
+It reports a reachable deadlock or gate bypass with a witness path, and it returns UNKNOWN when the bound is exceeded.
+Data-flow analysis computes which values are definitely available in every state, that is, available on every path that reaches it, and requires $\mathit{RequiredInputs}(s) \subseteq \mathit{DefinitelyAvailable}(s)$ for every task state $s$.
+Two checks depend on the environment contract $E$ of Definition~\ref{def:valid}, and they are the ones that turn a valid harness invalid when the environment changes.
+A check runs only when every view it reads is modelled, so a mask determines which faults can be caught statically.
+
+\begin{table}[t]
+\caption{Verifier checks by level, with the views a check needs before it can run. $E$: the verdict depends on the environment contract.}\label{tab:checks}
+\centering\scriptsize
+\resizebox{\linewidth}{!}{\begin{tabular}{llll}
+\toprule
+Level & Check & Views read & Fails when, for example \\
+\midrule
+\multirow{5}{*}{Structural} & \texttt{conformance} & all & a reference is dangling or a multiplicity is violated \\
+ & \texttt{ocl.behaviour} & B & a task state has no capability \\
+ & \texttt{ocl.information} & I & a memory source names no store \\
+ & \texttt{ocl.capability} & C & a tool timeout is not positive \\
+ & \texttt{ocl.operations} & O & allocations exceed the budget \\
+\midrule
+\multirow{5}{*}{\shortstack[l]{Behaviour and\\data flow}} & \texttt{behaviour.event\_coverage} & B, C & a declared tool failure has no transition \\
+ & \texttt{behaviour.decisions} & B & a decision table is incomplete or overlapping \\
+ & \texttt{behaviour.model\_check} & B, C, O & a deadlock or gate bypass is reachable \\
+ & \texttt{dataflow.definite\_availability} & B, C, I & a required input is missing on some path \\
+ & \texttt{types} & B, C, I & a port or prompt variable has an incompatible type \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{Operations and\\environment}} & \texttt{information.bindings} ($E$) & I & a source reads a field the current report does not offer \\
+ & \texttt{capability.tools} ($E$) & C & a tool adapter is not offered by the environment \\
+ & \texttt{operations.governance} & O, C & an effect exceeds the permitted set or write scope \\
+ & \texttt{operations.budget} & O & the budget exceeds the immutable host limits \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The verifier makes assumptions that limit its claims.
+It treats model outputs as nondeterministic events from the declared event set.
+It does not inspect prompt wording or tool code.
+A PASS therefore states that the declared structure is consistent, not that the agent will succeed.
+Table~\ref{tab:verifier} reports verification cost on the running example, with a median below \VerifyMedianMsMax{} ms per harness.
+
+\begin{table}[t]
+\caption{Full verification of the running-example harnesses (20 repetitions each, this host). States explored refers to the behavioural model check.}\label{tab:verifier}
+\centering\scriptsize\input{generated/tables/verifier_costs}
+\end{table}
+
+\subsection{Evolution controller}\label{sec:controller}
+Algorithm~\ref{alg:evo} summarises the controller.
+Code improvements already earned remain in the repository, and harness changes apply only to later epochs.
+Every arm uses the same proposer, the same number of proposals per boundary and the same replay pool.
+For every proposal the controller logs the record $\mathit{TA}_k$ of Definition~\ref{def:evolution}, including rejected candidates and the reason for rejection.
+An accepted change commits the new model and the migration of stored memory records together, and rollback restores both.
+
+\begin{algorithm}[t]
+\caption{Evolution of one trajectory (simplified from \texttt{evolution/controller.py})}\label{alg:evo}
+\begin{algorithmic}[1]
+\State $H \gets H_0$, memory $\gets \emptyset$, archive $\gets \emptyset$
+\For{epoch $e = 1,\dots,T$}
+  \State $r \gets$ architect(visible report); run $H$ on $r$; evaluate; archive snapshot
+  \If{all target tests pass} \textbf{break} \EndIf
+  \If{$e$ is a boundary}
+    \For{intent $i \in$ proposer(visible evidence, $H$)}
+      \State $H' \gets$ realise$(i, H)$ \Comment{rules, typed ops or text by arm}
+      \If{checks$(H', E_e)$ fail} reject; \textbf{continue} \EndIf
+      \State keep $H'$ if its replay beats the best so far (Definition~\ref{def:accept})
+    \EndFor
+    \State commit the best candidate, if any, and migrate memory atomically
+  \EndIf
+\EndFor
+\State \Return EvoScore of the passed-count sequence
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{End-to-end running example}\label{sec:example}
+We now follow the running example through three evolution steps.
+Table~\ref{tab:chain} summarises each step at the level of model objects, and Figures~\ref{fig:wf} and~\ref{fig:obj} show the changes in the Behaviour view and in the abstract syntax.
+
+\begin{table}[t]
+\caption{Evolution steps of the running example: composite applied, number of primitive steps, components touched and object counts (created $+$, deleted $-$, attribute or reference changed $\sim$; the root is not counted). Computed from the models by \texttt{gen\_exhibits.py}.}\label{tab:chain}
+\centering\scriptsize\input{generated/tables/chain_deltas}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/src/workflows}}
+\caption{Behaviour view of the running example. (a) H0; H1 has the same workflow. (b) H2 inserts \textsf{RegressionCheck}, a bounded retry to \textsf{ReadContext} and a submission gate. Subscripts on \texttt{fail} give transition priorities: the retry has priority 1 and wins until the visit bound of 3 is reached, after which the priority-0 transition to \textsf{TargetedCheck} fires.}\label{fig:wf}
+\end{figure}
+
+\paragraph{Generation 0.}
+H0 (Figure~\ref{fig:wf}(a), Listing~\ref{lst:h0}) has \ObjectsHZero{} model objects and no memory.
+In the fixture, the patch for the newest failing test breaks a previously passing test.
+H0 submits anyway, because every outcome of the targeted check leads to \textsf{Submit}, and the next report no longer mentions the lost test.
+
+\paragraph{Generation 1: memory and context evolution.}
+The proposer observes the loss and names \texttt{RegressionEvidence}.
+Its three steps touch only the Information view (Figure~\ref{fig:obj}(a), Listing~\ref{lst:h1}).
+\texttt{IntroduceFailureStore} adds a trajectory-scoped store of passed test identifiers.
+\texttt{AddSource} adds a context source for newly lost tests with the highest priority in \textsf{PatchCtx}, so that a long report cannot truncate it away.
+\texttt{BindRequiredEvidence} adds an optional prompt variable bound to that source.
+The workflow is unchanged, yet the patch prompt now contains the evidence the model was missing.
+This is the case where a workflow-only representation would miss the change entirely.
+H1 has \ObjectsHOne{} objects and passes all checks under report v1.
+
+\begin{lstlisting}[language=Harness, caption={Textual diff H0 $\to$ H1 (\texttt{information.hi}), produced by the formatter}, label=lst:h1, float=t]
++ memory PassedTests scope trajectory key "test_id" retain 500 dedup update upsert
++        schema Report version 1 writeOn [epoch_end]
+  context PatchCtx limit 2500 rank priority truncate tail {
++   source lost : memory field "newly_lost" store PassedTests priority 9
+  prompt PatchPrompt role "programmer" version 1 output EditBlocks {
++   var lost : List<TestId> optional from PatchCtx.lost
+\end{lstlisting}
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/src/objdeltas}}
+\caption{Object-level deltas of the running example (M1, UML object notation). (a) \texttt{RegressionEvidence} creates three Information objects and leaves the workflow unchanged. (b) \texttt{ReportSchemaMigration} replaces the schema field and rebinds its readers. Context sources refer to schema fields by name, which is why the binding check, not conformance, detects a stale field. Numbers give the primitive step that creates or changes each object.}\label{fig:obj}
+\end{figure}
+
+\paragraph{Generation 2: structural, functional, resource and governance evolution.}
+The next boundary still shows regressions, so the proposer names \texttt{RegressionAwareValidation}.
+Its ten steps span the Behaviour, Capability and Operations views (Figure~\ref{fig:wf}(b), Listing~\ref{lst:h2}).
+They add a \textsf{RegressionCheck} capability that reads the store, insert a state for it after patch application, add a bounded retry back to \textsf{ReadContext}, bound the visits of the states in the loop, route the remaining outcomes to \textsf{TargetedCheck}, reserve two test runs for validation and add a gate that forbids submission without a regression check after the last write.
+H2 has \ObjectsHTwo{} objects.
+
+\begin{lstlisting}[language=Harness, caption={Textual diff H1 $\to$ H2 across three views (abridged)}, label=lst:h2, float=t]
+# behaviour.hb
+- state ReadContext task cap ReadFiles
++ state ReadContext task cap ReadFiles visits 3
++ state RegressionCheck task cap RegressionCheck visits 3
+- ApplyPatch --ok--> TargetedCheck
++ ApplyPatch --ok--> RegressionCheck
++ RegressionCheck --pass--> TargetedCheck
++ RegressionCheck --fail--> ReadContext priority 1
++ RegressionCheck --fail--> TargetedCheck
+# capability.hc
++ capability RegressionCheck op "regression_check" tool uses TestRunner
++            effects [exec_tests, read_memory:PassedTests] {
++   in report : Report
++   out regression : TestReport }
+# operations.ho
++   alloc validation tests 2 reserved
++   gate SubmitGate require_validation guard Submit via RegressionCheck
+\end{lstlisting}
+
+An earlier version of this composite retried the patch step directly.
+That version passed every static check, and replay showed that it reused stale file snippets and never improved.
+We archived it as a counterexample of a valid edit without improvement, that is, an admissible change with $\Delta Q \le 0$.
+
+\paragraph{An invalid edit.}
+An invalid edit is rejected before any execution.
+Deleting the transition \texttt{RegressionCheck --fail--> TargetedCheck} from H2 still yields a conforming model that satisfies every OCL invariant.
+The behavioural model check, however, reports a reachable deadlock.
+Its witness runs from \textsf{Intake} through three regression failures until the visit bound blocks the retry and no transition on the last \texttt{fail} event is enabled.
+
+\paragraph{Generation 3: adapting to an environment change.}
+When the report changes to v2, H2 leaves the valid space: $H_2 \in \mathcal{H}_{S0}$ but $H_2 \notin \mathcal{H}_{S1}$.
+It fails the binding check with ``schema field failed\_tests is not offered by the public report v2''.
+The composite \texttt{ReportSchemaMigration} replaces the schema field, rebinds both readers and migrates the stored memory records in the same transaction (Figure~\ref{fig:obj}(b)).
+The object count stays at \ObjectsHThree{}, but four objects change and one is replaced.
+Table~\ref{tab:shift} shows the verdicts of H2 and H3 under three environment contracts.
+Rollback restores both the previous harness version and the memory snapshot taken before migration.
+
+\begin{table}[t]
+\caption{Verdicts of the running example under environment contracts S0 (report v1), S1 (report v2) and S5 (report v2 and test tool v2)}\label{tab:shift}
+\centering\scriptsize\input{generated/tables/shift_verdicts}
+\end{table}

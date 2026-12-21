@@ -1,0 +1,1 @@
+{"text": "[\n  {\"rule\": \"ReplaceObsoleteTestTool\", \"params\": {}},\n  {\"rule\": \"ReportSchemaMigration\", \"params\": {\"store\": \"PassedTests\"}},\n  {\"rule\": \"RollbackOnBrokenBuild\", \"params\": {}}\n]", "input_tokens": 2699, "output_tokens": 53, "model": "qwen3-coder:30b"}

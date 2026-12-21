@@ -1,0 +1,11 @@
+\authorcheck{interim abstract: revise after the confirmatory runs}
+\textbf{Context.} Software agents that maintain a repository over many cycles depend on a harness that decides what the model sees, which tools it may call, when it validates and how much it spends, and the harness itself must change as failures and environments change.
+\textbf{Objective.} We study whether representing the harness as a model, changed by typed graph rewrites and checked statically, makes such evolution safer and cheaper than editing free code.
+\textbf{Method.} We define a four-view metamodel with \NumClasses{} classes and \NumInvariants{} constraints, four textual languages, a library of \NumPrimitiveRules{} primitive and \NumCompositeRules{} composite rewrites and a verifier with replayable witnesses.
+We evaluate on SWE-CI rebuilt for arm64 (\ParityExact{} of \ParityTasks{} tasks at exact environment parity), with structural fault matrices over \MatrixTenMasks{} modelling masks and a sequential editing study in which a local 30B model carries out a chain of seven harness changes under four representations.
+\textbf{Results.} With all views modelled, the verifier detects all \MatrixFaults{} seeded faults within about \VerifyMedianMsMax{}~ms, with no false alarms on valid harnesses.
+In the sequential study, unchecked editors deployed \SeqUncheckedDeployed{} harnesses, of which \SeqUncheckedFaulty{} were faulty, and defects carried from one change into the next.
+Checked editors deployed \SeqCheckedDeployed{}, of which \SeqCheckedFaulty{} was faulty, and that fault was inherited rather than introduced.
+Checked editing advanced more slowly but reached as many intents with valid harnesses.
+Benchmark-level effects on maintenance quality are not yet measured.
+\textbf{Conclusions.} Static checking of modelled harnesses prevents compounding defects when a harness is changed repeatedly, but it needs acceptance relative to the incumbent and change requests that name their interfaces.

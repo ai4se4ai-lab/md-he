@@ -1,0 +1,31 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+*.egg-info/
+# secrets
+.env
+.env.*
+!.env.example
+*.secret
+credentials*
+# large / local data
+data/swe-ci/data/
+data/swe-ci/.cache/
+work/
+scratch/
+artifacts/runs/*/workspace/
+# third-party checkout is pinned and re-cloned by `mdahe benchmark prepare`
+third_party/swe-ci-upstream/
+# latex build
+paper/build/
+paper/**/*.aux
+paper/**/*.log
+paper/**/*.out
+paper/**/*.bbl
+paper/**/*.blg
+paper/**/*.fls
+paper/**/*.fdb_latexmk
+paper/**/*.synctex.gz
+literature/results/cache/

@@ -1,0 +1,92 @@
+\section{Related work}\label{sec:related}
+
+\paragraph{Search procedure.}
+We searched Scopus and IEEE Xplore on 20 December 2026 with seven query pairs covering harness and workflow evolution, LLM-based software engineering agents, MDE with LLMs, verified graph transformation, continuous-evolution benchmarks, prompt and workflow optimisation and models at runtime (literature/queries.yaml).
+The searches returned 1,843 records, of which 1,734 remained after removing duplicates by DOI and normalised title.
+A keyword screen of titles kept 139 records.
+We then screened these by title and kept 32 that address harness or workflow evolution, coding-agent harness design, drift and continuous evaluation, or MDE with LLMs, and retrieved their abstracts from IEEE Xplore and OpenAlex (29 of 32).
+Our Scopus key returned metadata but no abstracts.
+The search log, records, shortlist and abstracts are in literature/results.
+\authorcheck{one author screened; a second screener and an agreement measure are pending}
+
+\subsection{Software engineering agents and maintenance benchmarks}
+SWE-bench evaluates single issue resolutions on real repositories \citep{jimenez2024swebench}, and SWE-agent showed that the agent--computer interface strongly affects results \citep{yang2024sweagent}.
+Several benchmarks now evaluate agents across a lifecycle rather than on isolated snapshots.
+SWE-CI scores repeated cycles in which earlier changes affect later results \citep{chen2026sweci}.
+BDD-Bench lets agents solve chronologically ordered instances on an evolving codebase and analyses why lifecycle chains stall \citep{jureczka2026bddbench}.
+SEBGen keeps a benchmark from saturating by evolving its own task generation strategies \citep{huang2026sebgen}.
+\citet{turchi2026context} argue that a stateless agent re-reads a growing codebase on every task, so its cost rises with repository maturity.
+These works motivate evaluation across cycles, which is the setting in which harness maintenance matters.
+We use SWE-CI because its cycles are defined by CI test outcomes.
+
+\subsection{Harness engineering}
+Several studies argue that, once models are capable enough, reliability depends mostly on the harness.
+\citet{zheng2026harness} synthesise industry practice into feedforward guides, feedback sensors and verification mechanisms.
+\citet{gherghescu2026agent} find that agents for GPU kernel optimisation fail in how they search rather than in what they write, and conclude that the bottleneck has shifted to harness design.
+Empirical studies tune single harness parameters, such as turn limits \citep{gao2026more} and context and caching policy \citep{kumar2026turncost}.
+Others add harness components for recovery, including structured diagnosis of failed runs \citep{zhao2026debugging} and asynchronous intervention on misbehaviour in production \citep{nanda2026wink}.
+Others add memory and knowledge components, such as subtask-level memory \citep{shen2026structurally}, learned repository skills \citep{tan2026automatically} and documentation optimised as agent playbooks \citep{cheng2026escaping}.
+\citet{thangarajah2026dcas} show that models fine-tuned under one scaffold degrade under another, so harness conventions become part of what a model has learned.
+\citet{nyberg2026schemaconditioned} study coding agents under controlled perturbations of the tool interface, a form of the environment drift that our S1--S5 conditions introduce.
+These works treat each harness component as an engineering choice.
+Our contribution is to make the components and their connections explicit so that a change to one is checked against the others.
+
+\subsection{Automatic harness and workflow evolution}
+ADAS searches over agent programs with a meta agent \citep{hu2025adas}, and AFlow searches code-represented workflows with Monte Carlo tree search \citep{zhang2025aflow}.
+Later workflow optimisers add frameworks and operators.
+EvoAgentX integrates several optimisers in one platform \citep{wang2025evoagentx}.
+AgentEvo makes the search cost-aware \citep{xiao2026agentevo}, EvoMAS selects among evolutionary strategies adaptively \citep{wei2026evomas}, and FusionFlow fuses independently evolved workflows \citep{wang2026fusionflow}.
+\citet{spiridonov2026toward} argue that the value of a workflow lies in how well it uses a verifier such as a test suite, and propose to search for workflows that maximise that use.
+The Darwin G\"odel Machine lets a coding agent rewrite its own code and validates changes empirically \citep{zhang2025dgm}.
+Live-SWE-agent evolves its scaffold during a single task \citep{xia2025liveswe}.
+AgentBreeder shows that scaffold evolution can produce adversarially weak scaffolds unless safety is an explicit objective \citep{rosser2025agentbreeder}.
+DSPy compiles declarative pipelines and optimises prompts \citep{khattab2024dspy}.
+
+The closest work evolves a coding agent's harness over time with a fixed model.
+Agentic Harness Engineering evolves harnesses from execution observations \citep{lin2026ahe}.
+GENE derives evidence-linked component needs from execution, lets an independent judge review each edit before application and uses later task outcomes as regression evidence \citep{bin2026gene}.
+VeRO provides an outer harness with versioned snapshots, budget-controlled evaluation and structured traces for agents that optimise other agents \citep{ursekar2026vero}.
+RePAIR addresses harness optimisation with mixed edits through local rollback \citep{cheng2027repair}.
+\citet{aggarwal2026selfimproving} turn accepted review comments into persistent behavioural rules and validate the integrity of the growing rule set.
+CoEvolve maintains an industrial auditing harness with an LLM maintenance agent, an independent verifier for target repair, regression, stability and semantic risk, and expert release \citep{peng2026coevolve}.
+These systems share our goal of safe, continuing harness change.
+They represent the harness as code, prompts or text, and they validate a change by review, judging or execution.
+None represents the harness as a typed model whose cross-component consistency is checked statically before any model call.
+None compares representations of the same harness changes under a controlled sequence of environment shifts.
+
+\subsection{Model-driven engineering with language models}
+Recent MDE work combines LLMs with explicit models and checks.
+\citet{garciadominguez2026towards} generate domain-specific modelling agents for local models in the 14--31B range, which need more guidance than frontier models.
+\citet{dao2026toward} investigate LLM-assisted model transformation that keeps explicit checks for conformance, structure and consistency.
+\citet{ismail2026from} pass natural-language requirements through intermediate models, check each one for schema conformance and cross-element consistency and feed detected errors back to the LLM.
+This check-and-repair loop is the same mechanism that our DSL-C arm applies to harness edits.
+In self-adaptive systems, \citet{bucchiarone2015rulebased} model adaptation with graph transformation rules and analyse it statically.
+\citet{kara2026large} compare placing an LLM inside a MAPE-K loop with using it as an autonomous adaptive agent.
+Henshin provides in-place transformations of EMF models with graph-transformation semantics \citep{arendt2010henshin}.
+We reuse its rule structure in a restricted form and define our own runtime semantics for harnesses.
+Our work applies these ideas to the agent harness itself, which becomes the adapted system, with the evolution loop acting as its feedback loop.
+
+Table~\ref{tab:related} summarises the comparison.
+
+\begin{table}[t]
+\caption{Closest work on evolving agent programs, compared on how changes are represented and validated}\label{tab:related}
+\centering\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+Work & Evolving object & Representation & Validation before use & Across cycles \\
+\midrule
+ADAS \citep{hu2025adas} & agent program & code & execution & no \\
+AFlow \citep{zhang2025aflow} & workflow & code & execution & no \\
+DSPy \citep{khattab2024dspy} & prompts, demos & declarative pipeline & metric on data & no \\
+Darwin G\"odel Machine \citep{zhang2025dgm} & agent code & code & benchmark execution & no \\
+Live-SWE-agent \citep{xia2025liveswe} & scaffold & code & execution & within a task \\
+AHE \citep{lin2026ahe} & harness & code and text & execution observations & yes \\
+GENE \citep{bin2026gene} & harness components & code and text & LLM judge, then regression evidence & yes \\
+VeRO \citep{ursekar2026vero} & target agent & code & versioned, budgeted evaluation & yes \\
+Behavioural rules \citep{aggarwal2026selfimproving} & instruction rules & text & rule-set integrity checks & yes \\
+CoEvolve \citep{peng2026coevolve} & policy and harness & code and text & independent verifier, experts & yes \\
+This work & harness & typed model, rewrites & static checks, then replay & yes \\
+\bottomrule
+\end{tabular}}
+\end{table}

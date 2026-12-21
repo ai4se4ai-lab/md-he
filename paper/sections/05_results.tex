@@ -1,0 +1,106 @@
+\section{Results}\label{sec:results}
+
+\subsection{Coverage}
+Table~\ref{tab:coverage} accounts for every planned experiment.
+Structural experiments, the fixture demonstration, the sequential editing study and live debugging probes are complete at this draft.
+
+\begin{table}[t]
+\caption{Experiment coverage at this draft}\label{tab:coverage}
+\centering\scriptsize
+\begin{tabular}{lll}
+\toprule
+Experiment & Status & Evidence \\
+\midrule
+Benchmark parity & partial, \ParityTasks{} tasks & Table~\ref{tab:parity} \\
+16-mask representation parity and fault detection & complete & Table~\ref{tab:matrix} \\
+1024-mask structural matrix & complete (no model calls) & Table~\ref{tab:marginal} \\
+Fixture demonstration & complete (fixture) & Table~\ref{tab:fixture} \\
+Live probes (S0, \LiveTasks{} task(s), \LiveTrajectories{} trajectories) & debugging only & Table~\ref{tab:smoke} \\
+Sequential editing study E2-seq (one editor, one chain) & three runs & Table~\ref{tab:seqedit} \\
+RQ1 full editing study (more chains, editors, TYPED) & not run & -- \\
+Pilot, confirmatory factorial, S1--S6, transfer & not run & -- \\
+FREE and NATIVE arms & blocked & docs/deviations.md \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{RQ1: expressiveness and checking}
+With all four views modelled, the verifier detects all \MatrixFaults{} seeded faults, and with none modelled it detects none (Table~\ref{tab:matrix}).
+Every mask rebuilds each harness of the running example to an identical model and verifies it as PASS, with \MatrixViewFailures{} failures.
+These faults are synthetic mutations, so the matrix shows which checks can fire, not how often real edits are faulty.
+
+E2-seq measures how often real edits are faulty (Table~\ref{tab:seqedit}).
+Each run corrected a defect in the experiment, and all three are reported.
+In R1 a candidate had to pass every check.
+After one failed migration, the checked arms then rejected every later edit because of violations the harness already had, and DSL-C deployed nothing.
+From R2 on, a candidate is rejected only for diagnostics it introduces.
+In R2 every arm failed the first request in every seed.
+The requests that the arms solved were exactly those that named their identifiers, so R3 adds one line of interface names to four requests, identical for all arms.
+In R2 and R3 together, the unchecked arms deployed \SeqUncheckedDeployed{} harnesses, and \SeqUncheckedFaulty{} of them are faulty.
+The checked arms deployed \SeqCheckedDeployed{}, and \SeqCheckedFaulty{} is faulty.
+That one fault was inherited, not introduced: the incumbent never completed the report migration and became invalid when the environment changed.
+In R3 the number of deployed edits that are both correct and valid is \SeqRthreePy{} for PY, \SeqRthreeDSLU{} for DSL-U, \SeqRthreeDSLC{} for DSL-C and \SeqRthreeRules{} for RULES.
+PY's first deployment half-migrated the report schema, and every later PY harness inherited the defect, although four later edits met their own intent.
+Its final harnesses satisfy four of seven intents and are all invalid.
+Two of DSL-C's three final harnesses also satisfy four intents, and they are valid.
+DSL-U uses the same language as DSL-C without the verifier and behaved like PY, so the benefit comes from checking rather than from syntax.
+The runtime probe agrees with the verifier.
+Final harnesses that the verifier rejects read report fields that no longer exist, and one R2 PY harness deadlocked in every epoch.
+No R3 final harness of the checked arms showed a runtime defect.
+No arm completed the chain.
+Every arm failed the first request in every R3 seed, which needs a memory-backed context source, the one construct with no example in the starting harness.
+The result rests on one editor model and one chain.
+
+\begin{table}[t]
+\caption{Sequential editing study E2-seq (editor qwen3-coder 30B; R1: 2 seeds, 7 steps each, absolute acceptance; R2: 3 seeds, delta acceptance; R3: as R2 plus interface names, primary). Correct and valid: the witness holds and the full verifier passes. Faulty deployed: the full verifier rejects a deployed harness. Runtime-defective finals: final harnesses with a stale read or deadlock in a fixture run under the final environment.}\label{tab:seqedit}
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/seqedit}}
+\end{table}
+
+\begin{table}[t]
+\caption{Seeded faults detected before execution per BICO mask ($\bullet$ detected). Faults are synthetic mutations of the running example.}\label{tab:matrix}
+\centering\scriptsize\input{generated/tables/matrix_views}
+\end{table}
+
+\subsection{RQ2: benefit of evolution and modelling}
+The fixture shows the mechanism but not its size on the benchmark (Table~\ref{tab:fixture}).
+After the report change, arms without the information view kept writing records in the old schema and read stale fields.
+With a 7B local model, all arms stayed at the base pass count, so that model produced a floor effect.
+Table~\ref{tab:smoke} reports later debugging probes with a 30B model.
+FIXED, which adds test-exposing and recovery composites to H0, fixed two of 21 target tests on marshmallow and kept them, while NOEVO did not move.
+The other tasks stayed flat.
+These trajectories served to debug the pipeline and are not evidence for RQ2.
+The paired contrasts between arms under a stable (S0) and a shifting (S5) environment require the pilot and confirmatory runs, which have not been performed.
+\awaiting{paired S0 and S5 contrasts from the confirmatory runs}
+
+\begin{table}[t]
+\caption{Fixture demonstration with a deterministic scripted model (fixture measurements, not benchmark results)}\label{tab:fixture}
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/fixture}}
+\end{table}
+
+\begin{table}[t]
+\caption{Live debugging probes on SWE-CI adapted, model \LiveModel{}, condition S0, horizon 6, one seed. Candidates and rejections are static (S), conventional (C) and empirical (E).}\label{tab:smoke}
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/live_smoke}}
+\end{table}
+
+\subsection{RQ3: cost}
+Three cost components are measurable at this draft.
+\begin{itemize}
+\item \textbf{Static checking is cheap.} Verifying a harness of the running example takes at most \VerifyMedianMsMax{}~ms (median over repetitions), and the whole 1024-mask matrix takes \MatrixTenSeconds{}~s. A single replay epoch on SWE-CI takes tens of seconds to minutes.
+\item \textbf{Checked editing spends tokens on repairs.} In E2-seq R3, PY used \SeqRthreePyTokens{}k tokens in \SeqRthreePyCalls{} calls and DSL-U \SeqRthreeDSLUTokens{}k in \SeqRthreeDSLUCalls{}. DSL-C used \SeqRthreeDSLCTokens{}k in \SeqRthreeDSLCCalls{}, and RULES \SeqRthreeRulesTokens{}k in \SeqRthreeRulesCalls{}. DSL-C made more calls than PY because of repair rounds, yet used fewer tokens, because its views are shorter than PY's Python modules. RULES was the most expensive, because its prompt carries the rule catalogue.
+\item \textbf{Per usable change, checked editing is cheaper.} Per correct and valid deployed change, DSL-C needed about one tenth of its \SeqRthreeDSLCTokens{}k tokens. The unchecked arms produced no such change at any cost.
+\item \textbf{Richer harnesses cost programmer tokens.} In the live probes, FIXED spent \LiveFixedTokenRatioMin{}--\LiveFixedTokenRatioMax{} times NOEVO's tokens, because it reads more context and validates more often.
+\end{itemize}
+The construction cost is one-off: the model-driven layer roughly doubles the code base of an evolving harness.
+\awaiting{costs at equal maintenance quality from the confirmatory runs}
+
+\subsection{RQ4: views}
+Across all \MatrixTenMasks{} ten-bit masks, every applicable check passes on every valid harness (\MatrixTenFailures{} false alarms).
+Table~\ref{tab:marginal} shows the mean change in detected faults when a single component is modelled.
+The strategy component adds no detection, because no seeded fault involves a strategy.
+Whether the structural ranking of views carries over to task outcomes requires the 16-cell factorial on live trajectories, which has not been performed.
+\awaiting{16-cell factorial on live trajectories}
+
+\begin{table}[t]
+\caption{Marginal structural detection by component across 1024 masks (mean detected faults with the component modelled minus without)}\label{tab:marginal}
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/matrix_marginal}}
+\end{table}

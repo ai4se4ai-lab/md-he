@@ -1,0 +1,26 @@
+// Operations view (B, G).
+// B: bounded resource counters with per-phase allocations and an exhaustion
+//    target.  The host enforces hard ceilings independently.
+// G: permissions, write scope (glob patterns, "!" = deny) and mandatory gates
+//    (finite-state monitor: every path into `guard` must pass `via`).
+start: budget governance
+
+budget: "budget" "llm" INT "tokens" INT "tools" INT "tests" INT "wall" INT ("exhaust" NAME)? "{" alloc* "}"
+alloc: "alloc" NAME alloc_opt*
+alloc_opt: "llm" INT     -> opt_llm
+         | "tests" INT   -> opt_tests
+         | "reserved"    -> opt_reserved
+
+governance: "governance" "permissions" name_list "scope" str_list AUDIT? "{" gate* "}"
+AUDIT: "noaudit"
+gate: "gate" NAME NAME "guard" NAME "via" NAME
+
+name_list: "[" (NAME ("," NAME)*)? "]"
+str_list: "[" (STRING ("," STRING)*)? "]"
+%import common.CNAME -> NAME
+%import common.INT
+%import common.ESCAPED_STRING -> STRING
+%import common.WS
+%ignore WS
+COMMENT: /#[^\n]*/
+%ignore COMMENT

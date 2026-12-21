@@ -1,0 +1,29 @@
+id: AddTimeoutOutcome
+version: 1
+dimensions: [U, W]
+motivation: "A tool failure type has no handler in the states that use the tool."
+params:
+  state: {type: str}
+  event: {type: str}
+  dst: {type: str}
+lhs:
+  nodes:
+    wf: {cls: Workflow}
+    s: {cls: State, where: {name: $state}}
+    d: {cls: State, where: {name: $dst}}
+    c: {cls: Capability}
+    u: {cls: Tool}
+  edges: [[s, capability, c], [c, tool, u]]
+interface: [wf, s, d, c, u]
+nacs:
+  - nodes: {x: {cls: Transition, where: {event: $event}}}
+    edges: [[x, source, s]]
+rhs:
+  nodes:
+    t: {cls: Transition, id: "Transition:$state.$event.$dst", attrs: {event: $event}}
+  edges: [[wf, transitions, t], [t, source, s], [t, target, d]]
+append:
+  u: {failureTypes: [$event]}
+read_set: [Workflow, State, Transition, Capability, Tool]
+write_set: [Transition, Tool.failureTypes]
+inverse: snapshot

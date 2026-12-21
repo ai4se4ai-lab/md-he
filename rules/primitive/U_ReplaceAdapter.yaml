@@ -1,0 +1,19 @@
+id: ReplaceAdapter
+version: 1
+dimensions: [U]
+motivation: "A diagnostic tool was replaced by an equivalent adapter with a new protocol."
+params:
+  tool: {type: str}
+  adapter: {type: str}
+  protocol: {type: str}
+  version: {type: int}
+  failures: {type: list}
+lhs:
+  nodes:
+    t: {cls: Tool, where: {name: $tool}}
+interface: [t]
+set:
+  t: {adapter: $adapter, protocol: $protocol, version: $version, failureTypes: $failures}
+read_set: [Tool]
+write_set: [Tool.adapter, Tool.protocol, Tool.version, Tool.failureTypes]
+inverse: snapshot

@@ -1,0 +1,30 @@
+id: SplitDecision
+version: 1
+dimensions: [D]
+motivation: "One decision rule conflates two situations that need different outcomes."
+params:
+  table: {type: str}
+  rule: {type: str}
+  a_name: {type: str}
+  a_conditions: {type: list}
+  a_outcome: {type: str}
+  b_name: {type: str}
+  b_conditions: {type: list}
+  b_outcome: {type: str}
+lhs:
+  nodes:
+    dt: {cls: DecisionTable, where: {name: $table}}
+    r: {cls: DecisionRule}
+  edges: [[dt, rules, r]]
+interface: [dt]
+nacs: []
+rhs:
+  nodes:
+    ra: {cls: DecisionRule, id: "DecisionRule:$table.$a_name", attrs: {conditions: $a_conditions, outcome: $a_outcome}}
+    rb: {cls: DecisionRule, id: "DecisionRule:$table.$b_name", attrs: {conditions: $b_conditions, outcome: $b_outcome}}
+  edges: [[dt, rules, ra], [dt, rules, rb]]
+match_hint: "r is identified by id DecisionRule:$table.$rule (see where_id)"
+where_id: {r: "DecisionRule:$table.$rule"}
+read_set: [DecisionTable, DecisionRule]
+write_set: [DecisionRule]
+inverse: snapshot

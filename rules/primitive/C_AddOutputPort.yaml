@@ -1,0 +1,22 @@
+id: AddOutputPort
+version: 1
+dimensions: [C]
+motivation: "An operation computes a result (for example a diagnostic) that later steps cannot reference."
+params:
+  cap: {type: str}
+  name: {type: str}
+  type: {type: str}
+lhs:
+  nodes:
+    c: {cls: Capability, where: {name: $cap}}
+interface: [c]
+nacs:
+  - nodes: {x: {cls: Port, where: {name: $name}}}
+    edges: [[c, outputs, x]]
+rhs:
+  nodes:
+    p: {cls: Port, id: "Port:$cap.out.$name", attrs: {name: $name, type: $type, required: false}}
+  edges: [[c, outputs, p]]
+read_set: [Capability, Port]
+write_set: [Port]
+inverse: snapshot

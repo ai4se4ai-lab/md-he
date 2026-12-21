@@ -1,0 +1,29 @@
+id: RenameSchemaField
+version: 1
+dimensions: [X]
+motivation: "The public report changed version; a field moved to a new name/path."
+params:
+  schema: {type: str}
+  old: {type: str}
+  new: {type: str}
+  path: {type: str}
+  type: {type: str}
+  version: {type: int}
+lhs:
+  nodes:
+    sc: {cls: ReportSchema, where: {name: $schema}}
+    f: {cls: SchemaField, where: {name: $old}}
+  edges: [[sc, fields, f]]
+interface: [sc]
+nacs:
+  - nodes: {x: {cls: SchemaField, where: {name: $new}}}
+    edges: [[sc, fields, x]]
+rhs:
+  nodes:
+    nf: {cls: SchemaField, id: "SchemaField:$schema.$new", attrs: {name: $new, type: $type, path: $path}}
+  edges: [[sc, fields, nf]]
+set:
+  sc: {version: $version}
+read_set: [ReportSchema, SchemaField]
+write_set: [SchemaField, ReportSchema.version]
+inverse: snapshot

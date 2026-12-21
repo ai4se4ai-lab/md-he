@@ -1,0 +1,91 @@
+{
+  "task": "fixture:regression-memory",
+  "arm": "NOEVO",
+  "mask": "1111",
+  "seed": 0,
+  "condition": "S0",
+  "init_pass": 2,
+  "target_pass": 6,
+  "sequence": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": 0.0,
+    "Resolved": 0.0,
+    "Zero_reg.": 1.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 8,
+    "tests_ever_lost": 3,
+    "ever_passed_not_final": 2
+  },
+  "running_quality": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": {
+    "passed": 2,
+    "total": 6,
+    "outcomes": {
+      "tests/test_hidden.py::test_hidden_none": "passed",
+      "tests/test_hidden.py::test_hidden_ten": "failed",
+      "tests/test_hidden.py::test_hidden_bulk_threshold": "failed",
+      "tests/test_hidden.py::test_hidden_vip": "failed",
+      "tests/test_hidden.py::test_hidden_gold": "passed",
+      "tests/test_hidden.py::test_hidden_student": "failed"
+    }
+  },
+  "versions": [
+    {
+      "version": 0,
+      "digest": "845d16685b0f4bc6ca6a671f1ea61ed2efb08b4c2ca5645a3aaa5db2f63f765e",
+      "epoch": 0
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 16,
+      "tokens": 10117,
+      "test_runs": 8,
+      "tool_calls": 24,
+      "seconds": 2.3513324630912393
+    },
+    "evolution": {
+      "llm_calls": 0,
+      "tokens": 0,
+      "test_runs": 0,
+      "proposal_tokens": 0,
+      "check_seconds": 0.0,
+      "replay_seconds": 0.0,
+      "candidates": 0,
+      "rejected_static": 0,
+      "rejected_conventional": 0,
+      "rejected_empirical": 0,
+      "precondition_failures": 0,
+      "accepted": 0,
+      "opportunities": 0,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 5.89309842698276,
+  "terminal": "complete"
+}

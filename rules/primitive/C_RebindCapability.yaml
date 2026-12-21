@@ -1,0 +1,21 @@
+id: RebindCapability
+version: 1
+dimensions: [C, U]
+motivation: "A capability must use a different provider tool."
+params:
+  cap: {type: str}
+  old: {type: str}
+  new: {type: str}
+lhs:
+  nodes:
+    c: {cls: Capability, where: {name: $cap}}
+    o: {cls: Tool, where: {name: $old}}
+    n: {cls: Tool, where: {name: $new}}
+  edges: [[c, tool, o]]
+delete_edges: [[c, tool, o]]
+interface: [c, o, n]
+rhs:
+  edges: [[c, tool, n]]
+read_set: [Capability, Tool]
+write_set: [Capability.tool]
+inverse: "RebindCapability(cap=$cap, old=$new, new=$old)"

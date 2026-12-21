@@ -1,0 +1,17 @@
+id: MigrateScope
+version: 1
+dimensions: [K]
+motivation: "Records must persist across (or be isolated to) epochs."
+params:
+  store: {type: str}
+  scope: {type: str}
+lhs:
+  nodes:
+    m: {cls: MemoryStore, where: {name: $store}}
+interface: [m]
+set:
+  m: {scope: $scope}
+read_set: [MemoryStore]
+write_set: [MemoryStore.scope]
+migration: {store: $store, op: rescope, scope: $scope}
+inverse: snapshot

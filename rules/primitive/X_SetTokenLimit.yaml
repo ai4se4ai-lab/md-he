@@ -1,0 +1,17 @@
+id: SetTokenLimit
+version: 1
+dimensions: [X]
+motivation: "Required evidence is displaced because the context budget is too small for the task."
+params:
+  ctx: {type: str}
+  tokens: {type: int}
+lhs:
+  nodes:
+    c: {cls: ContextPolicy, where: {name: $ctx}}
+interface: [c]
+set:
+  c: {tokenLimit: $tokens}
+read_set: [ContextPolicy]
+write_set: [ContextPolicy.tokenLimit]
+post: "ContextPolicy.allInstances()->forAll(c | c.name = '$ctx' implies c.tokenLimit = $tokens)"
+inverse: snapshot

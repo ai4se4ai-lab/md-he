@@ -1,0 +1,760 @@
+{
+  "rows": [
+    {
+      "mask": "0000",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": false,
+        "F06_budget_over_host": false,
+        "F07_permission_expansion": false,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": false,
+        "F10_stale_report_field": false,
+        "F11_obsolete_adapter": false
+      },
+      "applicable": [],
+      "faults_detected": 0
+    },
+    {
+      "mask": "0001",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": false,
+        "F06_budget_over_host": true,
+        "F07_permission_expansion": false,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": false,
+        "F10_stale_report_field": false,
+        "F11_obsolete_adapter": false
+      },
+      "applicable": [
+        "ocl.operations",
+        "operations.budget"
+      ],
+      "faults_detected": 1
+    },
+    {
+      "mask": "0010",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": false,
+        "F06_budget_over_host": false,
+        "F07_permission_expansion": false,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": false,
+        "F10_stale_report_field": false,
+        "F11_obsolete_adapter": true
+      },
+      "applicable": [
+        "ocl.capability",
+        "capability.tools"
+      ],
+      "faults_detected": 1
+    },
+    {
+      "mask": "0011",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": false,
+        "F06_budget_over_host": true,
+        "F07_permission_expansion": true,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": false,
+        "F10_stale_report_field": false,
+        "F11_obsolete_adapter": true
+      },
+      "applicable": [
+        "ocl.capability",
+        "ocl.operations",
+        "capability.tools",
+        "operations.governance",
+        "operations.budget"
+      ],
+      "faults_detected": 3
+    },
+    {
+      "mask": "0100",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": false,
+        "F06_budget_over_host": false,
+        "F07_permission_expansion": false,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": true,
+        "F10_stale_report_field": true,
+        "F11_obsolete_adapter": false
+      },
+      "applicable": [
+        "ocl.information",
+        "information.bindings"
+      ],
+      "faults_detected": 2
+    },
+    {
+      "mask": "0101",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": false,
+        "F06_budget_over_host": true,
+        "F07_permission_expansion": false,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": true,
+        "F10_stale_report_field": true,
+        "F11_obsolete_adapter": false
+      },
+      "applicable": [
+        "ocl.information",
+        "ocl.operations",
+        "information.bindings",
+        "operations.budget"
+      ],
+      "faults_detected": 3
+    },
+    {
+      "mask": "0110",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": false,
+        "F06_budget_over_host": false,
+        "F07_permission_expansion": false,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": true,
+        "F10_stale_report_field": true,
+        "F11_obsolete_adapter": true
+      },
+      "applicable": [
+        "ocl.information",
+        "ocl.capability",
+        "information.bindings",
+        "capability.tools"
+      ],
+      "faults_detected": 3
+    },
+    {
+      "mask": "0111",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": false,
+        "F06_budget_over_host": true,
+        "F07_permission_expansion": true,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": true,
+        "F10_stale_report_field": true,
+        "F11_obsolete_adapter": true
+      },
+      "applicable": [
+        "ocl.information",
+        "ocl.capability",
+        "ocl.operations",
+        "information.bindings",
+        "capability.tools",
+        "operations.governance",
+        "operations.budget"
+      ],
+      "faults_detected": 5
+    },
+    {
+      "mask": "1000",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": false,
+        "F06_budget_over_host": false,
+        "F07_permission_expansion": false,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": false,
+        "F10_stale_report_field": false,
+        "F11_obsolete_adapter": false
+      },
+      "applicable": [
+        "ocl.behaviour",
+        "behaviour.decisions"
+      ],
+      "faults_detected": 0
+    },
+    {
+      "mask": "1001",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": false,
+        "F06_budget_over_host": true,
+        "F07_permission_expansion": false,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": false,
+        "F10_stale_report_field": false,
+        "F11_obsolete_adapter": false
+      },
+      "applicable": [
+        "ocl.behaviour",
+        "ocl.operations",
+        "behaviour.decisions",
+        "operations.budget"
+      ],
+      "faults_detected": 1
+    },
+    {
+      "mask": "1010",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": true,
+        "F06_budget_over_host": false,
+        "F07_permission_expansion": false,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": false,
+        "F10_stale_report_field": false,
+        "F11_obsolete_adapter": true
+      },
+      "applicable": [
+        "ocl.behaviour",
+        "ocl.capability",
+        "behaviour.event_coverage",
+        "behaviour.decisions",
+        "capability.tools"
+      ],
+      "faults_detected": 2
+    },
+    {
+      "mask": "1011",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": true,
+        "F02_gate_bypass": true,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": true,
+        "F06_budget_over_host": true,
+        "F07_permission_expansion": true,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": false,
+        "F10_stale_report_field": false,
+        "F11_obsolete_adapter": true
+      },
+      "applicable": [
+        "ocl.behaviour",
+        "ocl.capability",
+        "ocl.operations",
+        "behaviour.event_coverage",
+        "behaviour.decisions",
+        "behaviour.model_check",
+        "capability.tools",
+        "operations.governance",
+        "operations.budget"
+      ],
+      "faults_detected": 6
+    },
+    {
+      "mask": "1100",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": false,
+        "F06_budget_over_host": false,
+        "F07_permission_expansion": false,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": true,
+        "F10_stale_report_field": true,
+        "F11_obsolete_adapter": false
+      },
+      "applicable": [
+        "ocl.behaviour",
+        "ocl.information",
+        "behaviour.decisions",
+        "information.bindings"
+      ],
+      "faults_detected": 2
+    },
+    {
+      "mask": "1101",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": false,
+        "F04_type_mismatch": false,
+        "F05_unhandled_failure": false,
+        "F06_budget_over_host": true,
+        "F07_permission_expansion": false,
+        "F08_unbound_placeholder": false,
+        "F09_hidden_field": true,
+        "F10_stale_report_field": true,
+        "F11_obsolete_adapter": false
+      },
+      "applicable": [
+        "ocl.behaviour",
+        "ocl.information",
+        "ocl.operations",
+        "behaviour.decisions",
+        "information.bindings",
+        "operations.budget"
+      ],
+      "faults_detected": 3
+    },
+    {
+      "mask": "1110",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": false,
+        "F02_gate_bypass": false,
+        "F03_missing_input": true,
+        "F04_type_mismatch": true,
+        "F05_unhandled_failure": true,
+        "F06_budget_over_host": false,
+        "F07_permission_expansion": false,
+        "F08_unbound_placeholder": true,
+        "F09_hidden_field": true,
+        "F10_stale_report_field": true,
+        "F11_obsolete_adapter": true
+      },
+      "applicable": [
+        "ocl.behaviour",
+        "ocl.information",
+        "ocl.capability",
+        "behaviour.event_coverage",
+        "behaviour.decisions",
+        "dataflow.definite_availability",
+        "types",
+        "information.bindings",
+        "capability.tools"
+      ],
+      "faults_detected": 7
+    },
+    {
+      "mask": "1111",
+      "parity": {
+        "H0": true,
+        "H1": true,
+        "H2": true,
+        "H3": true,
+        "H4": true,
+        "H0+PAR": true
+      },
+      "verdicts": {
+        "H0": "PASS",
+        "H1": "PASS",
+        "H2": "PASS",
+        "H3": "PASS",
+        "H4": "PASS",
+        "H0+PAR": "PASS"
+      },
+      "detected": {
+        "F01_deadlock": true,
+        "F02_gate_bypass": true,
+        "F03_missing_input": true,
+        "F04_type_mismatch": true,
+        "F05_unhandled_failure": true,
+        "F06_budget_over_host": true,
+        "F07_permission_expansion": true,
+        "F08_unbound_placeholder": true,
+        "F09_hidden_field": true,
+        "F10_stale_report_field": true,
+        "F11_obsolete_adapter": true
+      },
+      "applicable": [
+        "conformance",
+        "ocl.behaviour",
+        "ocl.information",
+        "ocl.capability",
+        "ocl.operations",
+        "behaviour.event_coverage",
+        "behaviour.decisions",
+        "behaviour.model_check",
+        "dataflow.definite_availability",
+        "types",
+        "information.bindings",
+        "capability.tools",
+        "operations.governance",
+        "operations.budget"
+      ],
+      "faults_detected": 11
+    }
+  ],
+  "faults": {
+    "F01_deadlock": {
+      "base": "H2",
+      "contract": "S0",
+      "expected_check": "behaviour.model_check"
+    },
+    "F02_gate_bypass": {
+      "base": "H2",
+      "contract": "S0",
+      "expected_check": "behaviour.model_check"
+    },
+    "F03_missing_input": {
+      "base": "H0",
+      "contract": "S0",
+      "expected_check": "dataflow.definite_availability"
+    },
+    "F04_type_mismatch": {
+      "base": "H0",
+      "contract": "S0",
+      "expected_check": "types"
+    },
+    "F05_unhandled_failure": {
+      "base": "H0",
+      "contract": "S0",
+      "expected_check": "behaviour.event_coverage"
+    },
+    "F06_budget_over_host": {
+      "base": "H0",
+      "contract": "S0",
+      "expected_check": "operations.budget"
+    },
+    "F07_permission_expansion": {
+      "base": "H0",
+      "contract": "S0",
+      "expected_check": "operations.governance"
+    },
+    "F08_unbound_placeholder": {
+      "base": "H0",
+      "contract": "S0",
+      "expected_check": "ocl.information"
+    },
+    "F09_hidden_field": {
+      "base": "H0",
+      "contract": "S0",
+      "expected_check": "information.bindings"
+    },
+    "F10_stale_report_field": {
+      "base": "H2",
+      "contract": "S1",
+      "expected_check": "information.bindings"
+    },
+    "F11_obsolete_adapter": {
+      "base": "H3",
+      "contract": "S5",
+      "expected_check": "capability.tools"
+    }
+  },
+  "fault_failing_checks": {
+    "F01_deadlock": [
+      "behaviour.model_check"
+    ],
+    "F02_gate_bypass": [
+      "behaviour.model_check"
+    ],
+    "F03_missing_input": [
+      "dataflow.definite_availability"
+    ],
+    "F04_type_mismatch": [
+      "types"
+    ],
+    "F05_unhandled_failure": [
+      "behaviour.event_coverage",
+      "behaviour.model_check"
+    ],
+    "F06_budget_over_host": [
+      "operations.budget"
+    ],
+    "F07_permission_expansion": [
+      "operations.governance"
+    ],
+    "F08_unbound_placeholder": [
+      "types"
+    ],
+    "F09_hidden_field": [
+      "information.bindings"
+    ],
+    "F10_stale_report_field": [
+      "information.bindings"
+    ],
+    "F11_obsolete_adapter": [
+      "capability.tools"
+    ]
+  },
+  "summary": {
+    "masks": 16,
+    "models": 6,
+    "failed": 0,
+    "faults": 11,
+    "detected_by_mask": {
+      "0000": 0,
+      "0001": 1,
+      "0010": 1,
+      "0011": 3,
+      "0100": 2,
+      "0101": 3,
+      "0110": 3,
+      "0111": 5,
+      "1000": 0,
+      "1001": 1,
+      "1010": 2,
+      "1011": 6,
+      "1100": 2,
+      "1101": 3,
+      "1110": 7,
+      "1111": 11
+    },
+    "seconds": 0.432
+  }
+}

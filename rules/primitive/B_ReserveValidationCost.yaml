@@ -1,0 +1,20 @@
+id: ReserveValidationCost
+version: 1
+dimensions: [B]
+motivation: "Validation can be starved by earlier phases."
+params:
+  phase: {type: str, default: validation}
+  tests: {type: int}
+lhs:
+  nodes:
+    b: {cls: ResourceBudget}
+interface: [b]
+nacs:
+  - nodes: {x: {cls: Allocation, where: {phase: $phase}}}
+rhs:
+  nodes:
+    a: {cls: Allocation, id: "Allocation:$phase", attrs: {phase: $phase, testRuns: $tests, reserved: true}}
+  edges: [[b, allocations, a]]
+read_set: [ResourceBudget, Allocation]
+write_set: [Allocation]
+inverse: snapshot

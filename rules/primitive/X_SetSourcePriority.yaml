@@ -1,0 +1,19 @@
+id: SetSourcePriority
+version: 1
+dimensions: [X]
+motivation: "A source must survive truncation before lower-value sources."
+params:
+  ctx: {type: str}
+  src: {type: str}
+  priority: {type: int}
+lhs:
+  nodes:
+    c: {cls: ContextPolicy, where: {name: $ctx}}
+    s: {cls: ContextSource, where: {name: $src}}
+  edges: [[c, sources, s]]
+interface: [c, s]
+set:
+  s: {priority: $priority}
+read_set: [ContextPolicy, ContextSource]
+write_set: [ContextSource.priority]
+inverse: snapshot

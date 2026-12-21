@@ -1,0 +1,265 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ecore:EPackage xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="harness" nsURI="http://mdahe.org/harness/1.0" nsPrefix="harness" xmi:version="2.0">
+  <eSubpackages xsi:type="ecore:EPackage" name="behaviour" nsURI="http://mdahe.org/harness/1.0/behaviour" nsPrefix="beha">
+    <eClassifiers xsi:type="ecore:EClass" name="Workflow">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="states" eType="#//behaviour/State" lowerBound="1" upperBound="-1" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="transitions" eType="#//behaviour/Transition" upperBound="-1" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="initial" eType="#//behaviour/State" lowerBound="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="State">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" eType="#//StateKind" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxVisits" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="joinPolicy" eType="#//JoinPolicy"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="capability" eType="#//capability/Capability"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="prompt" eType="#//information/PromptTemplate"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="context" eType="#//information/ContextPolicy"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="strategy" eType="#//behaviour/Strategy"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="decision" eType="#//behaviour/DecisionTable"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Transition">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="event" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="priority" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="source" eType="#//behaviour/State" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="target" eType="#//behaviour/State" lowerBound="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Strategy">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" eType="#//StrategyKind" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="candidates" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="selection" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="DecisionTable">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="hitPolicy" eType="#//HitPolicy" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="defaultOutcome" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="inputs" eType="#//behaviour/DecisionInput" lowerBound="1" upperBound="-1" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="rules" eType="#//behaviour/DecisionRule" lowerBound="1" upperBound="-1" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="DecisionInput">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="source" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="domain" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" upperBound="-1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="DecisionRule">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="conditions" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" upperBound="-1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="outcome" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="priority" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+    </eClassifiers>
+  </eSubpackages>
+  <eSubpackages xsi:type="ecore:EPackage" name="information" nsURI="http://mdahe.org/harness/1.0/information" nsPrefix="info">
+    <eClassifiers xsi:type="ecore:EClass" name="PromptTemplate">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="role" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="version" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="text" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="outputSchema" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="variables" eType="#//information/TemplateVar" upperBound="-1" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="TemplateVar">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="required" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="source" eType="#//information/ContextSource"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ContextPolicy">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="tokenLimit" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="reserveTokens" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="ranking" eType="#//Ranking"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="truncation" eType="#//Truncation"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="sources" eType="#//information/ContextSource" upperBound="-1" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ContextSource">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" eType="#//SourceKind" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="field" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="priority" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="scope" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="schema" eType="#//information/ReportSchema"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="memory" eType="#//information/MemoryStore"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="ReportSchema">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="version" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="fields" eType="#//information/SchemaField" lowerBound="1" upperBound="-1" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="SchemaField">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="path" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="MemoryStore">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="scope" eType="#//MemoryScope" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="keyField" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="retention" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="expiryEpochs" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="dedup" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="updatePolicy" eType="#//UpdatePolicy"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="schemaVersion" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="writeOn" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" upperBound="-1"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="schema" eType="#//information/ReportSchema"/>
+    </eClassifiers>
+  </eSubpackages>
+  <eSubpackages xsi:type="ecore:EPackage" name="capability" nsURI="http://mdahe.org/harness/1.0/capability" nsPrefix="capa">
+    <eClassifiers xsi:type="ecore:EClass" name="Capability">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="impl" eType="#//Impl" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="effects" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" upperBound="-1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="pre" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="post" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="operation" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="inputs" eType="#//capability/Port" upperBound="-1" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="outputs" eType="#//capability/Port" upperBound="-1" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="tool" eType="#//capability/Tool"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Port">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="type" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="required" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Tool">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="protocol" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="version" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="adapter" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="timeoutSec" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="failureTypes" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" upperBound="-1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="permissions" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" upperBound="-1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="deprecated" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    </eClassifiers>
+  </eSubpackages>
+  <eSubpackages xsi:type="ecore:EPackage" name="operations" nsURI="http://mdahe.org/harness/1.0/operations" nsPrefix="oper">
+    <eClassifiers xsi:type="ecore:EClass" name="ResourceBudget">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxLLMCalls" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxTokens" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxToolCalls" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxTestRuns" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="maxWallSec" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="allocations" eType="#//operations/Allocation" upperBound="-1" containment="true"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="exhaustionState" eType="#//behaviour/State"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Allocation">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="phase" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="llmCalls" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="testRuns" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="reserved" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Governance">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="permissions" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" upperBound="-1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="writeScope" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" upperBound="-1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="audit" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="gates" eType="#//operations/Gate" upperBound="-1" containment="true"/>
+    </eClassifiers>
+    <eClassifiers xsi:type="ecore:EClass" name="Gate">
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EAttribute" name="kind" eType="#//GateKind" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="guarded" eType="#//behaviour/State" lowerBound="1"/>
+      <eStructuralFeatures xsi:type="ecore:EReference" name="validator" eType="#//behaviour/State" lowerBound="1"/>
+    </eClassifiers>
+  </eSubpackages>
+  <eClassifiers xsi:type="ecore:EEnum" name="StateKind">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="task"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="choice" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="success" value="2"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="failure" value="3"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="fork" value="4"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="join" value="5"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="JoinPolicy">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="none"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="all" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="any" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="StrategyKind">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="direct"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="plan_execute" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="react" value="2"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="reflection" value="3"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="multi_candidate" value="4"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="evidence_based" value="5"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="plan_review" value="6"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="HitPolicy">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="UNIQUE"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="FIRST" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="PRIORITY" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="Ranking">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="fifo"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="recency" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="priority" value="2"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="newly_lost_first" value="3"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="Truncation">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="head"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="tail" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="middle" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="SourceKind">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="requirement"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="report" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="memory" value="2"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="file" value="3"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="tool_output" value="4"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="doc" value="5"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="MemoryScope">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="epoch"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="trajectory" value="1"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="UpdatePolicy">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="append"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="replace" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="upsert" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="Impl">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="llm"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="tool" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="builtin" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EEnum" name="GateKind">
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="require_validation"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="approval" value="1"/>
+    <eLiterals xsi:type="ecore:EEnumLiteral" name="monitor" value="2"/>
+  </eClassifiers>
+  <eClassifiers xsi:type="ecore:EClass" name="Harness">
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="gid" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1" iD="true"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="version" eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt" lowerBound="1"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="workflow" eType="#//behaviour/Workflow" lowerBound="1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="strategies" eType="#//behaviour/Strategy" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="decisions" eType="#//behaviour/DecisionTable" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="prompts" eType="#//information/PromptTemplate" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="contexts" eType="#//information/ContextPolicy" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="memories" eType="#//information/MemoryStore" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="schemas" eType="#//information/ReportSchema" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="capabilities" eType="#//capability/Capability" lowerBound="1" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="tools" eType="#//capability/Tool" upperBound="-1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="budget" eType="#//operations/ResourceBudget" lowerBound="1" containment="true"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="governance" eType="#//operations/Governance" lowerBound="1" containment="true"/>
+  </eClassifiers>
+</ecore:EPackage>

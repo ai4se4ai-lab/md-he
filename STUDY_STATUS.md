@@ -1,0 +1,61 @@
+# STUDY_STATUS — MD-AHE on SWE-CI (ledger)
+
+Last updated: 2026-12-20.  Code hash (src, rules, languages, harnesses, constraints): `4e7df94c7c245e5bf5e5055964727f855b49f4b9ed487c1fc5ce54f898440ee3`.
+Status words: DONE (verified by the listed command), PARTIAL, RUNNING, NOT RUN, BLOCKED (with resume command).
+
+## Environment
+| Item | Value |
+|---|---|
+| Host | NVIDIA GB10, aarch64, 121 GB RAM, Docker 29.2.1, no amd64 emulation |
+| Python | 3.11 venv (.venv), uv-managed; `pip install -e .[dev,upstream]` |
+| Models (Ollama 0.40.21) | programmer and E2-seq editor `qwen3-coder:30b` (D11); alternates `qwen3.8:27b`, `qwen2.5-coder:7b-instruct-q8_0` (requested "qwen3.8:2b" is not installed) |
+| Upstream | SKYLENAGE-AI/SWE-CI @ b2a0620f0168a5a89681be7919a98d9a49ab22af (third_party/swe-ci-upstream, gitignored) |
+| Dataset | skylenage-ai/SWE-CI @ 766e41b3a2606f220d30b9ae27f3bb68b262c611 (data/swe-ci) |
+
+## Components
+| Component | Status | Verify with |
+|---|---|---|
+| Metamodel (22 classes), Ecore/XMI round-trip, 30 OCL invariants | DONE | `pytest tests/unit/test_metamodel.py tests/unit/test_ocl.py` |
+| Four DSLs + formatters, 16-mask parity | DONE | `python -m mdahe matrix --views 4` |
+| Rule library: 36 primitive, 11 composite | DONE | `pytest tests/unit/test_rules.py` |
+| Verifier (14 checks, witnesses, incremental audit) | DONE | `pytest tests/unit/test_verifier.py` |
+| Runtime interpreter, ledger, memory | DONE | `pytest tests/property` |
+| EvoScore parity with upstream metrics_func (3000 cases) | DONE | `pytest tests/differential` |
+| Evolution controller, frozen proposer, records | DONE | `pytest tests/integration` |
+| CLI (doctor, check, matrix, demo, benchmark, run, seqedit, freeze, audit, analyze, report, plan) | PARTIAL: `rq1` module not written (E2-seq via `seqedit` covers sequential edits) | `python -m mdahe --help` |
+| Literature pipeline (Scopus, IEEE, OpenAlex abstracts) + redaction tests | DONE | `pytest tests/unit/test_literature_redaction.py` |
+| Full test suite | DONE: 96 passed | `.venv/bin/python -m pytest -q` |
+
+## Experiments
+| Experiment | Status | Records |
+|---|---|---|
+| arm64 rebuild parity | PARTIAL: 17 tasks checked, 11 exact (claude-agent-sdk 24, pycparser 7f6b34 8 and f29f92 6, justhtml 17, mistune 14, marshmallow 21, griffe 74, poethepoet 8, pynetbox 254, dnspython 13, mkosi 11); excluded pip-tools, more-itertools ×3, pypa/build, websockets | work/swe-ci/*/parity.json |
+| Matrix 16 masks | DONE: 0 failures; detects 11/11 seeded faults at 1111, 0/11 at 0000 | artifacts/matrix/matrix_views4.json |
+| Matrix 1024 masks (structural, no model calls) | DONE: 0 false alarms; 2 masks detect all, 644 detect none | artifacts/matrix/matrix_components10.json |
+| Fixture demo (scripted model; FIXTURE ONLY) | DONE | artifacts/runs/*_demo_regression-memory |
+| Live smoke cohort 1 (pre-D9 adapter) | STOPPED after 3 trajectories: no arm reached a test run (all patches search_not_found) | artifacts/runs/smoke_qwen2.5-coder_7b-instruct-q8_0 |
+| Live smoke cohort 2 (post-D9, `_0f2af5a3`) | DONE, superseded: arms diverged from epoch 1 although identical (non-deterministic serving and pytest durations in prompts), which led to D10 | artifacts/runs/smoke_qwen2.5-coder_7b-instruct-q8_0_0f2af5a3 |
+| Live smoke cohort 3 (post-D10, paired) | DONE: 2 tasks × 5 arms × 1 seed; all 10 trajectories EvoScore 0.0 (floor effect: the 7B model made no net progress; no evolving arm accepted a change) | latest artifacts/runs/smoke_qwen2.5-coder_7b-instruct-q8_0_* ; paper Table smoke |
+| Live 30B probes (debugging, single seed, S0, horizon 6) | DONE: marshmallow FIXED 907 → 909 (reproduced), NOEVO 907 flat; griffe, justhtml, dnspython, claude-agent-sdk flat | artifacts/logs/probe30b_*.log |
+| E2-seq R1 (absolute acceptance, T = 0, 2 seeds) | DONE: unchecked arms deployed 10 faulty harnesses each; checked DSL-C deployed nothing (stall) | artifacts/runs/20261220T105843_seqedit_qwen3-coder_30b |
+| E2-seq R2 (delta acceptance D15, T = 0.3, 3 seeds) | DONE: unchecked 32/32 deployments FAIL the verifier; checked 1/18 (inherited); every arm failed step 1 (under-specified requests) | artifacts/runs/20261220T121623_seqedit_qwen3-coder_30b |
+| E2-seq R3 (interface names D16; primary) | DONE: correct-and-valid deployed steps PY 0, DSL-U 0, DSL-C 10, RULES 6; faulty deployed 15, 16, 0, 0; runtime probe stale reads in 3/3 PY, 1/3 DSL-U, 0/3 DSL-C, 0/3 RULES finals | artifacts/runs/20261220T125559_seqedit_qwen3-coder_30b; artifacts/analysis/seqedit_summary.md; artifacts/analysis/seqedit_runtime_*.json |
+| RQ1 controlled edits, full design (TYPED arm, 3 chains, 2 editors, 5 seeds) | NOT RUN | `python -m mdahe seqedit --seeds 5 --temperature 0.3` after the extensions in report 8.1 |
+| S7 sequence profile on SWE-CI (horizon 12, staged shifts) | NOT RUN | `python -m mdahe run --profile sequence --tasks marshmallow-code__marshmallow__3c7816__3db174` |
+| Pilot / confirmatory / S1–S6 / transfer | NOT RUN | `python -m mdahe run --profile pilot` |
+| FREE arm | NOT RUN: the E2-seq editor exists; wiring it into the evolution loop as a proposer remains | — |
+| NATIVE arm | BLOCKED: amd64 images need emulation (host change) or an arm64 agent build and an API model | — |
+| Literature search | DONE (2026-12-20): 7 query pairs, 1,843 records, 1,734 unique, 139 after keyword screen, 32 shortlisted, 29 abstracts (IEEE, OpenAlex; Scopus key returns metadata only); single screener | literature/results/{search_log.json,records.jsonl,abstracts.jsonl}; literature/shortlist.json |
+
+## Paper
+Draft compiles (`make -C paper draft`), with visible markers for pending evidence.
+Exhibits are regenerated by `make -C paper exhibits`.  The claims ledger is paper/audit/claims.csv.
+The journal requirements check is pending (paper/audit/journal.md).
+
+## Deviations
+See docs/deviations.md (D1–D17).
+
+## Next decision
+E2-seq shows the benefit of checking in sequential harness evolution (report Section 5.8). Next:
+1. Extend E2-seq to the full RQ1 design (TYPED arm, language reference in every prompt, 3 chains, 2 editor models, 5 seeds).
+2. Run the S7 sequence profile on SWE-CI tasks where FIXED moved (marshmallow), to connect editing validity to task outcomes.

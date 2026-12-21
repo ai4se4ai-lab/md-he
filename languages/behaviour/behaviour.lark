@@ -1,0 +1,39 @@
+// Behaviour view (W, R, D).
+// W: restricted SCXML profile -- finite states, named events, no scripts,
+//    bounded visits; fork/join with explicit join policy.
+// R: observable strategy descriptors.  D: DMN-style decision tables with
+//    finite input domains, explicit "unknown" values and hit policies.
+start: header item*
+header: "harness" NAME "version" INT
+?item: workflow | strategy | decision
+
+workflow: "workflow" NAME "initial" NAME "{" wf_item* "}"
+?wf_item: state | transition
+state: "state" NAME STATE_KIND state_opt*
+STATE_KIND: "task" | "choice" | "success" | "failure" | "fork" | "join"
+state_opt: "cap" NAME           -> opt_cap
+         | "prompt" NAME        -> opt_prompt
+         | "context" NAME       -> opt_context
+         | "strategy" NAME      -> opt_strategy
+         | "decision" NAME      -> opt_decision
+         | "visits" INT         -> opt_visits
+         | "joinpolicy" NAME    -> opt_join
+transition: NAME "--" NAME "-->" NAME ("priority" INT)?
+
+strategy: "strategy" NAME "kind" NAME strat_opt*
+strat_opt: "candidates" INT      -> opt_candidates
+         | "selection" STRING   -> opt_selection
+
+decision: "decision" NAME "hit" NAME ("default" NAME)? "{" dinput+ drule+ "}"
+dinput: "input" NAME "from" STRING ":" NAME ("|" NAME)*
+drule: "rule" NAME "[" cond ("," cond)* "]" "->" NAME ("priority" INT)?
+cond: NAME | ANY
+ANY: "-"
+
+%import common.CNAME -> NAME
+%import common.INT
+%import common.ESCAPED_STRING -> STRING
+%import common.WS
+%ignore WS
+COMMENT: /#[^\n]*/
+%ignore COMMENT

@@ -1,0 +1,6 @@
+{"cond": "S0", "task": "marshmallow-code__marshmallow__3c7816__3db174", "arm": "FIXED", "seed": 0, "seq": [909, 909, 909, 909, 909, 909], "init": 907, "target": 928, "evoscore": 0.0952, "accepted": [], "seconds": 765}
+{"cond": "S0", "task": "marshmallow-code__marshmallow__3c7816__3db174", "arm": "NOEVO", "seed": 0, "seq": [907, 907, 907, 907, 907, 907], "init": 907, "target": 928, "evoscore": 0.0, "accepted": [], "seconds": 259}
+{"cond": "S0", "task": "mkdocstrings__griffe__22a44a__9b98da", "arm": "FIXED", "seed": 0, "seq": [14, 14, 14, 14, 14, 14], "init": 14, "target": 88, "evoscore": 0.0, "accepted": [], "seconds": 592}
+{"cond": "S0", "task": "mkdocstrings__griffe__22a44a__9b98da", "arm": "NOEVO", "seed": 0, "seq": [14, 14, 14, 14, 14, 14], "init": 14, "target": 88, "evoscore": 0.0, "accepted": [], "seconds": 200}
+{"cond": "S0", "task": "emilstenstrom__justhtml__8dfb31__3d5c90", "arm": "FIXED", "seed": 0, "seq": [303, 303, 303, 303, 303, 303], "init": 303, "target": 320, "evoscore": 0.0, "accepted": [], "seconds": 604}
+{"cond": "S0", "task": "emilstenstrom__justhtml__8dfb31__3d5c90", "arm": "NOEVO", "seed": 0, "seq": [303, 303, 303, 303, 303, 303], "init": 303, "target": 320, "evoscore": 0.0, "accepted": [], "seconds": 496}

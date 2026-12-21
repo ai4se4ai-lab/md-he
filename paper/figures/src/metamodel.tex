@@ -1,0 +1,33 @@
+\begin{tikzpicture}[font=\scriptsize, cls/.style={draw, rounded corners=1pt, inner sep=2pt, minimum width=24mm, align=center},
+ ref/.style={-{Latex[length=1.5mm]}, gray}]
+\node[font=\small\bfseries] at (0.0,0.6) {Behaviour};
+\node[cls, fill=view0] (nWorkflow) at (0.0,0.0) {Workflow \textit{(W)}};
+\node[cls, fill=view0] (nState) at (0.0,-0.62) {State \textit{(W)}};
+\node[cls, fill=view0] (nTransition) at (0.0,-1.24) {Transition \textit{(W)}};
+\node[cls, fill=view0] (nStrategy) at (0.0,-1.8599999999999999) {Strategy \textit{(R)}};
+\node[cls, fill=view0] (nDecisionTable) at (0.0,-2.48) {DecisionTable \textit{(D)}};
+\node[cls, fill=view0] (nDecisionInput) at (0.0,-3.1) {DecisionInput \textit{(D)}};
+\node[cls, fill=view0] (nDecisionRule) at (0.0,-3.7199999999999998) {DecisionRule \textit{(D)}};
+\node[font=\small\bfseries] at (3.6,0.6) {Information};
+\node[cls, fill=view1] (nPromptTemplate) at (3.6,0.0) {PromptTemplate \textit{(P)}};
+\node[cls, fill=view1] (nTemplateVar) at (3.6,-0.62) {TemplateVar \textit{(P)}};
+\node[cls, fill=view1] (nContextPolicy) at (3.6,-1.24) {ContextPolicy \textit{(X)}};
+\node[cls, fill=view1] (nContextSource) at (3.6,-1.8599999999999999) {ContextSource \textit{(X)}};
+\node[cls, fill=view1] (nReportSchema) at (3.6,-2.48) {ReportSchema \textit{(X)}};
+\node[cls, fill=view1] (nSchemaField) at (3.6,-3.1) {SchemaField \textit{(X)}};
+\node[cls, fill=view1] (nMemoryStore) at (3.6,-3.7199999999999998) {MemoryStore \textit{(K)}};
+\node[font=\small\bfseries] at (7.2,0.6) {Capability};
+\node[cls, fill=view2] (nCapability) at (7.2,0.0) {Capability \textit{(C)}};
+\node[cls, fill=view2] (nPort) at (7.2,-0.62) {Port \textit{(C)}};
+\node[cls, fill=view2] (nTool) at (7.2,-1.24) {Tool \textit{(U)}};
+\node[font=\small\bfseries] at (10.8,0.6) {Operations};
+\node[cls, fill=view3] (nResourceBudget) at (10.8,0.0) {ResourceBudget \textit{(B)}};
+\node[cls, fill=view3] (nAllocation) at (10.8,-0.62) {Allocation \textit{(B)}};
+\node[cls, fill=view3] (nGovernance) at (10.8,-1.24) {Governance \textit{(G)}};
+\node[cls, fill=view3] (nGate) at (10.8,-1.8599999999999999) {Gate \textit{(G)}};
+\draw[ref] (nState.east) to[out=0, in=180] (nCapability.west);
+\draw[ref] (nState.east) to[out=0, in=180] (nPromptTemplate.west);
+\draw[ref] (nState.east) to[out=0, in=180] (nContextPolicy.west);
+\draw[ref] (nResourceBudget.west) to[out=180, in=0] (nState.east);
+\draw[ref] (nGate.west) to[out=180, in=0] (nState.east);
+\end{tikzpicture}

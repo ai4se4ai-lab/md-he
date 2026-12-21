@@ -1,0 +1,21 @@
+\section{Threats to validity}\label{sec:threats}
+\subsection{Construct validity}
+EvoScore is a proxy for maintenance quality, and our deterministic architect is simpler than the upstream LLM architect.
+The seeded faults were written by the authors of the verifier, so detection rates may overstate performance on real edits.
+In E2-seq the verifier also defines a faulty deployment.
+We therefore decide correctness with independent witnesses and confirm faults with runtime runs, but those runs use a fixture and a scripted model and reach only some paths.
+The witnesses and the change requests were written by the authors, and the second E2-seq run showed that under-specified requests defeat every arm.
+\subsection{Internal validity}
+FIXED includes a composite derived from smoke debugging, which favours FIXED.
+Local model serving is not bitwise deterministic, which we observed directly.
+The shared response cache removes this noise from paired contrasts, but it also means that one sampled completion per distinct request represents the model.
+Different seeds remain necessary to estimate model variance.
+All arms share the proposer, opportunities and budgets, and the integration tests check identical deterministic replays.
+\subsection{External validity}
+Results come from small local models on Python repositories in an arm64 rebuild.
+Tasks without exact parity are excluded, which may bias task selection.
+E2-seq uses one editor model and one chain of seven requests.
+\subsection{Conclusion validity}
+The E2-seq seeds are repeated measures of one chain and are not independent; at this draft we report counts and no significance tests.
+Several seeds of the checked arms produced identical outputs even at temperature 0.3, so the effective number of samples is smaller than the number of seeds.
+For the confirmatory runs, the analysis plan clusters by task and repository with a bootstrap, pairs contrasts by task and seed and adjusts for multiple comparisons across the primary contrasts.

@@ -1,0 +1,19 @@
+id: PatchContextExpansion
+version: 2
+description: >
+  Observed on pycparser: PatchCtx (2500 tokens) truncated the source snippets, so search
+  blocks referred to code the model had not seen.  The composite enlarges the patch
+  context and ranks source code directly after the requirement.  Version 1 ranked code
+  above the requirement, which displaced the requirement itself (statically valid,
+  observed to be harmful; kept as a counterexample in artifacts/).
+motivation: "Source snippets were displaced from the patch context and edits failed to apply."
+affected_views: [Information]
+params:
+  tokens: {type: int, default: 8000}
+steps:
+  - rule: SetTokenLimit
+    params: {ctx: PatchCtx, tokens: $tokens}
+  - rule: SetSourcePriority
+    params: {ctx: PatchCtx, src: req, priority: 6}
+  - rule: SetSourcePriority
+    params: {ctx: PatchCtx, src: code, priority: 5}

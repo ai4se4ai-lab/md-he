@@ -1,0 +1,62 @@
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:01<00:01,  1.41s/it]Fetching 2 files: 100%|██████████| 2/2 [00:35<00:00, 20.53s/it]Fetching 2 files: 100%|██████████| 2/2 [00:35<00:00, 17.66s/it]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:02<00:02,  2.92s/it]Fetching 2 files: 100%|██████████| 2/2 [00:40<00:00, 23.48s/it]Fetching 2 files: 100%|██████████| 2/2 [00:40<00:00, 20.40s/it]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:01<00:01,  1.78s/it]Fetching 2 files: 100%|██████████| 2/2 [00:35<00:00, 20.39s/it]Fetching 2 files: 100%|██████████| 2/2 [00:35<00:00, 17.59s/it]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:11<00:11, 11.26s/it]Fetching 2 files: 100%|██████████| 2/2 [00:35<00:00, 19.11s/it]Fetching 2 files: 100%|██████████| 2/2 [00:35<00:00, 17.93s/it]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:01<00:01,  1.43s/it]Fetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 20.04s/it]Fetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 17.25s/it]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  1.11it/s]Fetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 20.04s/it]Fetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 17.17s/it]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:01<00:01,  1.64s/it]Fetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 20.01s/it]Fetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 17.26s/it]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:04<00:04,  4.01s/it]Fetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 19.76s/it]Fetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 17.40s/it]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  1.12it/s]Fetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 20.09s/it]Fetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 17.21s/it]
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:05<00:05,  5.97s/it]Fetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 19.38s/it]Fetching 2 files: 100%|██████████| 2/2 [00:34<00:00, 17.36s/it]
+[
+  {
+    "task_id": "eliben__pycparser__f29f92__17a0ba",
+    "status": "FAILED",
+    "reason": "KeyError('image_sha')"
+  },
+  {
+    "task_id": "nat-n__poethepoet__681394__6eb522",
+    "status": "FAILED",
+    "reason": "KeyError('image_sha')"
+  },
+  {
+    "task_id": "jazzband__pip-tools__58e68e__e4ed0c",
+    "status": "FAILED",
+    "reason": "KeyError('image_sha')"
+  },
+  {
+    "task_id": "systemd__mkosi__99ca14__4eba73",
+    "status": "FAILED",
+    "reason": "KeyError('image_sha')"
+  },
+  {
+    "task_id": "rthalley__dnspython__015c2b__14d120",
+    "status": "FAILED",
+    "reason": "KeyError('image_sha')"
+  },
+  {
+    "task_id": "more-itertools__more-itertools__3250ca__8c1a6e",
+    "status": "FAILED",
+    "reason": "KeyError('image_sha')"
+  },
+  {
+    "task_id": "emilstenstrom__justhtml__8dfb31__3d5c90",
+    "status": "FAILED",
+    "reason": "KeyError('image_sha')"
+  },
+  {
+    "task_id": "marshmallow-code__marshmallow__3c7816__3db174",
+    "status": "FAILED",
+    "reason": "KeyError('image_sha')"
+  },
+  {
+    "task_id": "anthropics__claude-agent-sdk-python__91315e__22fa9f",
+    "status": "FAILED",
+    "reason": "KeyError('image_sha')"
+  },
+  {
+    "task_id": "python-websockets__websockets__44ccee__b2f0a7",
+    "status": "FAILED",
+    "reason": "KeyError('image_sha')"
+  }
+]

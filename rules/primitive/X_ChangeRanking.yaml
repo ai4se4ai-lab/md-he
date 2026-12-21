@@ -1,0 +1,16 @@
+id: ChangeRanking
+version: 1
+dimensions: [X]
+motivation: "Decisive evidence is ranked below long, nondecisive output."
+params:
+  ctx: {type: str}
+  ranking: {type: str}
+lhs:
+  nodes:
+    c: {cls: ContextPolicy, where: {name: $ctx}}
+interface: [c]
+set:
+  c: {ranking: $ranking}
+read_set: [ContextPolicy]
+write_set: [ContextPolicy.ranking]
+inverse: snapshot

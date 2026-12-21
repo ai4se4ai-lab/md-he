@@ -1,0 +1,17 @@
+id: ReserveContext
+version: 1
+dimensions: [X]
+motivation: "High-priority evidence needs guaranteed token space."
+params:
+  ctx: {type: str}
+  tokens: {type: int}
+lhs:
+  nodes:
+    c: {cls: ContextPolicy, where: {name: $ctx}}
+interface: [c]
+set:
+  c: {reserveTokens: $tokens}
+read_set: [ContextPolicy]
+write_set: [ContextPolicy.reserveTokens]
+post: "ContextPolicy.allInstances()->forAll(c | c.reserveTokens < c.tokenLimit)"
+inverse: snapshot

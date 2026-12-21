@@ -1,0 +1,186 @@
+{
+ "label": "FIXTURE runtime probe (not a benchmark measurement)",
+ "run": "20261220T125559_seqedit_qwen3-coder_30b",
+ "oracle": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-C_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-C_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-C_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-U_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-U_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "DSL-U_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "PY_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "PY_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "PY_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "RULES_s0": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "RULES_s1": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ },
+ "RULES_s2": {
+  "crash": null,
+  "epochs": 4,
+  "deadlocks": 0,
+  "failed_runs": 0,
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "gate_violations": 0,
+  "exhausted": 0,
+  "blocked": 0,
+  "reasons": [
+   "success"
+  ]
+ }
+}

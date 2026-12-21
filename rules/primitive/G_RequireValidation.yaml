@@ -1,0 +1,23 @@
+id: RequireValidation
+version: 1
+dimensions: [G]
+motivation: "Submission is possible without running the validation step."
+params:
+  name: {type: str}
+  guard: {type: str}
+  via: {type: str}
+lhs:
+  nodes:
+    g: {cls: Governance}
+    s: {cls: State, where: {name: $guard}}
+    v: {cls: State, where: {name: $via}}
+interface: [g, s, v]
+nacs:
+  - nodes: {x: {cls: Gate, where: {name: $name}}}
+rhs:
+  nodes:
+    gt: {cls: Gate, id: "Gate:$name", attrs: {name: $name, kind: require_validation}}
+  edges: [[g, gates, gt], [gt, guarded, s], [gt, validator, v]]
+read_set: [Governance, Gate, State]
+write_set: [Gate]
+inverse: snapshot

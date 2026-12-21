@@ -1,0 +1,32 @@
+id: RegressionAwareValidation
+version: 1
+description: >
+  H1 -> H2 of the running example.  Adds an explicit regression check after
+  applying a patch, a bounded recovery edge back to WritePatch, a reserved
+  validation budget and a mandatory gate before submission.  Requires the
+  PassedTests memory store introduced by RegressionEvidence.
+motivation: "A patch fixed the newest failing test but silently broke a previously passing test."
+affected_views: [Behaviour, Capability, Operations]
+params:
+  retries: {type: int, default: 3}
+  store: {type: str, default: PassedTests}
+steps:
+  - rule: AddCapability
+    params: {name: RegressionCheck, op: regression_check, tool: TestRunner, effects: [exec_tests, "read_memory:$store"],
+             in_name: report, in_type: Report, out_name: regression, out_type: TestReport}
+  - rule: InsertState
+    params: {name: RegressionCheck, cap: RegressionCheck, src: ApplyPatch, event: ok, dst: TargetedCheck, out: pass, visits: $retries}
+  - rule: AddBoundedRetry
+    params: {src: RegressionCheck, event: fail, dst: WritePatch, visits: $retries, priority: 1}
+  - rule: AddTransition
+    params: {src: RegressionCheck, event: fail, dst: TargetedCheck, priority: 0}
+  - rule: AddTransition
+    params: {src: RegressionCheck, event: timeout, dst: TargetedCheck}
+  - rule: AddTransition
+    params: {src: RegressionCheck, event: error, dst: TargetedCheck}
+  - rule: SetVisits
+    params: {state: ApplyPatch, visits: $retries}
+  - rule: ReserveValidationCost
+    params: {phase: validation, tests: 2}
+  - rule: RequireValidation
+    params: {name: SubmitGate, guard: Submit, via: RegressionCheck}

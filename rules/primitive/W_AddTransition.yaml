@@ -1,0 +1,25 @@
+id: AddTransition
+version: 1
+dimensions: [W]
+motivation: "An outcome of a state has no handler or needs an alternative route."
+params:
+  src: {type: str}
+  event: {type: str}
+  dst: {type: str}
+  priority: {type: int, default: 0}
+lhs:
+  nodes:
+    wf: {cls: Workflow}
+    a: {cls: State, where: {name: $src}}
+    b: {cls: State, where: {name: $dst}}
+interface: [wf, a, b]
+nacs:
+  - nodes: {x: {cls: Transition, where: {event: $event}}}
+    edges: [[x, source, a], [x, target, b]]
+rhs:
+  nodes:
+    t: {cls: Transition, id: "Transition:$src.$event.$dst", attrs: {event: $event, priority: $priority}}
+  edges: [[wf, transitions, t], [t, source, a], [t, target, b]]
+read_set: [Workflow, State, Transition]
+write_set: [Transition]
+inverse: snapshot

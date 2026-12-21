@@ -1,0 +1,20 @@
+id: SetExhaustionTarget
+version: 1
+dimensions: [B, W]
+motivation: "Budget exhaustion should lead to a safe recovery state instead of abrupt failure."
+params:
+  old: {type: str}
+  new: {type: str}
+lhs:
+  nodes:
+    b: {cls: ResourceBudget}
+    o: {cls: State, where: {name: $old}}
+    n: {cls: State, where: {name: $new}}
+  edges: [[b, exhaustionState, o]]
+delete_edges: [[b, exhaustionState, o]]
+interface: [b, o, n]
+rhs:
+  edges: [[b, exhaustionState, n]]
+read_set: [ResourceBudget, State]
+write_set: [ResourceBudget.exhaustionState]
+inverse: "SetExhaustionTarget(old=$new, new=$old)"

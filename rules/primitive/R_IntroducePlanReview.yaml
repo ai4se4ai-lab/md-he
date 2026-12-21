@@ -1,0 +1,25 @@
+id: IntroducePlanReview
+version: 1
+dimensions: [R]
+motivation: "Patches are written without reviewing a plan against the evidence."
+params:
+  state: {type: str}
+  old: {type: str}
+  name: {type: str, default: PlanReview}
+lhs:
+  nodes:
+    h: {cls: Harness}
+    s: {cls: State, where: {name: $state}}
+    o: {cls: Strategy, where: {name: $old}}
+  edges: [[s, strategy, o]]
+delete_edges: [[s, strategy, o]]
+interface: [h, s, o]
+nacs:
+  - nodes: {x: {cls: Strategy, where: {name: $name}}}
+rhs:
+  nodes:
+    n: {cls: Strategy, id: "Strategy:$name", attrs: {name: $name, kind: plan_review, candidates: 1}}
+  edges: [[h, strategies, n], [s, strategy, n]]
+read_set: [State, Strategy]
+write_set: [Strategy, State.strategy]
+inverse: snapshot

@@ -1,0 +1,4 @@
+{"cond": "S0", "task": "rthalley__dnspython__015c2b__14d120", "arm": "FIXED", "seed": 0, "seq": [1131, 1131, 1131, 1131, 1131, 1131], "init": 1131, "target": 1144, "evoscore": 0.0, "accepted": [], "seconds": 141}
+{"cond": "S0", "task": "emilstenstrom__justhtml__8dfb31__3d5c90", "arm": "FIXED", "seed": 0, "seq": [303, 303, 303, 303, 303, 303], "init": 303, "target": 320, "evoscore": 0.0, "accepted": [], "seconds": 442}
+{"cond": "S0", "task": "anthropics__claude-agent-sdk-python__91315e__22fa9f", "arm": "FIXED", "seed": 0, "seq": [66, 66, 66, 66, 66, 66], "init": 66, "target": 90, "evoscore": 0.0, "accepted": [], "seconds": 722}
+{"cond": "S0", "task": "marshmallow-code__marshmallow__3c7816__3db174", "arm": "FIXED", "seed": 0, "seq": [909, 909, 909, 909, 909, 909], "init": 907, "target": 928, "evoscore": 0.0952, "accepted": [], "seconds": 822}

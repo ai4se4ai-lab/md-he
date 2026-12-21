@@ -1,0 +1,13 @@
+\section{Conclusion}\label{sec:conclusion}
+\authorcheck{interim conclusion: revise after the confirmatory runs}
+We represented an agent harness as a typed model with four views, changed it through graph rewrites and checked each change statically before any model call.
+The structural results show that the checks catch cross-component faults only when the relevant views are modelled together.
+The sequential editing study shows the clearest benefit so far.
+When a harness is changed repeatedly by an LLM, unchecked edits carry defects into every later version.
+Checked edits do not, provided that acceptance is judged against the incumbent and that change requests name their interfaces.
+Whether this integrity translates into better maintenance scores on SWE-CI is the question of the pilot and confirmatory runs, which come next.
+
+\section*{Declarations}
+\noindent\textbf{Data and code availability.} \authorcheck{repository and archive DOI}\\
+\textbf{Use of generative AI.} An AI coding assistant (Claude) implemented code, ran experiments and drafted text under the authors' direction. \authorcheck{confirm wording against current Springer policy}\\
+\textbf{Funding, conflicts, contributions.} \authorcheck{author-provided declarations}

@@ -1,0 +1,23 @@
+# Search strings (date-stamped in results/search_log.json).  Scopus: TITLE-ABS-KEY; IEEE: metadata search.
+queries:
+  - id: Q1_harness_evolution
+    scopus: 'TITLE-ABS-KEY(("agent harness" OR "agent scaffold*" OR "agentic workflow*") AND (evolv* OR optimi* OR "self-improv*"))'
+    ieee: '("agent scaffold" OR "agentic workflow" OR "agent harness") AND (evolution OR optimization OR self-improving)'
+  - id: Q2_llm_swe_agents
+    scopus: 'TITLE-ABS-KEY(("large language model*" OR LLM) AND ("software engineering agent*" OR "coding agent*" OR "program repair agent*"))'
+    ieee: '("large language model" OR LLM) AND ("coding agent" OR "software engineering agent" OR "repair agent")'
+  - id: Q3_mde_llm
+    scopus: 'TITLE-ABS-KEY(("model-driven engineering" OR "domain-specific language" OR metamodel*) AND ("large language model*" OR LLM OR "AI agent*"))'
+    ieee: '("model-driven engineering" OR "domain-specific language" OR metamodel) AND ("large language model" OR LLM OR "AI agent")'
+  - id: Q4_graph_transformation_verification
+    scopus: 'TITLE-ABS-KEY(("graph transformation" OR "model transformation") AND (verification OR "model checking") AND (consisten* OR evolution))'
+    ieee: '("graph transformation" OR "model transformation") AND (verification OR "model checking")'
+  - id: Q5_continuous_evolution_benchmarks
+    scopus: 'TITLE-ABS-KEY((benchmark*) AND ("continuous integration" OR "software evolution" OR maintenance) AND ("large language model*" OR LLM) AND agent*)'
+    ieee: 'benchmark AND ("continuous integration" OR "software evolution") AND ("large language model" OR LLM) AND agent'
+  - id: Q6_prompt_workflow_optimization
+    scopus: 'TITLE-ABS-KEY(("prompt optimi*" OR "workflow optimi*" OR "automated design of agentic") AND ("large language model*" OR LLM))'
+    ieee: '("prompt optimization" OR "workflow optimization" OR "agentic system design") AND ("large language model" OR LLM)'
+  - id: Q7_models_at_runtime
+    scopus: 'TITLE-ABS-KEY(("models@run.time" OR "models at runtime" OR "self-adaptive system*") AND ("large language model*" OR LLM OR "machine learning"))'
+    ieee: '("models at runtime" OR "self-adaptive system") AND ("large language model" OR LLM)'

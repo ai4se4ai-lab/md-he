@@ -1,0 +1,61 @@
+% Behaviour view of the running example, drawn from harnesses/programmer/H0/behaviour.hb and the
+% formatted H2 produced by mdahe.matrix.chain() (RegressionEvidence; RegressionAwareValidation).
+\begin{tikzpicture}[font=\scriptsize,
+  st/.style={draw, rounded corners=3pt, fill=view0, align=center, minimum width=12mm, minimum height=8mm, inner sep=1.5pt},
+  fin/.style={st, double, double distance=0.8pt, fill=gray!12},
+  new/.style={st, fill=view2, very thick},
+  tr/.style={-{Latex[length=1.5mm]}},
+  ntr/.style={-{Latex[length=1.7mm]}, very thick},
+  ev/.style={font=\tiny, inner sep=1pt, fill=white},
+  ann/.style={font=\tiny, align=center, text=black!70},
+  vb/.style={font=\tiny, draw, circle, inner sep=0.6pt, fill=white}]
+% ---------------- (a) H0 and H1 ----------------
+\node[anchor=west, font=\small\bfseries] at (-0.8,1.35) {(a) $H_0$ and $H_1$};
+\foreach \n/\l/\x in {Intake/Intake/0, Localize/Localize/1.65, ReadContext/Read\\Context/3.3, WritePatch/Write\\Patch/4.95,
+                     ApplyPatch/Apply\\Patch/6.6, TargetedCheck/Targeted\\Check/8.25}
+  \node[st] (a\n) at (\x,0) {\l};
+\node[fin] (aSubmit) at (9.9,0) {Submit};
+\node[fin] (aFailed) at (4.125,-1.55) {Failed};
+\node[ann, above=1pt of aLocalize] {LocalizePrompt\\LocalizeCtx};
+\node[ann, above=1pt of aWritePatch] {PatchPrompt\\PatchCtx, Direct};
+\draw[tr] (aIntake) -- node[ev, above]{ok} (aLocalize);
+\draw[tr] (aLocalize) -- node[ev, above]{ok} (aReadContext);
+\draw[tr] (aReadContext) -- node[ev, above]{ok} (aWritePatch);
+\draw[tr] (aWritePatch) -- node[ev, above]{ok} (aApplyPatch);
+\draw[tr] (aApplyPatch) -- node[ev, above]{ok} (aTargetedCheck);
+\draw[tr] (aTargetedCheck) -- node[ev, above, align=center]{any} (aSubmit);
+\draw[tr] (aLocalize.south) to[out=-90, in=170] node[ev, pos=0.45, left]{invalid\_output} (aFailed.west);
+\draw[tr] (aReadContext.south) to[out=-90, in=135] node[ev, pos=0.35]{error} (aFailed.north west);
+\draw[tr] (aWritePatch.south) to[out=-90, in=45] node[ev, pos=0.35]{invalid\_output} (aFailed.north east);
+\draw[tr] (aApplyPatch.south) to[out=-90, in=10] node[ev, pos=0.45, right]{error} (aFailed.east);
+\node[ann, anchor=west, align=left] at (8.0,-1.2) {TargetedCheck submits on\\pass, fail, timeout and error;\\no gate, no visit bounds};
+% ---------------- (b) H2 ----------------
+\begin{scope}[yshift=-4.3cm]
+\node[anchor=west, font=\small\bfseries] at (-0.8,1.75) {(b) $H_2 = \texttt{RegressionAwareValidation}(H_1)$};
+\foreach \n/\l/\x in {Intake/Intake/0, Localize/Localize/1.65, TargetedCheck/Targeted\\Check/11.3}
+  \node[st] (b\n) at (\x,0) {\l};
+\foreach \n/\l/\x in {ReadContext/Read\\Context/3.3, WritePatch/Write\\Patch/4.95, ApplyPatch/Apply\\Patch/6.6}
+  \node[st, very thick] (b\n) at (\x,0) {\l};
+\node[new] (bRegressionCheck) at (8.25,0) {Regression\\Check};
+\node[fin] (bSubmit) at (13.05,0) {Submit};
+\node[fin] (bFailed) at (4.125,-1.55) {Failed};
+\foreach \n in {ReadContext, WritePatch, ApplyPatch, RegressionCheck}
+  \node[vb] at (b\n.north east) {3};
+\draw[tr] (bIntake) -- node[ev, above]{ok} (bLocalize);
+\draw[tr] (bLocalize) -- node[ev, above]{ok} (bReadContext);
+\draw[tr] (bReadContext) -- node[ev, above]{ok} (bWritePatch);
+\draw[tr] (bWritePatch) -- node[ev, above]{ok} (bApplyPatch);
+\draw[ntr] (bApplyPatch) -- node[ev, above]{ok} (bRegressionCheck);
+\draw[ntr] (bRegressionCheck) -- node[ev, above, align=center]{pass, fail$_0$,\\timeout, error} (bTargetedCheck);
+\draw[tr] (bTargetedCheck) -- node[ev, above]{any} (bSubmit);
+\draw[ntr] (bRegressionCheck.north) to[out=110, in=70, looseness=0.55] node[ev, above]{fail$_1$ (priority 1): bounded retry, re-reads files} (bReadContext.north);
+\draw[tr] (bLocalize.south) to[out=-90, in=170] node[ev, pos=0.45, left]{invalid\_output} (bFailed.west);
+\draw[tr] (bReadContext.south) to[out=-90, in=135] node[ev, pos=0.35]{error} (bFailed.north west);
+\draw[tr] (bWritePatch.south) to[out=-90, in=45] node[ev, pos=0.35]{invalid\_output} (bFailed.north east);
+\draw[tr] (bApplyPatch.south) to[out=-90, in=10] node[ev, pos=0.45, right]{error} (bFailed.east);
+\draw[densely dotted, thick] (bRegressionCheck.south) |- ++(1.6,-0.95) -| node[ev, pos=0.25, below, align=center]{SubmitGate: \texttt{require\_validation}\\guard Submit via RegressionCheck} (bSubmit.south);
+\node[vb] (key) at (-0.6,-1.4) {3};
+\node[ann, anchor=west, align=left] at (key.east) {maxVisits};
+\node[ann, anchor=west, align=left] at (-0.75,-1.85) {thick: new or changed};
+\end{scope}
+\end{tikzpicture}

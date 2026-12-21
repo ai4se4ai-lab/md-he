@@ -1,0 +1,66 @@
+\section{Empirical study design}\label{sec:design}
+
+\subsection{Editing the agent versus editing the repository}
+Two kinds of change happen in each trajectory.
+The programmer changes the repository to satisfy requirements.
+The evolution loop changes the programmer harness.
+Our treatments vary only how harness changes are represented and checked.
+The model, architect, proposer, tools and budgets stay identical across arms.
+
+\subsection{Benchmark and adaptation}
+We pin SWE-CI at commit \texttt{b2a0620} and its dataset at revision \texttt{766e41b} \citep{chen2026sweci}.
+The published task images target amd64, and our host is an arm64 NVIDIA GB10 without amd64 emulation.
+We therefore rebuild each environment natively with the same Python version, the same system packages and the exact versions of every installed distribution, read from the image layers without executing them.
+We call the result SWE-CI adapted.
+A task is eligible only when its rebuilt environment reproduces the metadata test gap exactly.
+Table~\ref{tab:parity} shows that \ParityExact{} of \ParityTasks{} checked tasks reach exact parity.
+In the largest mismatch the base commit lacks functions that the reference tests call, so the extra failures are genuine and the difference lies in the metadata.
+Upstream proceeds in such cases with a warning, and we exclude them.
+Further adaptations are a deterministic architect, restoration of the protected tests before each evaluation and test execution in a network-less container (docs/deviations.md).
+
+\begin{table}[t]
+\caption{Environment parity of the arm64 rebuild. Base and reference pass counts are measured in the rebuilt containers. Parity is exact when the observed gap equals the metadata gap.}\label{tab:parity}
+\centering\scriptsize\input{generated/tables/parity}
+\end{table}
+
+\subsection{Arms and conditions}
+NOEVO runs H0 without evolution.
+FIXED applies three composites to H0 once and keeps the result, with runtime adaptation to documented aliases.
+Arm 0000 evolves a conventional Python harness with shape checks and replay.
+TYPED evolves the modelled harness with direct typed graph operations and the full verifier.
+Arm 1111 evolves the modelled harness through the rule library and the full verifier.
+The sixteen BICO masks vary which views are modelled.
+Condition S0 keeps the environment stable, and S5 changes the report schema and the test tool halfway through the horizon.
+
+\subsection{Sequential editing study (E2-seq)}
+A harness is changed repeatedly, and each change starts from the result of the previous one.
+E2-seq measures whether a representation helps an LLM editor carry out such a chain correctly and safely, without programmer runs and therefore without task noise.
+The editor is qwen3-coder 30B with three seeds at temperature 0.3, and it may repair a rejected candidate twice using the diagnostics of its arm's checker.
+The chain has seven change requests.
+The third and fourth arrive together with environment changes: a new report schema, then a new test tool.
+Four arms receive the same request text and the same current harness.
+PY edits the views as Python modules under conventional checks.
+DSL-U edits them in the textual languages with parsing and linking only.
+DSL-C edits them in the textual languages under the full verifier.
+RULES returns a plan of rule applications from the library, checked by rule preconditions and the full verifier.
+A candidate is deployed when its checks introduce no new diagnostic, and otherwise the harness stays unchanged.
+Correctness is decided by an independent witness predicate per intent.
+All witnesses hold on an oracle chain built with the rule engine, and each is false before its step.
+We count a deployed harness as faulty when the full verifier rejects it.
+Because the verifier is part of the approach, we also run every final harness for four epochs in the runtime interpreter on a fixture under the final environment and record stale reads and deadlocks.
+
+\subsection{Pairing and determinism}
+Paired contrasts require that two arms in the same state receive the same model output.
+Two observations from development runs showed that this does not hold by default.
+Pytest reports the wall time of each run, so the test log placed in prompts differed between arms in identical states.
+The local model server also returned different completions for byte-identical requests with the same seed at temperature zero.
+We therefore remove durations and memory addresses from logs, and all arms of a cohort share one response cache keyed by the full request.
+Arms then diverge only where their harnesses produce different requests.
+
+\subsection{Metrics and analysis}
+EvoScore follows the upstream implementation, which we test against the extracted upstream function on 3,000 random inputs.
+For each epoch it normalises the passed count relative to the base and the reference, with separate scales for progress and regression.
+As an arithmetic example, with base 88, reference 96 and passed counts 88 then 92, the second epoch contributes $(92-88)/(96-88)=0.5$.
+We also count losses of individual previously passing tests, because a flat total can hide one loss and one gain.
+Primary contrasts are paired by task and seed.
+\awaiting{sample size from the pilot and the frozen analysis plan}

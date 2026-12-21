@@ -1,0 +1,23 @@
+id: AddToolOutputSource
+version: 1
+dimensions: [X]
+motivation: "A value produced by an earlier step is not exposed to a model invocation."
+params:
+  ctx: {type: str}
+  name: {type: str}
+  field: {type: str}
+  priority: {type: int, default: 0}
+lhs:
+  nodes:
+    c: {cls: ContextPolicy, where: {name: $ctx}}
+interface: [c]
+nacs:
+  - nodes: {x: {cls: ContextSource, where: {name: $name}}}
+    edges: [[c, sources, x]]
+rhs:
+  nodes:
+    s: {cls: ContextSource, id: "ContextSource:$ctx.$name", attrs: {name: $name, kind: tool_output, field: $field, priority: $priority}}
+  edges: [[c, sources, s]]
+read_set: [ContextPolicy, ContextSource]
+write_set: [ContextSource]
+inverse: snapshot

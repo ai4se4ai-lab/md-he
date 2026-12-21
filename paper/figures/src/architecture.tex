@@ -1,0 +1,39 @@
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt, text width=21mm},
+  vw/.style={draw, rounded corners=2pt, align=center, minimum height=6mm, minimum width=17mm},
+  ctl/.style={-{Latex[length=1.6mm]}, thick},
+  dat/.style={-{Latex[length=1.6mm]}, dashed},
+  pol/.style={-{Latex[length=1.6mm]}, thick, dotted}]
+% row 1: execution
+\node[box, fill=gray!10] (arch) at (0,0) {Fixed architect\\writes requirement};
+\node[box] (rt) at (3.6,0) {Programmer runtime\\interprets $H_k$};
+\node[box, fill=gray!10] (repo) at (7.2,0) {Repository and\\test container};
+\node[box, fill=gray!10] (eval) at (10.8,0) {Independent\\evaluator};
+% row 2: the harness views
+\node[vw, fill=view0] (b) at (1.2,-1.9) {Behaviour};
+\node[vw, fill=view1] (i) at (3.2,-1.9) {Information};
+\node[vw, fill=view2] (c) at (5.2,-1.9) {Capability};
+\node[vw, fill=view3] (o) at (7.2,-1.9) {Operations};
+\node[draw, rounded corners, fit=(b)(o), inner sep=2mm, label={[font=\scriptsize]left:$H_k$}] (views) {};
+% row 3: evolution loop
+\node[box] (prop) at (0,-4.0) {Frozen proposer\\names an intent};
+\node[box] (edit) at (3.6,-4.0) {Realise intent\\(M2M rules)};
+\node[box] (chk) at (7.2,-4.0) {Static checks\\PASS / FAIL / UNKNOWN};
+\node[box] (rep) at (10.8,-4.0) {Replay against\\incumbent};
+% arrows
+\draw[ctl] (arch) -- (rt);
+\draw[ctl] (rt) -- node[above]{edits, tests} (repo);
+\draw[dat] (repo) -- node[above]{score} (eval);
+\draw[pol] (views.north -| rt) -- node[right]{policy} (rt.south);
+\draw[dat] (repo.south) -- node[right, align=left]{visible\\report} (repo.south |- views.north);
+\draw[dat] (views.south -| prop) -- node[left]{evidence} (prop.north);
+\draw[ctl] (prop) -- (edit);
+\draw[ctl] (edit) -- (chk);
+\draw[ctl] (chk) -- node[above]{PASS} (rep);
+\draw[ctl] (chk.south) -- ++(0,-0.5) node[below]{FAIL: rejected, $H_k$ unchanged};
+\draw[pol] (rep.north) |- node[pos=0.25, right]{accepted: $H_{k+1}$} (views.east);
+\begin{scope}[on background layer]
+\node[draw, dashed, gray, rounded corners, fit=(prop)(rep), inner sep=2.5mm] (loop) {};
+\end{scope}
+\node[gray, anchor=north west] at (loop.south west) {evolution loop at scheduled boundaries};
+\end{tikzpicture}

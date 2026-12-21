@@ -1,0 +1,35 @@
+# Public failure report (version 1: flat fields).
+schema Report version 1 {
+  field failed_tests : List<TestId> at "failed_tests"
+  field messages : Text at "messages"
+}
+
+context LocalizeCtx limit 1500 rank priority truncate tail {
+  source req : requirement field "text" priority 3
+  source latest : report field "failed_tests" schema Report priority 2
+  source files : tool_output field "file_list" priority 1
+  source logs : report field "messages" schema Report priority 0
+}
+
+context PatchCtx limit 2500 rank priority truncate tail {
+  source req : requirement field "text" priority 4
+  source code : tool_output field "snippets" priority 3
+  source latest : report field "failed_tests" schema Report priority 2
+  source logs : report field "messages" schema Report priority 1
+}
+
+prompt LocalizePrompt role "programmer" version 1 output FileList {
+  var requirement : Text from LocalizeCtx.req
+  var failures : List<TestId> optional from LocalizeCtx.latest
+  var files : List<Path> optional from LocalizeCtx.files
+  var logs : Text optional from LocalizeCtx.logs
+  text "You maintain a Python repository. Requirement:\n{{requirement}}\n\nCurrently failing tests:\n{{failures}}\n\nRepository files:\n{{files}}\n\nTest log excerpt:\n{{logs}}\n\nReturn JSON {\"files\": [relative source paths to edit, at most 3]}. Never list files under tests/."
+}
+
+prompt PatchPrompt role "programmer" version 1 output EditBlocks {
+  var requirement : Text from PatchCtx.req
+  var code : Text from PatchCtx.code
+  var failures : List<TestId> optional from PatchCtx.latest
+  var logs : Text optional from PatchCtx.logs
+  text "You maintain a Python repository. Implement the requirement with minimal edits.\nRequirement:\n{{requirement}}\n\nRelevant source:\n{{code}}\n\nCurrently failing tests:\n{{failures}}\n\nTest log excerpt:\n{{logs}}\n\nAnswer only with edit blocks of the form\nFILE: <path>\n<<<<<<< SEARCH\n<exact existing lines>\n=======\n<replacement lines>\n>>>>>>> REPLACE"
+}

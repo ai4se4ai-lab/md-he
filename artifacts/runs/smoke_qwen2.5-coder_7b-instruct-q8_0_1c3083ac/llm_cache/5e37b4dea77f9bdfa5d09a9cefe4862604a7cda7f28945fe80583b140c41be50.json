@@ -1,0 +1,1 @@
+{"text": "FILE: pycparser/c_parser.py\n<<<<<<< SEARCH\nelif name.startswith('PP'):\nelif name.startswith('PPPRAGMA'):\n=======\nelif name.startswith('PP'):\nelif name.startswith('PPPRAGMA'):\nelif name.startswith('.'):\nelif name.startswith('='):\n>>>>>>> REPLACE", "input_tokens": 3158, "output_tokens": 54, "model": "qwen2.5-coder:7b-instruct-q8_0"}

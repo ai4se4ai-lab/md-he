@@ -1,0 +1,34 @@
+// Capability view (C, U).
+// C: operations with typed ports, pre/postconditions (OCL-subset strings) and
+//    declared effects.  U: tool protocols with version, adapter, timeout,
+//    failure types and permissions (interface-automata style compatibility).
+start: item*
+?item: tool | capability
+
+tool: "tool" NAME "protocol" STRING "version" INT "adapter" STRING tool_opt*
+tool_opt: "timeout" INT             -> opt_timeout
+        | "failures" name_list      -> opt_failures
+        | "permissions" name_list   -> opt_permissions
+        | "deprecated"              -> opt_deprecated
+
+capability: "capability" NAME "op" STRING IMPL cap_opt* "{" port* "}"
+IMPL: "llm" | "tool" | "builtin"
+cap_opt: "uses" NAME                -> opt_uses
+       | "effects" effect_list      -> opt_effects
+       | "pre" STRING               -> opt_pre
+       | "post" STRING              -> opt_post
+port: DIR NAME ":" type_expr OPTIONAL?
+DIR: "in" | "out"
+OPTIONAL: "optional"
+
+effect_list: "[" (effect ("," effect)*)? "]"
+effect: NAME (":" NAME)?
+type_expr: NAME ("<" type_expr ("," type_expr)* ">")?
+name_list: "[" (NAME ("," NAME)*)? "]"
+%import common.CNAME -> NAME
+%import common.INT
+%import common.ESCAPED_STRING -> STRING
+%import common.WS
+%ignore WS
+COMMENT: /#[^\n]*/
+%ignore COMMENT

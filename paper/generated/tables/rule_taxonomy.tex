@@ -1,0 +1,18 @@
+\begin{tabular}{lllrp{9cm}}
+\toprule
+Category & Dim. & View & Rules & Primitive rules in the library \\
+\midrule
+Structural & $W$ & Behaviour & 8 & \texttt{AddBoundedRetry}, \texttt{AddState}, \texttt{AddTimeoutOutcome}, \texttt{AddTransition}, \texttt{InsertState}, \texttt{ReplaceEdge}, \texttt{SetExhaustionTarget}, \texttt{SetVisits} \\
+Reasoning & $R$ & Behaviour & 2 & \texttt{ChangeCandidateSelection}, \texttt{IntroducePlanReview} \\
+Policy & $D$ & Behaviour & 2 & \texttt{AddUnknownOutcome}, \texttt{SplitDecision} \\
+Instruction & $P$ & Information & 2 & \texttt{BindRequiredEvidence}, \texttt{ChangeOutputSchema} \\
+Context & $X$ & Information & 10 & \texttt{AddReportSource}, \texttt{AddSource}, \texttt{AddToolOutputSource}, \texttt{BindRequiredEvidence}, \texttt{ChangeRanking}, \texttt{RebindSourceField}, \texttt{RenameSchemaField}, \texttt{ReserveContext}, \texttt{SetSourcePriority}, \texttt{SetTokenLimit} \\
+Memory & $K$ & Information & 5 & \texttt{AddSource}, \texttt{ChangeRetention}, \texttt{IntroduceFailureStore}, \texttt{MigrateMemorySchema}, \texttt{MigrateScope} \\
+Functional & $C$ & Capability & 4 & \texttt{AddBuiltinCapability}, \texttt{AddCapability}, \texttt{AddOutputPort}, \texttt{RebindCapability} \\
+Tool & $U$ & Capability & 3 & \texttt{AddTimeoutOutcome}, \texttt{RebindCapability}, \texttt{ReplaceAdapter} \\
+Resource & $B$ & Operations & 3 & \texttt{ReallocateBudget}, \texttt{ReserveValidationCost}, \texttt{SetExhaustionTarget} \\
+Governance & $G$ & Operations & 2 & \texttt{RequireValidation}, \texttt{RestrictWriteScope} \\
+\midrule
+Composite & -- & several & 11 & \texttt{ContextCompressionWithEvidence}, \texttt{ExposeTestSpecification}, \texttt{LocalizationContextRepair}, \texttt{PatchApplyRecovery}, \texttt{PatchContextExpansion}, \texttt{RegressionAwareValidation}, \texttt{RegressionEvidence}, \texttt{ReplaceObsoleteTestTool}, \texttt{ReportSchemaMigration}, \texttt{RollbackOnBrokenBuild}, \texttt{SafeRecoveryOnExhaustion} \\
+\bottomrule
+\end{tabular}

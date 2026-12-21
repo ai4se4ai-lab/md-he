@@ -1,0 +1,22 @@
+id: ReplaceObsoleteTestTool
+version: 1
+description: >
+  S3: the diagnostic test runner is replaced by an equivalent adapter with a new
+  error protocol (adds collection_error and infra_error).  Rebind the adapter and
+  add handlers for the new failure types in every state that uses the tool.
+motivation: "A tool protocol changed; new failure types are unhandled."
+affected_views: [Capability, Behaviour]
+params: {}
+steps:
+  - rule: ReplaceAdapter
+    params: {tool: TestRunner, adapter: pytest_json_v2, protocol: "pytest-json", version: 2, failures: [timeout, error, collection_error, infra_error]}
+  - rule: AddTimeoutOutcome
+    params: {state: TargetedCheck, event: collection_error, dst: Submit}
+  - rule: AddTimeoutOutcome
+    params: {state: TargetedCheck, event: infra_error, dst: Submit}
+  - rule: AddTimeoutOutcome
+    optional: true
+    params: {state: RegressionCheck, event: collection_error, dst: TargetedCheck}
+  - rule: AddTimeoutOutcome
+    optional: true
+    params: {state: RegressionCheck, event: infra_error, dst: TargetedCheck}

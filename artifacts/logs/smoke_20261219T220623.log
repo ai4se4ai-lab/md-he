@@ -1,0 +1,3 @@
+{"cond": "S0", "task": "eliben__pycparser__7f6b34__6ba954", "arm": "NOEVO", "seed": 0, "seq": [88, 88, 88, 88, 88, 88], "init": 88, "target": 96, "evoscore": 0.0, "accepted": [], "seconds": 58}
+{"cond": "S0", "task": "eliben__pycparser__7f6b34__6ba954", "arm": "FIXED", "seed": 0, "seq": [88, 88, 88, 88, 88, 88], "init": 88, "target": 96, "evoscore": 0.0, "accepted": [], "seconds": 206}
+{"cond": "S0", "task": "eliben__pycparser__7f6b34__6ba954", "arm": "0000", "seed": 0, "seq": [88, 88, 88, 88, 88, 88], "init": 88, "target": 96, "evoscore": 0.0, "accepted": [], "seconds": 272}

@@ -1,0 +1,59 @@
+\section{Introduction}\label{sec:intro}
+
+A software agent that maintains a repository works through many cycles of requirements, code changes and test runs.
+Each cycle is governed by a harness, the program around the foundation model that decides what the model sees, which tools it may call, when it must validate a change and how much it may spend.
+A harness that works in the first cycle can stop working later.
+The repository grows, earlier passing tests regress, and the test tool may start to report results in a different format.
+Maintaining the agent therefore means changing the harness itself, while the model stays fixed.
+
+Harness changes rarely stay local.
+Suppose the agent should remember which tests passed in earlier cycles.
+The memory policy must store those identifiers, the context policy must place them in the patch prompt, and the prompt must declare a variable for them.
+If the report format later renames the field that identifies tests, every reader of that field becomes stale.
+A harness change that touches only one of these components can pass a quick review and still fail at run time.
+
+Recent systems already change agent harnesses automatically.
+Live-SWE-agent edits its own scaffold while solving an issue \citep{xia2025liveswe}.
+Agentic Harness Engineering evolves coding-agent harnesses from execution observations \citep{lin2026ahe}.
+Automated design of agentic systems and workflow search treat the agent program as code to be searched \citep{hu2025adas,zhang2025aflow}.
+These systems represent harnesses as free code or text.
+They check a candidate mainly by running it, which is expensive in a continuous integration (CI) setting where every evaluation runs a test suite.
+
+Model-driven engineering (MDE) offers another representation.
+A harness can be described by a metamodel, edited by typed model transformations and checked statically before any model call.
+Explicit models might catch inconsistent edits early and make each change reviewable.
+They also restrict what can be expressed and add construction cost.
+Whether the benefit outweighs these costs for agent maintenance has not been measured.
+
+We study this question on SWE-CI, a benchmark of repeated maintenance cycles on real Python repositories \citep{chen2026sweci}.
+A single programmer harness evolves across cycles, while the foundation model, the architect and the change proposer stay fixed.
+We ask four research questions.
+RQ1 asks which harness changes the approach can express and check reliably.
+RQ2 asks when persistent evolution helps and what the modelling adds.
+RQ3 asks what comparable maintenance quality costs.
+RQ4 asks which modelling views justify their costs.
+
+At this draft, the evaluation comprises:
+\begin{itemize}
+\item an environment parity check of \ParityTasks{} SWE-CI tasks;
+\item structural fault matrices over all 16 view masks and all \MatrixTenMasks{} component masks;
+\item a fixture demonstration;
+\item a sequential editing study with a local 30B editor model;
+\item live debugging probes.
+\end{itemize}
+The main finding so far concerns sequences of harness changes.
+When an LLM edits the harness without checks, defects carry from one change into the next.
+With checks, every deployed change was valid, at the price of fewer deployed changes.
+The confirmatory benchmark runs for RQ2--RQ4 are still to come.
+
+The paper makes the following contributions, each backed by an artefact in the replication package.
+\begin{itemize}
+\item A formulation of harness evolution as endogenous model transformation at level M1, with definitions that separate admissible change, accepted change, improvement and runtime adaptation (Section~\ref{sec:defs}).
+\item A four-view metamodel of agent harnesses with \NumClasses{} classes, \NumInvariants{} executable constraints and four textual languages that round-trip with the metamodel.
+\item A library of \NumPrimitiveRules{} primitive and \NumCompositeRules{} composite typed graph rewrites for harness evolution, with explicit preserved interfaces and transactional composition, organised as a taxonomy of ten kinds of harness evolution.
+\item A verifier that returns PASS, FAIL or UNKNOWN with replayable witnesses, covering behaviour, data flow, typing, tool contracts, governance and budget.
+\item An adapted SWE-CI pipeline for arm64 hosts with an environment parity check against the published task metadata.
+\item Evidence that checked, modelled editing prevents compounding defects across a chain of LLM-written harness changes (\SeqCheckedFaulty{} of \SeqCheckedDeployed{} checked deployments faulty, against \SeqUncheckedFaulty{} of \SeqUncheckedDeployed{} unchecked), and that the benefit comes from checking rather than from the modelling syntax (RQ1).
+\item Structural evidence that static detection is non-additive across views: only the full model detects all seeded faults, and \MatrixTenDetectNone{} of \MatrixTenMasks{} component masks detect none (RQ4).
+\item Two methodological lessons for paired experiments with local models: arms need a shared response cache and normalised logs, and harness change requests must name the interface elements they expect.
+\end{itemize}

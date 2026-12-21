@@ -1,0 +1,15 @@
+id: RestrictWriteScope
+version: 1
+dimensions: [G]
+motivation: "Edits touched files outside the intended scope."
+params:
+  pattern: {type: str}
+lhs:
+  nodes:
+    g: {cls: Governance}
+interface: [g]
+append:
+  g: {writeScope: ["!$pattern"]}
+read_set: [Governance]
+write_set: [Governance.writeScope]
+inverse: snapshot

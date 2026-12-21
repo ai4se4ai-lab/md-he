@@ -1,0 +1,20 @@
+id: ReallocateBudget
+version: 1
+dimensions: [B]
+motivation: "One phase exhausts its allowance while another leaves budget unused."
+params:
+  from_phase: {type: str}
+  from_llm: {type: int}
+  to_phase: {type: str}
+  to_llm: {type: int}
+lhs:
+  nodes:
+    a: {cls: Allocation, where: {phase: $from_phase}}
+    b: {cls: Allocation, where: {phase: $to_phase}}
+interface: [a, b]
+set:
+  a: {llmCalls: $from_llm}
+  b: {llmCalls: $to_llm}
+read_set: [ResourceBudget, Allocation]
+write_set: [Allocation.llmCalls]
+inverse: snapshot

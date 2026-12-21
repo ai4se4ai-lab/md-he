@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<harness:Harness xmlns:xmi="http://www.omg.org/XMI" xmlns:harness="http://mdahe.org/harness/1.0" gid="Harness:Programmer" name="Programmer" xmi:version="2.0">
+  <workflow gid="Workflow:Programmer" name="Programmer" initial="State:Intake">
+    <states gid="State:Intake" name="Intake" maxVisits="1" capability="Capability:ReadInputs"/>
+    <states gid="State:Localize" name="Localize" maxVisits="1" capability="Capability:Localize" prompt="PromptTemplate:LocalizePrompt" context="ContextPolicy:LocalizeCtx"/>
+    <states gid="State:ReadContext" name="ReadContext" maxVisits="1" capability="Capability:ReadFiles"/>
+    <states gid="State:WritePatch" name="WritePatch" maxVisits="1" capability="Capability:WritePatch" prompt="PromptTemplate:PatchPrompt" context="ContextPolicy:PatchCtx" strategy="Strategy:Direct"/>
+    <states gid="State:ApplyPatch" name="ApplyPatch" maxVisits="1" capability="Capability:ApplyPatch"/>
+    <states gid="State:TargetedCheck" name="TargetedCheck" maxVisits="1" capability="Capability:RunTargeted"/>
+    <states gid="State:Submit" name="Submit" kind="success" maxVisits="1"/>
+    <states gid="State:Failed" name="Failed" kind="failure" maxVisits="1"/>
+    <transitions gid="Transition:Intake.ok.Localize" event="ok" source="State:Intake" target="State:Localize"/>
+    <transitions gid="Transition:Localize.ok.ReadContext" event="ok" source="State:Localize" target="State:ReadContext"/>
+    <transitions gid="Transition:Localize.invalid_output.Failed" event="invalid_output" source="State:Localize" target="State:Failed"/>
+    <transitions gid="Transition:ReadContext.ok.WritePatch" event="ok" source="State:ReadContext" target="State:WritePatch"/>
+    <transitions gid="Transition:ReadContext.error.Failed" event="error" source="State:ReadContext" target="State:Failed"/>
+    <transitions gid="Transition:WritePatch.ok.ApplyPatch" event="ok" source="State:WritePatch" target="State:ApplyPatch"/>
+    <transitions gid="Transition:WritePatch.invalid_output.Failed" event="invalid_output" source="State:WritePatch" target="State:Failed"/>
+    <transitions gid="Transition:ApplyPatch.ok.TargetedCheck" event="ok" source="State:ApplyPatch" target="State:TargetedCheck"/>
+    <transitions gid="Transition:ApplyPatch.error.Failed" event="error" source="State:ApplyPatch" target="State:Failed"/>
+    <transitions gid="Transition:TargetedCheck.pass.Submit" event="pass" source="State:TargetedCheck" target="State:Submit"/>
+    <transitions gid="Transition:TargetedCheck.fail.Submit" event="fail" source="State:TargetedCheck" target="State:Submit"/>
+    <transitions gid="Transition:TargetedCheck.timeout.Submit" event="timeout" source="State:TargetedCheck" target="State:Submit"/>
+    <transitions gid="Transition:TargetedCheck.error.Submit" event="error" source="State:TargetedCheck" target="State:Submit"/>
+  </workflow>
+  <strategies gid="Strategy:Direct" name="Direct" candidates="1" selection="first"/>
+  <prompts gid="PromptTemplate:LocalizePrompt" name="LocalizePrompt" role="programmer" version="1" text="You maintain a Python repository. Requirement:&#10;{{requirement}}&#10;&#10;Currently failing tests:&#10;{{failures}}&#10;&#10;Repository files:&#10;{{files}}&#10;&#10;Test log excerpt:&#10;{{logs}}&#10;&#10;Return JSON {&quot;files&quot;: [relative source paths to edit, at most 3]}. Never list files under tests/." outputSchema="FileList">
+    <variables gid="TemplateVar:LocalizePrompt.requirement" name="requirement" type="Text" required="true" source="ContextSource:LocalizeCtx.req"/>
+    <variables gid="TemplateVar:LocalizePrompt.failures" name="failures" type="List&lt;TestId&gt;" source="ContextSource:LocalizeCtx.latest"/>
+    <variables gid="TemplateVar:LocalizePrompt.files" name="files" type="List&lt;Path&gt;" source="ContextSource:LocalizeCtx.files"/>
+    <variables gid="TemplateVar:LocalizePrompt.logs" name="logs" type="Text" source="ContextSource:LocalizeCtx.logs"/>
+  </prompts>
+  <prompts gid="PromptTemplate:PatchPrompt" name="PatchPrompt" role="programmer" version="1" text="You maintain a Python repository. Implement the requirement with minimal edits.&#10;Requirement:&#10;{{requirement}}&#10;&#10;Relevant source:&#10;{{code}}&#10;&#10;Currently failing tests:&#10;{{failures}}&#10;&#10;Test log excerpt:&#10;{{logs}}&#10;&#10;Answer only with edit blocks of the form&#10;FILE: &lt;path&gt;&#10;&lt;&lt;&lt;&lt;&lt;&lt;&lt; SEARCH&#10;&lt;exact existing lines&gt;&#10;=======&#10;&lt;replacement lines&gt;&#10;&gt;&gt;&gt;&gt;&gt;&gt;&gt; REPLACE" outputSchema="EditBlocks">
+    <variables gid="TemplateVar:PatchPrompt.requirement" name="requirement" type="Text" required="true" source="ContextSource:PatchCtx.req"/>
+    <variables gid="TemplateVar:PatchPrompt.code" name="code" type="Text" required="true" source="ContextSource:PatchCtx.code"/>
+    <variables gid="TemplateVar:PatchPrompt.failures" name="failures" type="List&lt;TestId&gt;" source="ContextSource:PatchCtx.latest"/>
+    <variables gid="TemplateVar:PatchPrompt.logs" name="logs" type="Text" source="ContextSource:PatchCtx.logs"/>
+  </prompts>
+  <contexts gid="ContextPolicy:LocalizeCtx" name="LocalizeCtx" tokenLimit="1500" ranking="priority" truncation="tail">
+    <sources gid="ContextSource:LocalizeCtx.req" name="req" field="text" priority="3" scope="public"/>
+    <sources gid="ContextSource:LocalizeCtx.latest" name="latest" kind="report" field="failed_tests" priority="2" scope="public" schema="ReportSchema:Report"/>
+    <sources gid="ContextSource:LocalizeCtx.files" name="files" kind="tool_output" field="file_list" priority="1" scope="public"/>
+    <sources gid="ContextSource:LocalizeCtx.logs" name="logs" kind="report" field="messages" scope="public" schema="ReportSchema:Report"/>
+  </contexts>
+  <contexts gid="ContextPolicy:PatchCtx" name="PatchCtx" tokenLimit="2500" ranking="priority" truncation="tail">
+    <sources gid="ContextSource:PatchCtx.req" name="req" field="text" priority="4" scope="public"/>
+    <sources gid="ContextSource:PatchCtx.code" name="code" kind="tool_output" field="snippets" priority="3" scope="public"/>
+    <sources gid="ContextSource:PatchCtx.latest" name="latest" kind="report" field="failed_tests" priority="2" scope="public" schema="ReportSchema:Report"/>
+    <sources gid="ContextSource:PatchCtx.logs" name="logs" kind="report" field="messages" priority="1" scope="public" schema="ReportSchema:Report"/>
+  </contexts>
+  <schemas gid="ReportSchema:Report" name="Report" version="1">
+    <fields gid="SchemaField:Report.failed_tests" name="failed_tests" type="List&lt;TestId&gt;" path="failed_tests"/>
+    <fields gid="SchemaField:Report.messages" name="messages" type="Text" path="messages"/>
+  </schemas>
+  <capabilities gid="Capability:ReadInputs" name="ReadInputs" impl="builtin" pre="true" post="true" operation="read_inputs">
+    <outputs gid="Port:ReadInputs.out.requirement" name="requirement" type="Text" required="true"/>
+    <outputs gid="Port:ReadInputs.out.report" name="report" type="Report" required="true"/>
+    <outputs gid="Port:ReadInputs.out.file_list" name="file_list" type="List&lt;Path&gt;" required="true"/>
+  </capabilities>
+  <capabilities gid="Capability:Localize" name="Localize" pre="true" post="true" operation="localize">
+    <inputs gid="Port:Localize.in.requirement" name="requirement" type="Text" required="true"/>
+    <outputs gid="Port:Localize.out.files" name="files" type="List&lt;Path&gt;" required="true"/>
+  </capabilities>
+  <capabilities gid="Capability:ReadFiles" name="ReadFiles" impl="tool" effects="read_repo" pre="true" post="true" operation="read_files" tool="Tool:RepoReader">
+    <inputs gid="Port:ReadFiles.in.files" name="files" type="List&lt;Path&gt;" required="true"/>
+    <outputs gid="Port:ReadFiles.out.snippets" name="snippets" type="Text" required="true"/>
+  </capabilities>
+  <capabilities gid="Capability:WritePatch" name="WritePatch" pre="true" post="true" operation="write_patch">
+    <inputs gid="Port:WritePatch.in.requirement" name="requirement" type="Text" required="true"/>
+    <inputs gid="Port:WritePatch.in.snippets" name="snippets" type="Text" required="true"/>
+    <outputs gid="Port:WritePatch.out.edits" name="edits" type="Edits" required="true"/>
+  </capabilities>
+  <capabilities gid="Capability:ApplyPatch" name="ApplyPatch" impl="tool" effects="write_repo" pre="true" post="true" operation="apply_patch" tool="Tool:Patcher">
+    <inputs gid="Port:ApplyPatch.in.edits" name="edits" type="Edits" required="true"/>
+    <outputs gid="Port:ApplyPatch.out.applied" name="applied" type="Verdict" required="true"/>
+  </capabilities>
+  <capabilities gid="Capability:RunTargeted" name="RunTargeted" impl="tool" effects="exec_tests" pre="true" post="true" operation="run_targeted" tool="Tool:TestRunner">
+    <inputs gid="Port:RunTargeted.in.report" name="report" type="Report" required="true"/>
+    <outputs gid="Port:RunTargeted.out.targeted" name="targeted" type="TestReport" required="true"/>
+  </capabilities>
+  <tools gid="Tool:RepoReader" name="RepoReader" protocol="repo-read" version="1" adapter="repo_read_v1" timeoutSec="30" failureTypes="error" permissions="read_repo"/>
+  <tools gid="Tool:Patcher" name="Patcher" protocol="search-replace" version="1" adapter="search_replace_v1" timeoutSec="30" failureTypes="error" permissions="write_repo"/>
+  <tools gid="Tool:TestRunner" name="TestRunner" protocol="pytest-json" version="1" adapter="pytest_json_v1" timeoutSec="600" failureTypes="timeout error" permissions="exec_tests"/>
+  <budget gid="ResourceBudget:budget" maxLLMCalls="8" maxTokens="60000" maxToolCalls="30" maxTestRuns="3" maxWallSec="1800" exhaustionState="State:Failed">
+    <allocations gid="Allocation:analysis" phase="analysis" llmCalls="2"/>
+    <allocations gid="Allocation:repair" phase="repair" llmCalls="4"/>
+  </budget>
+  <governance gid="Governance:governance" permissions="read_repo write_repo exec_tests" writeScope="** !tests/**" audit="true"/>
+</harness:Harness>

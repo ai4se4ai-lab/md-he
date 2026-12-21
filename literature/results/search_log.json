@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-20",
+  "log": [
+    {
+      "id": "Q1_harness_evolution",
+      "source": "scopus",
+      "n": 185,
+      "status": "ok"
+    },
+    {
+      "id": "Q1_harness_evolution",
+      "source": "ieee",
+      "n": 22,
+      "status": "ok"
+    },
+    {
+      "id": "Q2_llm_swe_agents",
+      "source": "scopus",
+      "n": 200,
+      "status": "ok"
+    },
+    {
+      "id": "Q2_llm_swe_agents",
+      "source": "ieee",
+      "n": 30,
+      "status": "ok"
+    },
+    {
+      "id": "Q3_mde_llm",
+      "source": "scopus",
+      "n": 200,
+      "status": "ok"
+    },
+    {
+      "id": "Q3_mde_llm",
+      "source": "ieee",
+      "n": 149,
+      "status": "ok"
+    },
+    {
+      "id": "Q4_graph_transformation_verification",
+      "source": "scopus",
+      "n": 200,
+      "status": "ok"
+    },
+    {
+      "id": "Q4_graph_transformation_verification",
+      "source": "ieee",
+      "n": 200,
+      "status": "ok"
+    },
+    {
+      "id": "Q5_continuous_evolution_benchmarks",
+      "source": "scopus",
+      "n": 100,
+      "status": "ok"
+    },
+    {
+      "id": "Q5_continuous_evolution_benchmarks",
+      "source": "ieee",
+      "n": 5,
+      "status": "ok"
+    },
+    {
+      "id": "Q6_prompt_workflow_optimization",
+      "source": "scopus",
+      "n": 200,
+      "status": "ok"
+    },
+    {
+      "id": "Q6_prompt_workflow_optimization",
+      "source": "ieee",
+      "n": 150,
+      "status": "ok"
+    },
+    {
+      "id": "Q7_models_at_runtime",
+      "source": "scopus",
+      "n": 200,
+      "status": "ok"
+    },
+    {
+      "id": "Q7_models_at_runtime",
+      "source": "ieee",
+      "n": 2,
+      "status": "ok"
+    }
+  ],
+  "raw": 1843,
+  "unique": 1734
+}

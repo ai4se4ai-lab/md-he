@@ -1,0 +1,27 @@
+id: IntroduceFailureStore
+version: 1
+dimensions: [K]
+motivation: "Evidence about earlier test outcomes is lost between epochs."
+params:
+  name: {type: str}
+  scope: {type: str, default: trajectory}
+  key: {type: str}
+  retention: {type: int, default: 500}
+  schema: {type: str}
+  schema_version: {type: int, default: 1}
+  write_on: {type: list, default: [epoch_end]}
+lhs:
+  nodes:
+    h: {cls: Harness}
+    sc: {cls: ReportSchema, where: {name: $schema}}
+interface: [h, sc]
+nacs:
+  - nodes: {x: {cls: MemoryStore, where: {name: $name}}}
+rhs:
+  nodes:
+    ms: {cls: MemoryStore, id: "MemoryStore:$name", attrs: {name: $name, scope: $scope, keyField: $key, retention: $retention, schemaVersion: $schema_version, writeOn: $write_on, dedup: true, updatePolicy: upsert}}
+  edges: [[h, memories, ms], [ms, schema, sc]]
+read_set: [MemoryStore, ReportSchema]
+write_set: [MemoryStore]
+migration: {store: $name, op: create}
+inverse: snapshot

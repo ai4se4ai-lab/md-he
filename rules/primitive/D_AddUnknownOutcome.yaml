@@ -1,0 +1,27 @@
+id: AddUnknownOutcome
+version: 1
+dimensions: [D]
+motivation: "An input can be unknown (e.g. tool output missing) and no rule covers it."
+params:
+  table: {type: str}
+  input: {type: str}
+  rule: {type: str}
+  conditions: {type: list}
+  outcome: {type: str}
+lhs:
+  nodes:
+    dt: {cls: DecisionTable, where: {name: $table}}
+    i: {cls: DecisionInput, where: {name: $input}}
+  edges: [[dt, inputs, i]]
+interface: [dt, i]
+nacs:
+  - nodes: {x: {cls: DecisionInput, where: {name: $input, domain: {contains: unknown}}}}
+rhs:
+  nodes:
+    r: {cls: DecisionRule, id: "DecisionRule:$table.$rule", attrs: {conditions: $conditions, outcome: $outcome}}
+  edges: [[dt, rules, r]]
+append:
+  i: {domain: [unknown]}
+read_set: [DecisionTable, DecisionInput, DecisionRule]
+write_set: [DecisionInput.domain, DecisionRule]
+inverse: snapshot

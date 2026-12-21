@@ -1,0 +1,42 @@
+-- Static invariants Inv(H) over the harness metamodel, written in OCL-H
+-- (the OCL 2.4 subset accepted by src/mdahe/ocl).  Executed by
+-- `python -m mdahe check`.  Cross-view properties that need fixed points
+-- (reachability, definite availability, gates) are graph analyses in
+-- src/mdahe/verify, not OCL.
+
+-- Behaviour (W)
+context State inv TaskHasCapability: self.kind = 'task' implies not self.capability.oclIsUndefined()
+context State inv ChoiceHasDecision: self.kind = 'choice' implies not self.decision.oclIsUndefined()
+context State inv FinalHasNoCapability: (self.kind = 'success' or self.kind = 'failure') implies self.capability.oclIsUndefined()
+context State inv PositiveVisits: self.maxVisits >= 1
+context State inv JoinPolicyExplicit: self.kind = 'join' implies self.joinPolicy <> 'none'
+context Transition inv NoTransitionFromFinal: self.source.kind <> 'success' and self.source.kind <> 'failure'
+context Workflow inv HasSuccess: self.states->exists(s | s.kind = 'success')
+context Workflow inv HasFailure: self.states->exists(s | s.kind = 'failure')
+context Workflow inv InitialIsOwned: self.states->includes(self.initial)
+context Workflow inv UniqueStateNames: self.states->forAll(a | self.states->forAll(b | a <> b implies a.name <> b.name))
+-- Behaviour (D)
+context DecisionTable inv RuleArity: self.rules->forAll(r | r.conditions->size() = self.inputs->size())
+context DecisionInput inv NonEmptyDomain: self.domain->notEmpty()
+-- Behaviour (R)
+context Strategy inv PositiveCandidates: self.candidates >= 1
+context Strategy inv MultiCandidateHasChoice: self.kind = 'multi_candidate' implies self.candidates >= 2
+-- Information (P, X, K)
+context PromptTemplate inv VersionPositive: self.version >= 1
+context ContextPolicy inv ReserveWithinLimit: self.reserveTokens >= 0 and self.reserveTokens < self.tokenLimit
+context ContextSource inv ReportNeedsSchema: self.kind = 'report' implies not self.schema.oclIsUndefined()
+context ContextSource inv MemoryNeedsStore: self.kind = 'memory' implies not self.memory.oclIsUndefined()
+context MemoryStore inv RetentionPositive: self.retention >= 1
+context MemoryStore inv ExpiryNonNegative: self.expiryEpochs >= 0
+context ReportSchema inv UniqueFieldNames: self.fields->forAll(a | self.fields->forAll(b | a <> b implies a.name <> b.name))
+-- Capability (C, U)
+context Capability inv ToolImplNeedsTool: self.impl = 'tool' implies not self.tool.oclIsUndefined()
+context Capability inv NonToolHasNoTool: self.impl <> 'tool' implies self.tool.oclIsUndefined()
+context Tool inv TimeoutPositive: self.timeoutSec > 0
+-- Operations (B, G)
+context ResourceBudget inv NonNegative: self.maxLLMCalls >= 0 and self.maxTokens >= 0 and self.maxToolCalls >= 0 and self.maxTestRuns >= 0 and self.maxWallSec >= 0
+context ResourceBudget inv LLMAllocationsWithinBudget: self.allocations->collect(a | a.llmCalls)->sum() <= self.maxLLMCalls
+context ResourceBudget inv TestAllocationsWithinBudget: self.allocations->collect(a | a.testRuns)->sum() <= self.maxTestRuns
+context Allocation inv AllocationNonNegative: self.llmCalls >= 0 and self.testRuns >= 0
+context Gate inv ValidatorIsTask: self.validator.kind = 'task'
+context Gate inv GuardIsSuccess: self.guarded.kind = 'success'

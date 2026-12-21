@@ -1,0 +1,96 @@
+% UML class diagram of the harness metamodel (hand laid out from src/mdahe/metamodel/spec.py
+% and metamodel/harness.ecore; every class, containment and reference of the four views is shown,
+% the uniform identifier attribute gid and the containments of the root are omitted).
+\begin{tikzpicture}[font=\scriptsize,
+  cls/.style={rectangle split, rectangle split parts=2, draw, align=left, inner sep=2pt, anchor=north,
+              rectangle split part align={center,left}},
+  comp/.style={{Diamond[length=2.6mm,width=1.7mm]}-{Latex[length=1.5mm]}},
+  assoc/.style={-{Straight Barb[length=1.6mm]}},
+  xv/.style={-{Straight Barb[length=1.6mm]}, very thick, black!65},
+  lab/.style={font=\tiny, fill=white, inner sep=0.6pt},
+  pkg/.style={draw, rounded corners=3pt, inner sep=3mm, dashed, gray}]
+% ---------------- Behaviour ----------------
+\node[cls, fill=view0] (Workflow) at (1.0,0) {\textbf{Workflow}\nodepart{second}name: String};
+\node[cls, fill=view0] (State) at (4.6,0) {\textbf{State}\nodepart{second}name: String\\kind: StateKind\\maxVisits: Int\\joinPolicy: JoinPolicy};
+\node[cls, fill=view0] (Transition) at (1.0,-1.7) {\textbf{Transition}\nodepart{second}event: String\\priority: Int};
+\node[cls, fill=view0] (Strategy) at (6.4,-2.5) {\textbf{Strategy}\nodepart{second}kind: StrategyKind\\candidates: Int\\selection: String};
+\node[cls, fill=view0] (DecisionTable) at (1.0,-3.4) {\textbf{DecisionTable}\nodepart{second}hitPolicy: HitPolicy\\defaultOutcome: String};
+\node[cls, fill=view0] (DecisionInput) at (0.35,-5.0) {\textbf{DecisionInput}\nodepart{second}source: String\\domain: String [1..*]};
+\node[cls, fill=view0] (DecisionRule) at (3.05,-5.0) {\textbf{DecisionRule}\nodepart{second}conditions [1..*]\\outcome: String};
+% ---------------- Capability ----------------
+\node[cls, fill=view2] (Capability) at (11.1,0) {\textbf{Capability}\nodepart{second}operation: String\\impl: Impl\\effects: String [*]\\pre, post: String};
+\node[cls, fill=view2] (Port) at (10.0,-2.7) {\textbf{Port}\nodepart{second}name: String\\type: String\\required: Bool};
+\node[cls, fill=view2] (Tool) at (12.8,-2.7) {\textbf{Tool}\nodepart{second}protocol: String\\version: Int\\adapter: String\\timeoutSec: Int\\failureTypes [*]\\permissions [*]};
+% ---------------- Information ----------------
+\node[cls, fill=view1] (PromptTemplate) at (1.3,-7.3) {\textbf{PromptTemplate}\nodepart{second}role: String\\version: Int\\text: String\\outputSchema: String};
+\node[cls, fill=view1] (ContextPolicy) at (4.4,-7.3) {\textbf{ContextPolicy}\nodepart{second}tokenLimit: Int\\reserveTokens: Int\\ranking: Ranking\\truncation: Truncation};
+\node[cls, fill=view1] (ReportSchema) at (7.9,-7.3) {\textbf{ReportSchema}\nodepart{second}name: String\\version: Int};
+\node[cls, fill=view1] (SchemaField) at (10.6,-7.3) {\textbf{SchemaField}\nodepart{second}name: String\\type: String\\path: String};
+\node[cls, fill=view1] (TemplateVar) at (1.3,-10.0) {\textbf{TemplateVar}\nodepart{second}name: String\\type: String\\required: Bool};
+\node[cls, fill=view1] (ContextSource) at (4.4,-10.0) {\textbf{ContextSource}\nodepart{second}kind: SourceKind\\field: String\\priority: Int\\scope: String};
+\node[cls, fill=view1] (MemoryStore) at (8.4,-10.0) {\textbf{MemoryStore}\nodepart{second}scope: MemoryScope\\keyField: String\\retention: Int\\updatePolicy: UpdatePolicy\\schemaVersion: Int\\writeOn: String [*]};
+% ---------------- Operations ----------------
+\node[cls, fill=view3] (ResourceBudget) at (13.3,-7.3) {\textbf{ResourceBudget}\nodepart{second}maxLLMCalls: Int\\maxTokens: Int\\maxToolCalls: Int\\maxTestRuns: Int\\maxWallSec: Int};
+\node[cls, fill=view3] (Allocation) at (13.3,-10.3) {\textbf{Allocation}\nodepart{second}phase: String\\llmCalls: Int\\testRuns: Int\\reserved: Bool};
+\node[cls, fill=view3] (Gate) at (15.9,-7.3) {\textbf{Gate}\nodepart{second}name: String\\kind: GateKind};
+\node[cls, fill=view3] (Governance) at (15.9,-9.6) {\textbf{Governance}\nodepart{second}permissions [*]\\writeScope [*]\\audit: Bool};
+% ---------------- root and enumerations ----------------
+\node[cls, fill=gray!15] (Harness) at (8.0,1.75) {\textbf{Harness}\nodepart{second}name: String\\version: Int};
+\node[anchor=west, font=\tiny, align=left] at (Harness.east) {\,contains workflow [1], capabilities [1..*], budget [1], governance [1],\\\,strategies, decisions, prompts, contexts, memories, schemas, tools [*]};
+\node[draw, anchor=north west, font=\tiny, align=left, fill=gray!5, inner sep=2pt] (Enums) at (14.7,0.0) {%
+\textit{enumerations}\\[1pt]
+StateKind = task $|$ choice $|$ success\\ \quad $|$ failure $|$ fork $|$ join\\
+StrategyKind = direct $|$ plan\_execute\\ \quad $|$ react $|$ reflection $|$ multi\_candidate\\ \quad $|$ evidence\_based $|$ plan\_review\\
+HitPolicy = UNIQUE $|$ FIRST $|$ PRIORITY\\
+SourceKind = requirement $|$ report\\ \quad $|$ memory $|$ file $|$ tool\_output $|$ doc\\
+Ranking = fifo $|$ recency $|$ priority\\ \quad $|$ newly\_lost\_first\\
+MemoryScope = epoch $|$ trajectory\\
+UpdatePolicy = append $|$ replace $|$ upsert\\
+Impl = llm $|$ tool $|$ builtin\\
+GateKind = require\_validation\\ \quad $|$ approval $|$ monitor};
+% ---------------- packages ----------------
+\begin{scope}[on background layer]
+\node[pkg, fit=(Workflow)(State)(Strategy)(DecisionInput)(DecisionRule)] (pB) {};
+\node[pkg, fit=(Capability)(Port)(Tool)] (pC) {};
+\node[pkg, fit=(PromptTemplate)(SchemaField)(TemplateVar)(MemoryStore)] (pI) {};
+\node[pkg, fit=(ResourceBudget)(Allocation)(Gate)(Governance)] (pO) {};
+\end{scope}
+\node[anchor=south west, font=\small\bfseries] at (pB.north west) {Behaviour ($W,R,D$)};
+\node[anchor=south west, font=\small\bfseries] at (pC.north west) {Capability ($C,U$)};
+\node[anchor=north west, font=\small\bfseries] at (pI.south west) {Information ($P,X,K$)};
+\node[anchor=north west, font=\small\bfseries] at (pO.south west) {Operations ($B,G$)};
+% ---------------- Behaviour edges ----------------
+\draw[comp] ([yshift=2mm]Workflow.east) -- node[lab, above, pos=0.55]{states 1..*} ([yshift=2mm]Workflow.east -| State.west);
+\draw[assoc] ([yshift=-1mm]Workflow.east) -- node[lab, below, pos=0.55]{initial 1} ([yshift=-1mm]Workflow.east -| State.west);
+\draw[comp] (Workflow.south) -- node[lab, right]{transitions *} (Transition.north);
+\draw[assoc] ([yshift=2mm]Transition.east) -- node[lab, above, sloped]{source 1} ([yshift=-4mm]State.west);
+\draw[assoc] ([yshift=-2mm]Transition.east) -- node[lab, below, sloped]{target 1} ([yshift=-7mm]State.west);
+\draw[assoc] (State.south east) -- node[lab, right]{strategy 0..1} (Strategy.north);
+\draw[assoc] ([xshift=-9mm]State.south) -- node[lab, sloped, above, pos=0.6]{decision 0..1} (DecisionTable.east);
+\draw[comp] ([xshift=-4mm]DecisionTable.south) -- node[lab, left]{inputs 1..*} (DecisionInput.north);
+\draw[comp] ([xshift=4mm]DecisionTable.south) -- node[lab, right]{rules 1..*} (DecisionRule.north);
+% ---------------- Capability edges ----------------
+\draw[comp] ([xshift=-5mm]Capability.south) -- node[lab, left]{inputs, outputs *} (Port.north);
+\draw[assoc] ([xshift=5mm]Capability.south) -- node[lab, right]{tool 0..1} (Tool.north);
+% ---------------- Information edges ----------------
+\draw[comp] (PromptTemplate.south) -- node[lab, left]{variables *} (TemplateVar.north);
+\draw[comp] (ContextPolicy.south) -- node[lab, left]{sources *} (ContextSource.north);
+\draw[assoc] (TemplateVar.east) -- node[lab, above, pos=0.4]{source 0..1} (TemplateVar.east -| ContextSource.west);
+\draw[assoc] ([yshift=2mm]ContextSource.east) -- node[lab, sloped, above]{schema 0..1} (ReportSchema.south west);
+\draw[assoc] ([yshift=-4mm]ContextSource.east) -- node[lab, above, pos=0.4]{memory 0..1} ([yshift=-4mm]ContextSource.east -| MemoryStore.west);
+\draw[comp] ([yshift=-2mm]ReportSchema.east) -- node[lab, above]{fields 1..*} ([yshift=-2mm]ReportSchema.east -| SchemaField.west);
+\draw[assoc] (MemoryStore.north) -- node[lab, right]{schema 0..1} (MemoryStore.north |- ReportSchema.south);
+% ---------------- Operations edges ----------------
+\draw[comp] (ResourceBudget.south) -- node[lab, right]{allocations *} (Allocation.north);
+\draw[comp] (Governance.north) -- node[lab, right]{gates *} (Gate.south);
+% ---------------- cross-view references (thick) ----------------
+\draw[xv] ([yshift=3mm]State.east) -- node[lab, above, pos=0.45]{capability 0..1} ([yshift=3mm]State.east -| Capability.west);
+\draw[xv] (ContextPolicy.north |- State.south) -- node[lab, pos=0.86]{context 0..1} (ContextPolicy.north);
+\coordinate (sp) at ([xshift=-7mm]State.south);
+\coordinate (lane) at (0,-6.75);
+\draw[xv] (sp) -- (sp |- lane) -| node[lab, pos=0.75]{prompt 0..1} (PromptTemplate.north);
+\coordinate (lane2) at (8.15,-6.5);
+\draw[xv] (ResourceBudget.north) |- (lane2) |- node[lab, above, pos=0.7]{exhaustionState 0..1} ([yshift=-1.5mm]State.east);
+\coordinate (lane3) at (8.45,-6.25);
+\draw[xv] (Gate.north) |- (lane3) |- node[lab, above, pos=0.7]{guarded 1, validator 1} ([yshift=-7mm]State.east);
+\end{tikzpicture}

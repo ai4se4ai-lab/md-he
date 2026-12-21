@@ -1,0 +1,24 @@
+id: PatchApplyRecovery
+version: 1
+description: >
+  Observed with a live local model on SWE-CI adapted tasks: H0 routes every
+  failed patch application straight to Failed, so a single inexact SEARCH block
+  ends the epoch.  The composite exposes the patcher's diagnostic to the patch
+  prompt and adds a bounded retry that re-reads the files before rewriting.
+motivation: "Edits could not be applied (search text not found) and the epoch ended without a test run."
+affected_views: [Behaviour, Capability, Information]
+params:
+  retries: {type: int, default: 3}
+steps:
+  - rule: AddOutputPort
+    params: {cap: ApplyPatch, name: apply_feedback, type: Text}
+  - rule: AddToolOutputSource
+    params: {ctx: PatchCtx, name: apply_feedback, field: apply_feedback, priority: 8}
+  - rule: BindRequiredEvidence
+    params: {prompt: PatchPrompt, var: apply_feedback, type: Text, ctx: PatchCtx, src: apply_feedback, required: false}
+  - rule: AddBoundedRetry
+    params: {src: ApplyPatch, event: error, dst: ReadContext, visits: $retries, priority: 1}
+  - rule: SetVisits
+    params: {state: WritePatch, visits: $retries}
+  - rule: SetVisits
+    params: {state: ApplyPatch, visits: $retries}

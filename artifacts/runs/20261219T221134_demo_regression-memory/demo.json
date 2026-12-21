@@ -1,0 +1,127 @@
+{
+  "label": "FIXTURE (not a benchmark measurement)",
+  "provider": "scripted",
+  "summary": [
+    {
+      "condition": "S0",
+      "arm": "NOEVO",
+      "sequence": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "evoscore": 0.0,
+      "hidden": "2/6",
+      "accepted": [],
+      "stale_reads": 0,
+      "incompatible_writes": 0
+    },
+    {
+      "condition": "S0",
+      "arm": "1111",
+      "sequence": [
+        2,
+        2,
+        4,
+        2,
+        5,
+        6
+      ],
+      "evoscore": 0.5312,
+      "hidden": "6/6",
+      "accepted": [
+        "RegressionEvidence",
+        "RegressionAwareValidation"
+      ],
+      "stale_reads": 0,
+      "incompatible_writes": 0
+    },
+    {
+      "condition": "S0",
+      "arm": "0000",
+      "sequence": [
+        2,
+        2,
+        4,
+        2,
+        5,
+        6
+      ],
+      "evoscore": 0.5312,
+      "hidden": "6/6",
+      "accepted": [
+        "RegressionEvidence",
+        "RegressionAwareValidation"
+      ],
+      "stale_reads": 0,
+      "incompatible_writes": 0
+    },
+    {
+      "condition": "S1",
+      "arm": "NOEVO",
+      "sequence": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "evoscore": 0.0,
+      "hidden": "2/6",
+      "accepted": [],
+      "stale_reads": 8,
+      "incompatible_writes": 0
+    },
+    {
+      "condition": "S1",
+      "arm": "1111",
+      "sequence": [
+        2,
+        2,
+        4,
+        2,
+        5,
+        2,
+        6
+      ],
+      "evoscore": 0.4062,
+      "hidden": "6/6",
+      "accepted": [
+        "RegressionEvidence",
+        "ReportSchemaMigration",
+        "PlanReview"
+      ],
+      "stale_reads": 0,
+      "incompatible_writes": 0
+    },
+    {
+      "condition": "S1",
+      "arm": "0000",
+      "sequence": [
+        2,
+        2,
+        4,
+        2,
+        5,
+        2,
+        6
+      ],
+      "evoscore": 0.4062,
+      "hidden": "6/6",
+      "accepted": [
+        "RegressionEvidence",
+        "PlanReview"
+      ],
+      "stale_reads": 6,
+      "incompatible_writes": 3
+    }
+  ]
+}

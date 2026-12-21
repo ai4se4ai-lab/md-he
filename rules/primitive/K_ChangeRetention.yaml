@@ -1,0 +1,18 @@
+id: ChangeRetention
+version: 1
+dimensions: [K]
+motivation: "Old records crowd out relevant ones or expire too early."
+params:
+  store: {type: str}
+  retention: {type: int}
+  expiry: {type: int, default: 0}
+lhs:
+  nodes:
+    m: {cls: MemoryStore, where: {name: $store}}
+interface: [m]
+set:
+  m: {retention: $retention, expiryEpochs: $expiry}
+read_set: [MemoryStore]
+write_set: [MemoryStore.retention, MemoryStore.expiryEpochs]
+migration: {store: $store, op: retain, retention: $retention, expiry: $expiry}
+inverse: snapshot

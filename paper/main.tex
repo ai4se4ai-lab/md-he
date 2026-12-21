@@ -1,0 +1,60 @@
+\RequirePackage{fix-cm}
+\documentclass[smallextended]{svjour3}
+\smartqed
+\usepackage[T1]{fontenc}
+\usepackage[authoryear,round]{natbib}
+\usepackage{graphicx,booktabs,multirow,amsmath,amssymb,xcolor,url,listings}
+\usepackage{algorithm,algpseudocode}
+\usepackage{tikz,rotating}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,shapes.geometric,shapes.multipart,calc}
+\usepackage[hidelinks]{hyperref}
+% colour-blind-safe view palette (Okabe-Ito, lightened)
+\definecolor{view0}{HTML}{CDE6F5}\definecolor{view1}{HTML}{FBE3C4}
+\definecolor{view2}{HTML}{CFEDE3}\definecolor{view3}{HTML}{F3D9E8}
+% draft markers: \releasetrue makes any remaining marker fail the build
+\newif\ifrelease\releasefalse
+\IfFileExists{release.flag}{\releasetrue}{}
+\newcommand{\awaiting}[1]{\ifrelease\errmessage{Unresolved marker: #1}\else\textcolor{red}{[Awaiting: #1]}\fi}
+\newcommand{\authorcheck}[1]{\ifrelease\errmessage{Author check: #1}\else\textcolor{orange}{[Author check: #1]}\fi}
+\input{generated/values.tex}
+\lstset{basicstyle=\ttfamily\scriptsize,columns=fullflexible,keepspaces=true,frame=single,breaklines=true,
+  keywordstyle=\bfseries,commentstyle=\itshape\color{black!60},captionpos=t,abovecaptionskip=2pt}
+% textual concrete syntax of the four harness languages (languages/*/*.lark)
+\lstdefinelanguage{Harness}{morekeywords={harness,version,workflow,initial,state,task,choice,success,failure,
+  cap,prompt,context,strategy,visits,priority,tool,protocol,adapter,timeout,failures,permissions,capability,op,
+  llm,builtin,uses,effects,in,out,schema,field,at,memory,scope,key,retain,dedup,update,upsert,writeOn,limit,rank,
+  truncate,source,report,tool_output,requirement,store,role,output,var,optional,from,text,budget,tokens,tools,
+  tests,wall,exhaust,alloc,reserved,governance,gate,require_validation,guard,via,kind,direct},
+  sensitive=true, morecomment=[l]{\#}, morestring=[b]"}
+% rule library (YAML)
+\lstdefinelanguage{Rule}{morekeywords={id,dimensions,params,lhs,nodes,interface,nacs,edges,rhs,set,read_set,
+  write_set,post,cls,where,attrs}, sensitive=true, morecomment=[l]{\#}, morestring=[b]"}
+% OCL subset (src/mdahe/ocl)
+\lstdefinelanguage{OCL}{morekeywords={context,inv,self,implies,not,and,or,oclIsUndefined,collect,sum,forAll,
+  exists,size,allInstances}, sensitive=true, morecomment=[l]{--}, morestring=[b]'}
+\setlength{\emergencystretch}{2.5em}
+\journalname{Empirical Software Engineering}
+\begin{document}
+\title{Model-Driven Evolution of AI Agent Harnesses for Continuous Software Maintenance}
+\author{\authorcheck{author names, affiliations and ORCIDs}}
+\institute{\authorcheck{affiliations}}
+\date{Draft generated \GeneratedAt}
+\titlerunning{Model-Driven Evolution of Agent Harnesses}
+\authorrunning{Draft}
+\maketitle
+\begin{abstract}
+\input{sections/00_abstract}
+\keywords{Software agents \and Agent harness \and Model-driven engineering \and Graph transformation \and Continuous integration \and Software maintenance \and Empirical study}
+\end{abstract}
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_approach}
+\input{sections/04_design}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_threats}
+\input{sections/08_related}
+\input{sections/09_conclusion}
+\bibliographystyle{spbasic}
+\bibliography{references}
+\end{document}

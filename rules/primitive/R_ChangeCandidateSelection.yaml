@@ -1,0 +1,17 @@
+id: ChangeCandidateSelection
+version: 1
+dimensions: [R]
+motivation: "A single candidate is often wrong; generate several and select."
+params:
+  strategy: {type: str}
+  candidates: {type: int}
+  selection: {type: str, default: highest_score}
+lhs:
+  nodes:
+    st: {cls: Strategy, where: {name: $strategy}}
+interface: [st]
+set:
+  st: {kind: multi_candidate, candidates: $candidates, selection: $selection}
+read_set: [Strategy]
+write_set: [Strategy.kind, Strategy.candidates, Strategy.selection]
+inverse: snapshot

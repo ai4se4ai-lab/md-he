@@ -1,0 +1,1 @@
+{"text": "```json\n{\n  \"files\": [\n    \"src/mistune/directives/toc.py\",\n    \"src/mistune/plugins/footnotes.py\",\n    \"src/mistune/renderers/rst.py\"\n  ]\n}\n```", "input_tokens": 1930, "output_tokens": 51, "model": "qwen2.5-coder:7b-instruct-q8_0"}

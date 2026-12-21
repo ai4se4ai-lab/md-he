@@ -1,0 +1,29 @@
+id: AddCapability
+version: 1
+dimensions: [C]
+motivation: "A needed operation is not available."
+params:
+  name: {type: str}
+  op: {type: str}
+  tool: {type: str}
+  effects: {type: list, default: []}
+  in_name: {type: str}
+  in_type: {type: str}
+  out_name: {type: str}
+  out_type: {type: str}
+lhs:
+  nodes:
+    h: {cls: Harness}
+    t: {cls: Tool, where: {name: $tool}}
+interface: [h, t]
+nacs:
+  - nodes: {x: {cls: Capability, where: {name: $name}}}
+rhs:
+  nodes:
+    c: {cls: Capability, id: "Capability:$name", attrs: {name: $name, operation: $op, impl: tool, effects: $effects}}
+    pi: {cls: Port, id: "Port:$name.in.$in_name", attrs: {name: $in_name, type: $in_type, required: true}}
+    po: {cls: Port, id: "Port:$name.out.$out_name", attrs: {name: $out_name, type: $out_type, required: true}}
+  edges: [[h, capabilities, c], [c, inputs, pi], [c, outputs, po], [c, tool, t]]
+read_set: [Capability, Tool]
+write_set: [Capability, Port]
+inverse: snapshot

@@ -1,0 +1,22 @@
+id: AddState
+version: 1
+dimensions: [W]
+motivation: "A recovery or auxiliary step is needed that is entered only by new transitions."
+params:
+  name: {type: str}
+  cap: {type: str}
+  visits: {type: int, default: 1}
+lhs:
+  nodes:
+    wf: {cls: Workflow}
+    c: {cls: Capability, where: {name: $cap}}
+interface: [wf, c]
+nacs:
+  - nodes: {x: {cls: State, where: {name: $name}}}
+rhs:
+  nodes:
+    n: {cls: State, id: "State:$name", attrs: {name: $name, kind: task, maxVisits: $visits}}
+  edges: [[wf, states, n], [n, capability, c]]
+read_set: [Workflow, State, Capability]
+write_set: [State]
+inverse: snapshot

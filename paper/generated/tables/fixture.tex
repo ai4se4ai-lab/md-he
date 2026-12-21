@@ -1,0 +1,12 @@
+\begin{tabular}{llllrrl}
+\toprule
+Cond. & Arm & Passed per epoch & EvoScore & Stale reads & Incompat.\ writes & Accepted changes \\
+\midrule
+S0 & NOEVO & 2,2,2,2,2,2,2,2 & 0.000 & 0 & 0 & -- \\
+S0 & 1111 & 2,2,4,2,5,6 & 0.531 & 0 & 0 & RegressionEvidence, RegressionAwareValidation \\
+S0 & 0000 & 2,2,4,2,5,6 & 0.531 & 0 & 0 & RegressionEvidence, RegressionAwareValidation \\
+S1 & NOEVO & 2,2,2,2,2,2,2,2 & 0.000 & 8 & 0 & -- \\
+S1 & 1111 & 2,2,4,2,5,2,6 & 0.406 & 0 & 0 & RegressionEvidence, ReportSchemaMigration, PlanReview \\
+S1 & 0000 & 2,2,4,2,5,2,6 & 0.406 & 6 & 3 & RegressionEvidence, PlanReview \\
+\bottomrule
+\end{tabular}

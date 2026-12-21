@@ -1,0 +1,78 @@
+{
+  "DSL-C": {
+    "steps": 21,
+    "deployed": 10,
+    "intent_ok": 10,
+    "deployed_but_intent_wrong": 0,
+    "latent_faults_deployed": 0,
+    "harness_valid_steps": 21,
+    "chain_ok_steps": 0,
+    "final_chain_ok": 0,
+    "trajectories": 3,
+    "mean_final_distance": 46.0,
+    "calls": 48,
+    "tokens": 111315,
+    "longest_correct_prefix": [
+      0,
+      0,
+      0
+    ]
+  },
+  "DSL-U": {
+    "steps": 21,
+    "deployed": 16,
+    "intent_ok": 8,
+    "deployed_but_intent_wrong": 8,
+    "latent_faults_deployed": 16,
+    "harness_valid_steps": 3,
+    "chain_ok_steps": 0,
+    "final_chain_ok": 0,
+    "trajectories": 3,
+    "mean_final_distance": 41.333333333333336,
+    "calls": 41,
+    "tokens": 100524,
+    "longest_correct_prefix": [
+      0,
+      0,
+      0
+    ]
+  },
+  "PY": {
+    "steps": 21,
+    "deployed": 15,
+    "intent_ok": 12,
+    "deployed_but_intent_wrong": 3,
+    "latent_faults_deployed": 15,
+    "harness_valid_steps": 6,
+    "chain_ok_steps": 0,
+    "final_chain_ok": 0,
+    "trajectories": 3,
+    "mean_final_distance": 52.333333333333336,
+    "calls": 33,
+    "tokens": 149883,
+    "longest_correct_prefix": [
+      0,
+      0,
+      0
+    ]
+  },
+  "RULES": {
+    "steps": 21,
+    "deployed": 6,
+    "intent_ok": 6,
+    "deployed_but_intent_wrong": 0,
+    "latent_faults_deployed": 0,
+    "harness_valid_steps": 21,
+    "chain_ok_steps": 0,
+    "final_chain_ok": 0,
+    "trajectories": 3,
+    "mean_final_distance": 44.333333333333336,
+    "calls": 57,
+    "tokens": 168740,
+    "longest_correct_prefix": [
+      0,
+      0,
+      0
+    ]
+  }
+}

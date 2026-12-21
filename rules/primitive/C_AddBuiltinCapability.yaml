@@ -1,0 +1,24 @@
+id: AddBuiltinCapability
+version: 1
+dimensions: [C]
+motivation: "A host-provided builtin operation (e.g. restore checkpoint) is needed."
+params:
+  name: {type: str}
+  op: {type: str}
+  effects: {type: list, default: []}
+  out_name: {type: str}
+  out_type: {type: str}
+lhs:
+  nodes:
+    h: {cls: Harness}
+interface: [h]
+nacs:
+  - nodes: {x: {cls: Capability, where: {name: $name}}}
+rhs:
+  nodes:
+    c: {cls: Capability, id: "Capability:$name", attrs: {name: $name, operation: $op, impl: builtin, effects: $effects}}
+    po: {cls: Port, id: "Port:$name.out.$out_name", attrs: {name: $out_name, type: $out_type, required: true}}
+  edges: [[h, capabilities, c], [c, outputs, po]]
+read_set: [Capability]
+write_set: [Capability, Port]
+inverse: snapshot

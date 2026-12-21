@@ -1,0 +1,19 @@
+id: RebindSourceField
+version: 1
+dimensions: [X]
+motivation: "A context source reads a report field that a new schema version renamed."
+params:
+  ctx: {type: str}
+  src: {type: str}
+  field: {type: str}
+lhs:
+  nodes:
+    c: {cls: ContextPolicy, where: {name: $ctx}}
+    s: {cls: ContextSource, where: {name: $src}}
+  edges: [[c, sources, s]]
+interface: [c, s]
+set:
+  s: {field: $field}
+read_set: [ContextPolicy, ContextSource, ReportSchema]
+write_set: [ContextSource.field]
+inverse: snapshot

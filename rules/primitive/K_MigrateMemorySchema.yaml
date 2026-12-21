@@ -1,0 +1,19 @@
+id: MigrateMemorySchema
+version: 1
+dimensions: [K]
+motivation: "Stored records were written under an older report schema."
+params:
+  store: {type: str}
+  version: {type: int}
+  rename_from: {type: str, default: ""}
+  rename_to: {type: str, default: ""}
+lhs:
+  nodes:
+    m: {cls: MemoryStore, where: {name: $store}}
+interface: [m]
+set:
+  m: {schemaVersion: $version}
+read_set: [MemoryStore, ReportSchema]
+write_set: [MemoryStore.schemaVersion]
+migration: {store: $store, op: migrate_schema, version: $version, rename_from: $rename_from, rename_to: $rename_to}
+inverse: snapshot

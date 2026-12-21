@@ -1,0 +1,28 @@
+id: BindRequiredEvidence
+version: 1
+dimensions: [P, X]
+motivation: "Evidence exists in the context policy but the prompt never requires it."
+params:
+  prompt: {type: str}
+  var: {type: str}
+  type: {type: str}
+  ctx: {type: str}
+  src: {type: str}
+  required: {type: bool, default: true}
+lhs:
+  nodes:
+    p: {cls: PromptTemplate, where: {name: $prompt}}
+    c: {cls: ContextPolicy, where: {name: $ctx}}
+    s: {cls: ContextSource, where: {name: $src}}
+  edges: [[c, sources, s]]
+interface: [p, c, s]
+nacs:
+  - nodes: {x: {cls: TemplateVar, where: {name: $var}}}
+    edges: [[p, variables, x]]
+rhs:
+  nodes:
+    v: {cls: TemplateVar, id: "TemplateVar:$prompt.$var", attrs: {name: $var, type: $type, required: $required}}
+  edges: [[p, variables, v], [v, source, s]]
+read_set: [PromptTemplate, TemplateVar, ContextPolicy, ContextSource]
+write_set: [TemplateVar]
+inverse: snapshot

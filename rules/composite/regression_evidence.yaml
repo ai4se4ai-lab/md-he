@@ -1,0 +1,17 @@
+id: RegressionEvidence
+version: 1
+description: >
+  H0 -> H1 of the running example.  Adds a trajectory-scoped record of test IDs
+  that passed in earlier epochs and exposes newly lost IDs to the patch prompt
+  with the highest context priority, so that a long report cannot displace them.
+motivation: "The long report displaced evidence that an earlier passing test regressed."
+affected_views: [Information]
+params:
+  store: {type: str, default: PassedTests}
+steps:
+  - rule: IntroduceFailureStore
+    params: {name: $store, scope: trajectory, key: test_id, retention: 500, schema: Report, schema_version: 1, write_on: [epoch_end]}
+  - rule: AddSource
+    params: {ctx: PatchCtx, name: lost, store: $store, field: newly_lost, priority: 9}
+  - rule: BindRequiredEvidence
+    params: {prompt: PatchPrompt, var: lost, type: "List<TestId>", ctx: PatchCtx, src: lost, required: false}

@@ -1,0 +1,44 @@
+id: InsertState
+version: 1
+dimensions: [W]
+motivation: "A needed step (e.g. a regression check) is missing between two existing steps."
+params:
+  name: {type: str}
+  cap: {type: str}
+  src: {type: str}
+  event: {type: str}
+  dst: {type: str}
+  out: {type: str, default: ok}
+  visits: {type: int, default: 1}
+lhs:
+  nodes:
+    wf: {cls: Workflow}
+    a: {cls: State, where: {name: $src}}
+    b: {cls: State, where: {name: $dst}}
+    t: {cls: Transition, where: {event: $event}}
+    c: {cls: Capability, where: {name: $cap}}
+  edges: [[wf, transitions, t], [t, source, a], [t, target, b]]
+interface: [wf, a, b, c]
+nacs:
+  - nodes: {x: {cls: State, where: {name: $name}}}
+rhs:
+  nodes:
+    n: {cls: State, id: "State:$name", attrs: {name: $name, kind: task, maxVisits: $visits}}
+    t1: {cls: Transition, id: "Transition:$src.$event.$name", attrs: {event: $event}}
+    t2: {cls: Transition, id: "Transition:$name.$out.$dst", attrs: {event: $out}}
+  edges:
+    - [wf, states, n]
+    - [n, capability, c]
+    - [wf, transitions, t1]
+    - [t1, source, a]
+    - [t1, target, n]
+    - [wf, transitions, t2]
+    - [t2, source, n]
+    - [t2, target, b]
+read_set: [Workflow, State, Transition, Capability]
+write_set: [State, Transition]
+pre: "true"
+post: "State.allInstances()->exists(s | s.name = '$name')"
+inverse: snapshot
+cost: 2
+tests: [tests/unit/test_rules.py::test_insert_state_trace]

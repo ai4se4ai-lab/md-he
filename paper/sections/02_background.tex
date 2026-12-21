@@ -1,0 +1,197 @@
+\section{Background and problem formulation}\label{sec:background}
+
+This section introduces the maintenance setting, the model-driven engineering (MDE) concepts the approach builds on, and the formal definitions that separate harness evolution from harness improvement and from ordinary agent execution.
+
+\subsection{Agents, harnesses and repeated maintenance}
+A software agent combines a foundation model $M$ with a harness $H$.
+We write an agent as $A=(M,H)$.
+The model maps a prompt to text.
+The harness decides everything else: the sequence of steps, what the model sees in each prompt, which tools it may run, what it remembers between cycles, how much it may spend and when it must stop.
+In this study $M$ never changes, so any change in behaviour comes from $H$.
+A maintained agent is therefore a sequence $A_k=(M,H_k)$, and the engineering problem is to change $H_k$ systematically.
+
+SWE-CI evaluates agents on repeated maintenance \citep{chen2026sweci}.
+Each task pairs a base commit with a later reference commit of the same repository.
+The test suite of the reference commit defines the goal.
+In every epoch an architect writes a requirement, a programmer changes the code, and the benchmark runs the tests.
+The upstream scorer turns the sequence of passed-test counts into EvoScore, which rewards progress towards the reference and penalises regressions.
+
+\subsection{Model-driven engineering foundations}\label{sec:mde}
+
+\paragraph{Models, metamodels and conformance.}
+MDE treats models as the primary artefacts of development \citep{bezivin2005unification,brambilla2017mdse}.
+A \emph{metamodel} defines the concepts of a domain as classes with typed attributes and references, together with multiplicities and a containment hierarchy.
+It plays the role of a typed schema for graphs.
+A \emph{model} is a graph of objects, each typed by a class of the metamodel.
+The model \emph{conforms} to the metamodel when every object has a declared class, every reference points to an object of a compatible type, every multiplicity holds and the containment references form a tree with a single root.
+The metamodel fixes the \emph{abstract syntax} of a language.
+A \emph{concrete syntax}, graphical or textual, gives humans a way to read and write models, and a parser maps it to the abstract syntax.
+A textual concrete syntax for a narrow domain is a domain-specific language (DSL).
+
+\paragraph{The four-level architecture.}
+MDE organises these artefacts in levels \citep{kuhne2006matters}.
+Figure~\ref{fig:levels} instantiates them for agent harnesses.
+At M3, the Ecore meta-metamodel of the Eclipse Modeling Framework (EMF) \citep{steinberg2008emf} defines what a class, an attribute and a reference are.
+At M2, our harness metamodel $\mathit{MM}_H$ defines the concepts every harness is built from, such as \textsf{State}, \textsf{Capability}, \textsf{ContextPolicy} and \textsf{MemoryStore}.
+At M1, each harness version $H_0, H_1, \dots$ is a model that conforms to $\mathit{MM}_H$.
+At M0, a run of the agent produces concrete model calls, tool executions, test reports and patches.
+In this study M3 and M2 stay fixed.
+Evolution happens at M1, so every harness version is expressed in the same language and any two versions can be compared object by object.
+
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{\input{figures/src/levels}}
+\caption{The four MDE levels instantiated for agent harnesses. Dashed arrows denote conformance. Harness evolution is an endogenous model-to-model transformation $\rho_k$ at M1. Runtime adaptation changes only the execution state $\sigma$ at M0 and leaves the model unchanged.}\label{fig:levels}
+\end{figure}
+
+\paragraph{Constraints.}
+A class diagram cannot express every well-formedness rule.
+The Object Constraint Language (OCL) \citep{omg2014ocl} adds invariants that are evaluated in the context of a class, for example that the names of the states of a workflow are unique.
+Some properties, such as whether a state is reachable or whether a value is available on every path into a state, require fixed-point computations over the whole model.
+They are usually checked by dedicated graph analyses rather than by OCL.
+
+\paragraph{Model transformations.}
+A model-to-model (M2M) transformation maps a source model to a target model.
+It is \emph{endogenous} when source and target conform to the same metamodel, and \emph{in-place} when it rewrites the source model rather than building a new one \citep{mens2006taxonomy,czarnecki2006survey}.
+Harness evolution is endogenous and in-place: it turns one harness model into another.
+Graph transformation provides a formal basis for such rewrites \citep{ehrig2006fundamentals}.
+In the double-pushout (DPO) approach, a rule $r = (L \hookleftarrow K \hookrightarrow R)$ consists of a left-hand side $L$, an interface $K$ of preserved elements and a right-hand side $R$.
+Elements of $L\setminus K$ are deleted, and elements of $R\setminus K$ are created.
+A rule applies at an injective match $m: L \to H$ when deleting $m(L\setminus K)$ would leave no dangling reference.
+Negative application conditions (NACs) forbid a match when the model contains an additional pattern.
+Henshin implements this style of transformation for EMF models \citep{arendt2010henshin}.
+Because rules declare what they read and write, an engineer can review a rule once and trust each of its applications, which is harder when changes are arbitrary edits to code.
+
+\subsection{The harness as a multi-view model}\label{sec:tuple}
+We describe a harness by ten components, $H=(W,C,R,P,X,K,U,D,B,G)$.
+Table~\ref{tab:symbols} introduces each symbol once.
+The components group into four views, Behaviour, Information, Capability and Operations, abbreviated BICO.
+Each view addresses one concern: what the agent does next, what the model sees and remembers, what operations exist, and what the agent may spend and touch.
+The views share one metamodel and are connected by cross-view references, so a change that starts in one view can invalidate another.
+A four-bit mask states which views are modelled.
+Mask \texttt{1111} models all views, and mask \texttt{0000} keeps all views as conventional Python.
+A disabled view keeps its functionality and loses only its model-based checks and rewrites.
+
+Two distinctions matter for the rest of the paper.
+A \emph{state} determines when an operation runs, while a \emph{capability} determines what it does, so several states can reuse one capability.
+\emph{Memory} determines what the harness retains across epochs, while \emph{context} determines what the model sees in one call.
+Two harnesses can therefore have identical workflows and still behave differently, as the running example shows.
+
+\begin{table}[t]
+\caption{Harness components, their view, the metamodel classes that realise them and their role in the running example}\label{tab:symbols}
+\centering\scriptsize
+\resizebox{\linewidth}{!}{\begin{tabular}{lllll}
+\toprule
+Symbol & View & Role & Metamodel classes & Example in H0 \\
+\midrule
+$W$ & Behaviour & workflow states and transitions & Workflow, State, Transition & Intake $\to$ \dots $\to$ Submit \\
+$R$ & Behaviour & observable strategy of a step & Strategy & direct patch writing \\
+$D$ & Behaviour & decision tables & DecisionTable, -Input, -Rule & none in H0 \\
+$P$ & Information & prompt templates and variables & PromptTemplate, TemplateVar & PatchPrompt \\
+$X$ & Information & context policies and sources & ContextPolicy, -Source, ReportSchema, SchemaField & PatchCtx, 2500 tokens \\
+$K$ & Information & persistent memory stores & MemoryStore & none in H0 \\
+$C$ & Capability & operations with typed ports & Capability, Port & ApplyPatch \\
+$U$ & Capability & tool bindings and protocols & Tool & TestRunner, pytest-json v1 \\
+$B$ & Operations & resource budget & ResourceBudget, Allocation & 8 model calls, 3 test runs \\
+$G$ & Operations & governance, write scope and gates & Governance, Gate & tests are read-only \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Formal definitions}\label{sec:defs}
+We now make harness evolution precise.
+The definitions follow the implementation, and the symbols are reused in Sections~\ref{sec:approach} and~\ref{sec:design}.
+
+\begin{definition}[Harness model]\label{def:model}
+Let $\mathit{MM}_H$ be the harness metamodel. A harness model $H$ is a typed attributed graph with a typing morphism into $\mathit{MM}_H$. We write $H \models \mathit{MM}_H$ when $H$ conforms, that is, when typing, multiplicities and the containment tree under one \textsf{Harness} root hold.
+\end{definition}
+
+Conformance alone admits many harnesses that cannot run.
+Validity therefore also requires the OCL invariants $\mathit{Inv}$ and a set of graph analyses $\mathit{Ana}_E$.
+The analyses depend on the \emph{environment contract} $E$, which states the public report schema, the available tool adapters and the host limits.
+A harness can be valid under one contract and invalid under the next.
+
+\begin{definition}[Valid harness space]\label{def:valid}
+For an environment contract $E$, the valid harness space is
+\[
+\mathcal{H}_E = \{\, H \mid H \models \mathit{MM}_H \;\wedge\; \mathit{Inv}(H) \;\wedge\; \mathit{Ana}_E(H) \,\}.
+\]
+\end{definition}
+
+\begin{definition}[Harness transformation]\label{def:trans}
+A primitive harness transformation is a parameterised rule $r=(L \hookleftarrow K \hookrightarrow R, N, \sigma)$ with NACs $N$ and attribute assignments $\sigma$ over parameters $\theta$. Given a match $m$, $r$ is \emph{applicable} to $H$ if no NAC in $N$ extends $m$ and the dangling condition holds; its application yields $H' = r_{m,\theta}(H)$. A composite transformation $\rho = r_n \circ \dots \circ r_1$ applies its steps in order as one transaction: if any step is inapplicable, $H$ is left unchanged. Both are partial functions $\rho:\mathcal{H}_E \rightharpoonup \mathcal{G}(\mathit{MM}_H)$ into the conforming models.
+\end{definition}
+
+A composite may pass through intermediate models that violate $\mathit{Inv}$, because only the complete result is checked.
+For instance, a new state exists for one step before its incoming transition is added.
+
+\begin{definition}[Admissible and accepted change]\label{def:accept}
+A candidate $H'=\rho(H_k)$ is \emph{admissible} under $E_k$ if $H'\in\mathcal{H}_{E_k}$. An admissible candidate is \emph{accepted} if its replay utility on archived epochs exceeds that of the incumbent $H_k$, or equals it at lower replay cost. Then $H_{k+1}=H'$; otherwise $H_{k+1}=H_k$, and the deployed memory is unchanged.
+\end{definition}
+
+\begin{definition}[Harness evolution]\label{def:evolution}
+Harness evolution is a sequence
+\[
+H_0 \xrightarrow{\rho_1} H_1 \xrightarrow{\rho_2} \cdots \xrightarrow{\rho_n} H_n
+\qquad\text{with } H_k \in \mathcal{H}_{E_k} \text{ for all } k,
+\]
+in which each step is an accepted change. Each step is recorded as $\mathit{TA}_k=\langle H_k,\rho_k,\theta_k,H'_k,e_k,v_k,d_k\rangle$: the source version, the transformation and its parameters, the candidate, the motivating evidence, the check and replay results, and the decision.
+\end{definition}
+
+The record $\mathit{TA}_k$ gives every version a parent, a reason and a reviewable delta, and it supports rollback to any earlier version.
+
+\paragraph{Evolution is not improvement.}
+Admissibility is a static property, and improvement is an empirical one.
+For a task distribution $\mathcal{D}$, the fixed model $M$ and an evaluation budget, let $Q(H)=\mathbb{E}_{t\sim\mathcal{D},\omega}[q(M,H,t,\omega)]$, where $\omega$ captures sampling randomness and $q$ is the maintenance score of one trajectory.
+A step improves the harness when $\Delta Q_k = Q(H_{k+1})-Q(H_k) > 0$, is neutral when $\Delta Q_k=0$ and regresses otherwise.
+A valid transformation can produce a worse harness, and the running example contains one such case.
+Replay on archived epochs estimates $\Delta Q_k$ cheaply but with bias, and Section~\ref{sec:design} estimates it with repeated runs.
+
+\paragraph{Evolution is not runtime adaptation.}
+An agent also adapts while it runs.
+It retries a failed patch, records a passed test or selects five relevant files.
+These are changes of the execution state $\sigma$ at M0, $\langle H,\sigma\rangle \to \langle H,\sigma'\rangle$, and the harness model stays the same.
+Harness evolution changes the model at M1, for example by adding the retry transition, the memory store or the ranking policy that the runtime later follows.
+Table~\ref{tab:adapt} contrasts the two.
+The distinction prevents ordinary agent execution from being counted as harness evolution.
+
+\begin{table}[t]
+\caption{Runtime adaptation versus harness evolution}\label{tab:adapt}
+\centering\scriptsize
+\resizebox{\linewidth}{!}{\begin{tabular}{lll}
+\toprule
+Aspect & Runtime adaptation & Harness evolution \\
+\midrule
+What changes & execution state $\sigma$ & harness model $H$ \\
+Modelling level & M0 & M1 \\
+Workflow & follows an existing retry transition & adds the retry transition \\
+Memory & writes a passed test to a store & introduces the store and its schema \\
+Context & ranks the current sources & changes the ranking policy or adds a source \\
+Persists to later epochs & only through memory contents & yes, as a new version \\
+Checked statically & no & yes, before deployment \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Running example}\label{sec:running}
+We use one example throughout.
+It is a fixture, a small repository written for this study, and its results never enter benchmark tables.
+A programmer fixes a newly failing pricing test, and the patch silently breaks a test that passed before.
+The next test report lists only current failures, so the earlier pass is no longer visible.
+Retrying with the same harness repeats the mistake, because nothing in the harness retains which tests passed.
+Later the report format changes, and the field that identifies failing tests is renamed.
+A harness that reads the old field now receives nothing.
+
+The initial harness H0 is the workflow in Figure~\ref{fig:wf}(a).
+It reads its inputs, localises up to three files, reads them, writes a patch, applies it, runs the targeted tests and submits.
+Every outcome of the targeted check leads to submission.
+H0 has no memory, no visit bounds and no gate.
+Section~\ref{sec:example} evolves it into H1, H2 and H3.
+
+\subsection{Execution semantics}\label{sec:semantics}
+The runtime interprets the workflow as a state machine.
+In state $s$, the bound capability runs and produces an event $e$, such as \texttt{ok}, \texttt{fail} or \texttt{timeout}.
+The runtime selects the transition from $s$ on $e$ with the highest priority whose target has not reached its visit bound \texttt{maxVisits}.
+When no transition is enabled, the run ends in the exhaustion state declared by the budget.
+A gate of kind \texttt{require\_validation} blocks entry into its guarded state unless its validating state has run after the last repository write.
+Model outputs are treated as nondeterministic choices among the declared events, which is what makes static analysis of the workflow possible without calling the model.

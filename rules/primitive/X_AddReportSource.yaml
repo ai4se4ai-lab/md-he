@@ -1,0 +1,25 @@
+id: AddReportSource
+version: 1
+dimensions: [X]
+motivation: "A report field is not exposed to an invocation that needs it."
+params:
+  ctx: {type: str}
+  name: {type: str}
+  schema: {type: str}
+  field: {type: str}
+  priority: {type: int, default: 0}
+lhs:
+  nodes:
+    c: {cls: ContextPolicy, where: {name: $ctx}}
+    sc: {cls: ReportSchema, where: {name: $schema}}
+interface: [c, sc]
+nacs:
+  - nodes: {x: {cls: ContextSource, where: {name: $name}}}
+    edges: [[c, sources, x]]
+rhs:
+  nodes:
+    s: {cls: ContextSource, id: "ContextSource:$ctx.$name", attrs: {name: $name, kind: report, field: $field, priority: $priority}}
+  edges: [[c, sources, s], [s, schema, sc]]
+read_set: [ContextPolicy, ContextSource, ReportSchema]
+write_set: [ContextSource]
+inverse: snapshot

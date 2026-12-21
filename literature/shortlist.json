@@ -1,0 +1,547 @@
+[
+ {
+  "title": "RePAIR: Counterfactual local rollback for mixed-edit LLM agent harness optimization",
+  "doi": "10.1016/j.ipm.2026.105185",
+  "year": "2027",
+  "venue": "Information Processing and Management",
+  "authors": "Cheng Y.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105051683052",
+  "key": "cheng2027repair",
+  "oa_authors": [
+   "Yanqi Cheng",
+   "Xuefeng Du",
+   "Li Yin",
+   "Yuduo Zheng",
+   "Deguang Wang",
+   "\u8303\u6c38\u5149",
+   "Fengqi Li"
+  ]
+ },
+ {
+  "title": "Harness Engineering for AI Coding Agents: Emerging Practices and Principles",
+  "doi": "10.1109/EITCE70137.2026.11634633",
+  "year": "2026",
+  "venue": "2026 10th International Conference on Electronic Information Technology and Computer Engineering Eitce 2026",
+  "authors": "Zheng H.",
+  "query_id": "Q2_llm_swe_agents",
+  "source": "scopus",
+  "eid": "2-s2.0-105048983531",
+  "key": "zheng2026harness",
+  "oa_authors": [
+   "Hua Zheng",
+   "Cheng Wen",
+   "Muhammad Sadiq",
+   "Kuanishbay Sadatdiynov",
+   "Jawwad Ahmed Shamsi"
+  ]
+ },
+ {
+  "title": "Self-Improving AI Coding Agents Through Accumulated Behavioral Rules: A Closed-Loop Framework",
+  "doi": "10.1109/ICE/ITMC69012.2026.11814933",
+  "year": "2026",
+  "venue": "2026 IEEE International Conference on Engineering, Technology and Innovation (ICE/ITMC)",
+  "authors": "Aditya Aggarwal; Nahid Farhady Ghalaty",
+  "query_id": "Q2_llm_swe_agents",
+  "source": "ieee",
+  "eid": null,
+  "key": "aggarwal2026selfimproving",
+  "oa_authors": []
+ },
+ {
+  "title": "GENE: Generalizable Need-Driven Evolution of Coding Agents with Post-Evolution Verification",
+  "doi": "10.1109/ICCWAMTIP72078.2026.11769263",
+  "year": "2026",
+  "venue": "International Computer Conference on Wavelet Active Media Technology and Information Processing Iccwamtip",
+  "authors": "Bin Z.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105058855548",
+  "key": "bin2026gene",
+  "oa_authors": []
+ },
+ {
+  "title": "VeRO: A Harness for Agents to Optimize Agents",
+  "doi": null,
+  "year": "2026",
+  "venue": "Proceedings of Machine Learning Research",
+  "authors": "Ursekar V.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105057066410",
+  "key": "ursekar2026vero",
+  "oa_authors": [
+   "Varun Ursekar",
+   "Apaar Shanker",
+   "Veronica Chatrath",
+   "Yuan",
+   "Samuel Marc Denton"
+  ]
+ },
+ {
+  "title": "Agent Harnesses for GPU Kernel Optimization: A Taxonomy of Failure Modes and Design Implications",
+  "doi": null,
+  "year": "2026",
+  "venue": "Ceur Workshop Proceedings",
+  "authors": "Gherghescu A.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105048157927",
+  "key": "gherghescu2026agent",
+  "oa_authors": [
+   "Alexandru Gherghescu",
+   "William Martin",
+   "Rio Yokota"
+  ]
+ },
+ {
+  "title": "CoEvolve: Feedback-Driven Policy-Harness Maintenance for Industrial LLM Auditing Systems",
+  "doi": "10.4230/LIPIcs.ESEM.2026.80",
+  "year": "2026",
+  "venue": "Leibniz International Proceedings in Informatics Lipics",
+  "authors": "Peng Y.",
+  "query_id": "Q5_continuous_evolution_benchmarks",
+  "source": "scopus",
+  "eid": "2-s2.0-105055114194",
+  "key": "peng2026coevolve",
+  "oa_authors": [
+   "Yiyang Peng",
+   "Gang Lv",
+   "Yifeng Gou",
+   "Qizhao Wang",
+   "Bo Zhang",
+   "Ming Zhang",
+   "Qing Xu",
+   "Xiaosong Ding",
+   "Yu Shen",
+   "Yusang Xiong",
+   "Xinyao Xiao",
+   "Xinyu Liu"
+  ]
+ },
+ {
+  "title": "AgentBreeder: Mitigating the AI Safety Risks of Multi-Agent Scaffolds via Self-Improvement",
+  "doi": null,
+  "year": "2025",
+  "venue": "Advances in Neural Information Processing Systems",
+  "authors": "Rosser J.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105048587324",
+  "key": "rosser2025agentbreeder",
+  "oa_authors": [
+   "J Rosser",
+   "Jakob Foerster"
+  ]
+ },
+ {
+  "title": "EvoAgentX: An Automated Framework for Evolving Agentic Workflows",
+  "doi": "10.18653/v1/2025.emnlp-demos.47",
+  "year": "2025",
+  "venue": "Emnlp 2025 2025 Conference on Empirical Methods in Natural Language Processing Proceedings of the System Demonstrations",
+  "authors": "Wang Y.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105039516191",
+  "key": "wang2025evoagentx",
+  "oa_authors": [
+   "Yingxu Wang",
+   "Siwei Liu",
+   "Jinyuan Fang",
+   "Zaiqiao Meng"
+  ]
+ },
+ {
+  "title": "AgentEvo: cost-aware agentic workflow generation via adaptive multi-stage evolution",
+  "doi": "10.1007/s40747-026-02325-0",
+  "year": "2026",
+  "venue": "Complex and Intelligent Systems",
+  "authors": "Xiao B.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105045110303",
+  "key": "xiao2026agentevo",
+  "oa_authors": [
+   "Bo Xiao",
+   "Haiyang Liu",
+   "Yitong Wang",
+   "Yanning Hou",
+   "Ke Xu",
+   "Xingyi Zhang"
+  ]
+ },
+ {
+  "title": "EvoMAS: Heuristics in the Loop\u2014Evolving Smarter Agentic Workflows",
+  "doi": null,
+  "year": "2026",
+  "venue": "Proceedings of Machine Learning Research",
+  "authors": "Wei Y.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105057177055",
+  "key": "wei2026evomas",
+  "oa_authors": [
+   "Yangbo Wei",
+   "Zhen Huang",
+   "Ronghao Xu",
+   "Hong Wang",
+   "Wei W. Xing"
+  ]
+ },
+ {
+  "title": "FUSIONFLOW: Enabling Deep Structural Exploration for Automated Agentic Workflow Generation",
+  "doi": "10.18653/v1/2026.acl-long.1278",
+  "year": "2026",
+  "venue": "Proceedings of the Annual Meeting of the Association for Computational Linguistics",
+  "authors": "Wang X.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105053673817",
+  "key": "wang2026fusionflow",
+  "oa_authors": [
+   "Xiang Wang",
+   "Zongtao Yang",
+   "Zhuojian Hong",
+   "Shuhao Zhang",
+   "Wei Wei"
+  ]
+ },
+ {
+  "title": "EvoRL: Evolution of Agentic Workflows Using Reinforcement Learning",
+  "doi": "10.1109/BigData66926.2025.11401641",
+  "year": "2025",
+  "venue": "Proceedings of the IEEE International Conference on Big Data Bigdata",
+  "authors": "Attota D.C.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105037821728",
+  "key": "attota2025evorl",
+  "oa_authors": [
+   "Dinesh Chowdary Attota",
+   "Ying Xie"
+  ]
+ },
+ {
+  "title": "Toward Automated Search for Verifier-Spending Agentic Workflows: A Vision, Preliminary Evidence, and the Obstacles in the Way",
+  "doi": "10.1145/3843282.3844443",
+  "year": "2026",
+  "venue": "Agenticdev 2026 Proceedings of the 1st International Workshop on Agentic AI for Next Generation Software Development Co Located with Ase 2026",
+  "authors": "Spiridonov A.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105055026727",
+  "key": "spiridonov2026toward",
+  "oa_authors": [
+   "Andrey Spiridonov"
+  ]
+ },
+ {
+  "title": "DCAS: Decoupling CLI Agent Scaffolding to Internalize Planning across Scaffolds",
+  "doi": "10.1145/3832783.3834485",
+  "year": "2026",
+  "venue": "Proceedings 2026 Proceedings of the 41st IEEE ACM International Conference on Automated Software Engineering Ase 2026",
+  "authors": "Thangarajah K.",
+  "query_id": "Q2_llm_swe_agents",
+  "source": "scopus",
+  "eid": "2-s2.0-105055060776",
+  "key": "thangarajah2026dcas",
+  "oa_authors": [
+   "Kishanthan Thangarajah",
+   "Boyuan Chen",
+   "Ahmed E. Hassan"
+  ]
+ },
+ {
+  "title": "Schema-Conditioned Next-Tool Prediction for Coding Agents under Interface Drift",
+  "doi": "10.1145/3843282.3844430",
+  "year": "2026",
+  "venue": "Agenticdev 2026 Proceedings of the 1st International Workshop on Agentic AI for Next Generation Software Development Co Located with Ase 2026",
+  "authors": "Nyberg S.",
+  "query_id": "Q2_llm_swe_agents",
+  "source": "scopus",
+  "eid": "2-s2.0-105054994148",
+  "key": "nyberg2026schemaconditioned",
+  "oa_authors": [
+   "Selma Nyberg",
+   "Isak Karlsson"
+  ]
+ },
+ {
+  "title": "Debugging the Debuggers: Failure-Anchored Structured Recovery for Software Engineering Agents",
+  "doi": "10.1145/3832783.3834492",
+  "year": "2026",
+  "venue": "Proceedings 2026 Proceedings of the 41st IEEE ACM International Conference on Automated Software Engineering Ase 2026",
+  "authors": "Zhao C.",
+  "query_id": "Q2_llm_swe_agents",
+  "source": "scopus",
+  "eid": "2-s2.0-105055113368",
+  "key": "zhao2026debugging",
+  "oa_authors": [
+   "Chenyu Zhao",
+   "Shenglin Zhang",
+   "Yihang Lin",
+   "Wenwei Gu",
+   "Zhimin Chen",
+   "Yongqian Sun",
+   "Dan Pei",
+   "Chetan Bansal",
+   "Saravan Rajmohan",
+   "Minghua Ma"
+  ]
+ },
+ {
+  "title": "Wink: Recovering from Misbehaviors in Coding Agents",
+  "doi": "10.1145/3805760.3814911",
+  "year": "2026",
+  "venue": "Aiware 2026 Proceedings of the 3rd ACM International Conference on AI Powered Software Co Located with Fse 2026",
+  "authors": "Nanda R.",
+  "query_id": "Q2_llm_swe_agents",
+  "source": "scopus",
+  "eid": "2-s2.0-105044599959",
+  "key": "nanda2026wink",
+  "oa_authors": [
+   "Rahul Nanda",
+   "Chandra Maddila",
+   "Smriti Jha",
+   "Euna Mehnaz Khan",
+   "Matteo Paltenghi",
+   "Satish Chandra"
+  ]
+ },
+ {
+  "title": "Structurally Aligned Subtask-Level Memory for Software Engineering Agents",
+  "doi": null,
+  "year": "2026",
+  "venue": "Proceedings of Machine Learning Research",
+  "authors": "Shen K.",
+  "query_id": "Q2_llm_swe_agents",
+  "source": "scopus",
+  "eid": "2-s2.0-105057088385",
+  "key": "shen2026structurally",
+  "oa_authors": [
+   "Shen Kangning",
+   "Jingyuan Zhang",
+   "Chenxi Sun",
+   "Wencong Zeng",
+   "Yang Yue"
+  ]
+ },
+ {
+  "title": "Escaping Whack-a-Mole: Optimizing Documentation as Repo-Specific Playbooks for Coding Agents",
+  "doi": null,
+  "year": "2026",
+  "venue": "Proceedings of Machine Learning Research",
+  "authors": "Cheng Y.",
+  "query_id": "Q2_llm_swe_agents",
+  "source": "scopus",
+  "eid": "2-s2.0-105056488010",
+  "key": "cheng2026escaping",
+  "oa_authors": [
+   "Yutong Cheng",
+   "Haifeng Chen",
+   "Wenchao Yu",
+   "Xujiang Zhao",
+   "Peng Gao",
+   "Wei Cheng"
+  ]
+ },
+ {
+  "title": "Automatically Learning Skills for Coding Agents",
+  "doi": "10.1145/3786335.3813196",
+  "year": "2026",
+  "venue": "Proceedings of the ACM Conference on AI and Agentic Systems Cais 2026",
+  "authors": "Tan S.",
+  "query_id": "Q2_llm_swe_agents",
+  "source": "scopus",
+  "eid": "2-s2.0-105046347906",
+  "key": "tan2026automatically",
+  "oa_authors": [
+   "Shangyin Tan",
+   "Lakshya A Agrawal",
+   "Rohit Sandadi",
+   "Dan Klein",
+   "Koushik Sen",
+   "Alexandros G. Dimakis",
+   "Matei Zaharia"
+  ]
+ },
+ {
+  "title": "Context Inflation: The Hidden Cost of AI Coding Agents in Real-World Repositories",
+  "doi": "10.1145/3794786.3830732",
+  "year": "2026",
+  "venue": "Goodit 2026 Proceedings of the 2026 International Conference on Information Technology for Social Good",
+  "authors": "Turchi T.",
+  "query_id": "Q2_llm_swe_agents",
+  "source": "scopus",
+  "eid": "2-s2.0-105055495036",
+  "key": "turchi2026context",
+  "oa_authors": [
+   "Tommaso Turchi",
+   "Lorenzo Palazzo"
+  ]
+ },
+ {
+  "title": "More with Less: An Empirical Study of Turn-Control Strategies for Efficient Coding Agents",
+  "doi": "10.1145/3744916.3773250",
+  "year": "2026",
+  "venue": "Proceedings 2026 IEEE ACM 48th International Conference on Software Engineering ICSE 2026",
+  "authors": "Gao P.",
+  "query_id": "Q2_llm_swe_agents",
+  "source": "scopus",
+  "eid": "2-s2.0-105051892514",
+  "key": "gao2026more",
+  "oa_authors": [
+   "Pengfei Gao",
+   "Chao-Chung Peng"
+  ]
+ },
+ {
+  "title": "Towards Model-Driven Generation of Domain-Specific Modelling Agents for Local Language Models",
+  "doi": "10.1145/3843282.3844429",
+  "year": "2026",
+  "venue": "Agenticdev 2026 Proceedings of the 1st International Workshop on Agentic AI for Next Generation Software Development Co Located with Ase 2026",
+  "authors": "Garcia-Dominguez A.",
+  "query_id": "Q3_mde_llm",
+  "source": "scopus",
+  "eid": "2-s2.0-105054999190",
+  "key": "garciadominguez2026towards",
+  "oa_authors": [
+   "Antonio Garc\u00eda\u2010Dom\u00ednguez",
+   "Ionut Predoaia",
+   "Tuong Manh Vu",
+   "Konstantinos Barmpis",
+   "Dimitrios S. Kolovos"
+  ]
+ },
+ {
+  "title": "Toward Generative AI-Assisted Model Transformation in Model-Driven Engineering",
+  "doi": "10.1145/3837062.3839543",
+  "year": "2026",
+  "venue": "Proceedings 2026 ACM IEEE 29th International Conference on Model Driven Engineering Languages and Systems Companion Models C 2026",
+  "authors": "Dao D.",
+  "query_id": "Q3_mde_llm",
+  "source": "scopus",
+  "eid": "2-s2.0-105055279799",
+  "key": "dao2026toward",
+  "oa_authors": [
+   "Duy Dao"
+  ]
+ },
+ {
+  "title": "From Natural Language to Formal Specifications: A Metamodel-Driven LLM Pipeline",
+  "doi": "10.1145/3837062.3838893",
+  "year": "2026",
+  "venue": "Proceedings 2026 ACM IEEE 29th International Conference on Model Driven Engineering Languages and Systems Companion Models C 2026",
+  "authors": "Ismail S.",
+  "query_id": "Q3_mde_llm",
+  "source": "scopus",
+  "eid": "2-s2.0-105055236475",
+  "key": "ismail2026from",
+  "oa_authors": [
+   "Sally Ismail",
+   "Patrick Tessier"
+  ]
+ },
+ {
+  "title": "Rule-based modeling and static analysis of self-adaptive systems by graph transformation",
+  "doi": "10.1007/978-3-319-15545-6_33",
+  "year": "2015",
+  "venue": "Lecture Notes in Computer Science Including Subseries Lecture Notes in Artificial Intelligence and Lecture Notes in Bioinformatics",
+  "authors": "Bucchiarone A.",
+  "query_id": "Q4_graph_transformation_verification",
+  "source": "scopus",
+  "eid": "2-s2.0-84924368146",
+  "key": "bucchiarone2015rulebased",
+  "oa_authors": [
+   "Antonio Bucchiarone",
+   "Hartmut Ehrig",
+   "Claudia Ermel",
+   "Patrizio Pelliccione",
+   "Olga Runge"
+  ]
+ },
+ {
+  "title": "Large Language Models for Self-Adaptive Systems: Feedback-Loop Integration and Agentic Adaptation",
+  "doi": "10.1109/ACSOS69738.2026.00027",
+  "year": "2026",
+  "venue": "Proceedings 2026 IEEE International Conference on Autonomic Computing and Self Organizing Systems Acsos 2026",
+  "authors": "Kara K.",
+  "query_id": "Q7_models_at_runtime",
+  "source": "scopus",
+  "eid": "2-s2.0-105058292558",
+  "key": "kara2026large",
+  "oa_authors": [
+   "Kerem Kara",
+   "B\u00e1lint M\u00e1t\u00e9",
+   "Vincenzo Scotti",
+   "Diego P\u00e9rez-Palac\u00edn",
+   "Raffaela Mirandola"
+  ]
+ },
+ {
+  "title": "SEBGen: A Self-Evolving Benchmark Generation Framework for Software Engineering Agents",
+  "doi": "10.3390/electronics15204663",
+  "year": "2026",
+  "venue": "Electronics Switzerland",
+  "authors": "Huang J.",
+  "query_id": "Q2_llm_swe_agents",
+  "source": "scopus",
+  "eid": "2-s2.0-105054426070",
+  "key": "huang2026sebgen",
+  "oa_authors": [
+   "Jingjing Huang",
+   "Zhaowen Feng",
+   "Daode Xiong",
+   "Changwei Ren",
+   "Yunxiao Geng"
+  ]
+ },
+ {
+  "title": "TurnCost: Turns, Not Observations: Cache-Aware Loop Engineering for Coding Agents",
+  "doi": "10.1145/3843779.3844635",
+  "year": "2026",
+  "venue": "Povc 2026 Proceedings of the 1st International Workshop on Promptops and Vibe Coding Co Located with Ase 2026",
+  "authors": "Kumar P.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105055371435",
+  "key": "kumar2026turncost",
+  "oa_authors": [
+   "Pramod Kumar",
+   "Raj Kumar Pandey"
+  ]
+ },
+ {
+  "title": "DocSync: Agentic Documentation Maintenance via Critic-Guided Reflexion",
+  "doi": "10.1109/ICAISET66439.2026.11541905",
+  "year": "2026",
+  "venue": "2026 International Conference on Artificial Intelligence Systems and Emerging Technologies Icaiset 2026",
+  "authors": "Badrinarayan S.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105042146649",
+  "key": "badrinarayan2026docsync",
+  "oa_authors": [
+   "Sidhesh Badrinarayan",
+   "Adithya Parthasarathy"
+  ]
+ },
+ {
+  "title": "BDD-Bench: A Behavior-Driven Benchmark for Coding Agents across the Application Lifecycle",
+  "doi": "10.1145/3843282.3844426",
+  "year": "2026",
+  "venue": "Agenticdev 2026 Proceedings of the 1st International Workshop on Agentic AI for Next Generation Software Development Co Located with Ase 2026",
+  "authors": "Jureczka M.",
+  "query_id": "Q1_harness_evolution",
+  "source": "scopus",
+  "eid": "2-s2.0-105055056900",
+  "key": "jureczka2026bddbench",
+  "oa_authors": [
+   "Micha\u0142 Jureczka",
+   "Anna Paleczek",
+   "Aiden Campbell",
+   "Karol Przystalski"
+  ]
+ }
+]

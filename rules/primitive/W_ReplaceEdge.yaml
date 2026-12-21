@@ -1,0 +1,25 @@
+id: ReplaceEdge
+version: 1
+dimensions: [W]
+motivation: "An outcome is routed to the wrong successor."
+params:
+  src: {type: str}
+  event: {type: str}
+  old: {type: str}
+  new: {type: str}
+lhs:
+  nodes:
+    wf: {cls: Workflow}
+    a: {cls: State, where: {name: $src}}
+    o: {cls: State, where: {name: $old}}
+    n: {cls: State, where: {name: $new}}
+    t: {cls: Transition, where: {event: $event}}
+  edges: [[wf, transitions, t], [t, source, a], [t, target, o]]
+interface: [wf, a, o, n]
+rhs:
+  nodes:
+    t2: {cls: Transition, id: "Transition:$src.$event.$new", attrs: {event: $event}}
+  edges: [[wf, transitions, t2], [t2, source, a], [t2, target, n]]
+read_set: [Workflow, State, Transition]
+write_set: [Transition]
+inverse: "ReplaceEdge(src=$src, event=$event, old=$new, new=$old)"

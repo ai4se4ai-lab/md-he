@@ -1,0 +1,20 @@
+id: ContextCompressionWithEvidence
+version: 1
+description: >
+  Under context pressure (S2), keep decisive evidence (failing IDs, lost IDs,
+  code) and let nondecisive logs absorb truncation: reserve tokens and lower the
+  priority of raw logs.
+motivation: "Expanded logs displace decisive evidence within the token limit."
+affected_views: [Information]
+params:
+  ctx: {type: str, default: PatchCtx}
+  reserve: {type: int, default: 600}
+steps:
+  - rule: SetSourcePriority
+    params: {ctx: $ctx, src: logs, priority: -5}
+  - rule: SetSourcePriority
+    params: {ctx: $ctx, src: latest, priority: 8}
+  - rule: ReserveContext
+    params: {ctx: $ctx, tokens: $reserve}
+  - rule: ChangeRanking
+    params: {ctx: $ctx, ranking: priority}

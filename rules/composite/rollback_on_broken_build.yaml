@@ -1,0 +1,25 @@
+id: RollbackOnBrokenBuild
+version: 1
+description: >
+  Observed with qwen3-coder:30b on pycparser: a patch broke test collection, the
+  test step reported an error, and the workflow submitted the broken repository
+  (passed count fell from 88 to 0).  The composite routes a test error after
+  patching to a recovery state that restores the last validated snapshot.
+motivation: "A test run after patching ended in error and the broken repository was submitted."
+affected_views: [Behaviour, Capability]
+steps:
+  - rule: AddBuiltinCapability
+    optional: true
+    params: {name: RestoreValidated, op: restore_validated, effects: [restore_repo], out_name: restored, out_type: Verdict}
+  - rule: AddState
+    optional: true
+    params: {name: Recover, cap: RestoreValidated}
+  - rule: AddTransition
+    optional: true
+    params: {src: Recover, event: ok, dst: Failed}
+  - rule: ReplaceEdge
+    optional: true
+    params: {src: RegressionCheck, event: error, old: TargetedCheck, new: Recover}
+  - rule: ReplaceEdge
+    optional: true
+    params: {src: TargetedCheck, event: error, old: Submit, new: Recover}
