@@ -192,6 +192,16 @@ SPEC = {
                              "TargetedCheck -error-> Recover and, if the state exists, RegressionCheck -error-> Recover.",
 }
 SPEC_ON = True
+# Follow-up (D23): the explicit RegressionAwareValidation request states the obligations that the v4 request left
+# to the editor (every arm failed them): failure outcomes of the test tool, the retry fallback, the reserved
+# validation budget.  Off by default, so earlier runs reproduce; recorded in design.json.
+RAV_EXPLICIT = False
+RAV_EXPLICIT_TEXT = ("Also route RegressionCheck -timeout-> TargetedCheck and RegressionCheck -error-> TargetedCheck, "
+                     "and route every further failure outcome the current test tool declares (for example "
+                     "collection_error and infra_error of runner v2) from RegressionCheck to TargetedCheck; the retry "
+                     "RegressionCheck -fail-> ReadContext has priority 1 and at most 3 visits, with a fallback "
+                     "RegressionCheck -fail-> TargetedCheck at priority 0; set the visits of ApplyPatch and WritePatch "
+                     "to 3; reserve 2 test runs for the validation phase.")
 
 # v4 (D18): every arm gets a one-page reference of its own notation and a consistency sentence.
 REF_ON = True
@@ -204,6 +214,8 @@ def _intent_text(iid: str, contract: str) -> str:
     c = CONTRACTS[contract]
     env = f"\nEnvironment now: {c.docs}" if c.docs else ""
     spec = f"\nInterface names to use: {SPEC[iid]}" if SPEC_ON and SPEC.get(iid) else ""
+    if RAV_EXPLICIT and iid == "RegressionAwareValidation":
+        spec += f"\n{RAV_EXPLICIT_TEXT}"
     cons = f"\n{CONSISTENCY}" if REF_ON else ""
     return f"Change request {iid}: {INTENTS[iid]['summary']}{spec}{env}{cons}"
 
@@ -500,7 +512,7 @@ def run_seqedit(out: Path, provider, seeds=(0, 1), arms=ARMS, temperature: float
     (out / "design.json").write_text(json.dumps({"chains": {c: CHAINS[c] for c in chains}, "arms": list(arms),
                                                  "seeds": list(seeds), "temperature": temperature, "editor": editor,
                                                  "ref_on": REF_ON, "spec_on": SPEC_ON,
-                                                 "lenient_views": LENIENT_VIEWS}, indent=2))
+                                                 "lenient_views": LENIENT_VIEWS, "rav_explicit": RAV_EXPLICIT}, indent=2))
     for chain_id in chains:
         chain = CHAINS[chain_id]
         oracle = oracle_chain(chain, lib)

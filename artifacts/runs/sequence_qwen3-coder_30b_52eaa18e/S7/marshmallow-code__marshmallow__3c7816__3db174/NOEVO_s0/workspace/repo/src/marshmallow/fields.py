@@ -193,6 +193,12 @@ class Field(FieldABC):
         messages.update(error_messages or {})
         self.error_messages = messages
 
+        def _validate_value(self, value):
+            """Validate a value against all validators."""
+            for validator in self.validators:
+                if not validator(value):
+                    self.fail("validator_failed")
+
     def __repr__(self):
         return (
             "<fields.{ClassName}(default={self.default!r}, "

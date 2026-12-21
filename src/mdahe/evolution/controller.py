@@ -45,6 +45,7 @@ class ArmConfig:
     evolve: bool = True
     typed: bool = False      # TYPED arm: direct typed ops instead of rules
     adaptive: bool = False   # runtime adaptation via public docs (FIXED)
+    checked: bool = True     # False: the full verifier is never consulted (FREE)
     note: str = ""
 
     def to_json(self):
@@ -79,6 +80,8 @@ def arm_from_id(arm: str) -> ArmConfig:
         return ArmConfig("NOEVO", "1111", evolve=False, note="H0 without evolution")
     if arm == "TYPED":
         return ArmConfig("TYPED", "1111", evolve=True, typed=True)
+    if arm == "FREE":
+        return ArmConfig("FREE", "1111", evolve=True, checked=False, note="free-text LLM edits, conventional checks")
     if len(arm) == 4 and set(arm) <= {"0", "1"}:
         return ArmConfig(arm, arm, evolve=True)
     raise ValueError(arm)
@@ -324,7 +327,7 @@ class Trajectory:
             out["conventional"].append(f"build: {e}")
             self.costs["evolution"]["rejected_conventional"] += 1
             return False, out
-        if self.arm.mask != "0000" or self.arm.typed:
+        if self.arm.checked and (self.arm.mask != "0000" or self.arm.typed):
             rep = Verifier(contract, self.host).verify(m, "1111" if self.arm.typed else self.arm.mask)
             out["static"] = {"verdict": rep.verdict, "errors": [d.to_json() for d in rep.errors()][:10],
                              "not_applicable": rep.not_applicable, "seconds": rep.seconds,
@@ -392,6 +395,8 @@ class Trajectory:
     def _boundary(self, epoch: int, contract: EnvContract):
         self.costs["evolution"]["opportunities"] += 1
         evid = self.evidence(contract)
+        if self.editor is not None and hasattr(self.editor, "contract_name"):
+            self.editor.contract_name = contract.name
         intents = self.proposer.propose(evid, self.artifact.build(), self.schedule.proposals_per_boundary,
                                         boundary=epoch)
         self.log.emit("boundary", epoch=epoch, evidence=evid, intents=[i["id"] for i in intents])
@@ -401,7 +406,7 @@ class Trajectory:
         best, best_u, best_cost, best_info = None, inc["utility"] if inc["utility"] is not None else -1, \
             inc["cost"]["llm_calls"] + inc["cost"]["test_runs"], None
         self.log.emit("replay", epoch=epoch, candidate="incumbent", result=inc)
-        if self.arm.mask != "0000" or self.arm.typed:
+        if self.arm.checked and (self.arm.mask != "0000" or self.arm.typed):
             # checked arms can detect that the incumbent itself violates mandatory checks under the
             # current public contract; such an incumbent is ineligible when a valid candidate exists
             rep = Verifier(contract, self.host).verify(self.artifact.build(), "1111" if self.arm.typed else self.arm.mask)

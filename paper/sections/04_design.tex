@@ -25,12 +25,14 @@ Further adaptations are a deterministic architect, restoration of the protected 
 
 \subsection{Arms and conditions}
 NOEVO runs H0 without evolution.
-FIXED applies three composites to H0 once and keeps the result, with runtime adaptation to documented aliases.
+FIXED applies eight composites to H0 once (regression evidence and validation, patch-apply recovery, localisation and patch context expansion, recovery on exhaustion, rollback on a broken build and test exposure) and keeps the result, with runtime adaptation to documented aliases.
 Arm 0000 evolves a conventional Python harness with shape checks and replay.
 TYPED evolves the modelled harness with direct typed graph operations and the full verifier.
 Arm 1111 evolves the modelled harness through the rule library and the full verifier.
 The sixteen BICO masks vary which views are modelled.
 Condition S0 keeps the environment stable, and S5 changes the report schema and the test tool halfway through the horizon.
+The explanatory condition S7 stages the two changes over a horizon of 12 epochs: the report schema changes at epoch 5 and the test tool at epoch 9.
+The proposer names at most one primary intent per boundary; from the second S7 run on (deviation D21), an intent triggered by a documented environment change takes that slot before every other intent, because in the first run a recurring rollback intent displaced the triggered migrations at every boundary.
 
 \subsection{Sequential editing study (E2-seq)}
 A harness is changed repeatedly, and each change starts from the result of the previous one.

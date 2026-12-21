@@ -7,7 +7,7 @@ Status: DRAFT, not frozen.  `mdahe freeze` writes a hashed copy of this file and
 ## Object of study
 One evolving programmer harness H = (W, C, R, P, X, K, U, D, B, G) for SWE-CI
 maintenance; fixed foundation model, fixed architect (D3), frozen proposer
-(`rule-based-v1`), immutable host policy.  No creator evolution, no training.
+(`rule-based-v1`; `rule-based-v2` from 2026-12-21, D21), immutable host policy.  No creator evolution, no training.
 
 ## Arms
 | Arm | Representation | Evolves | Checker | Notes |
@@ -18,7 +18,7 @@ maintenance; fixed foundation model, fixed architect (D3), frozen proposer
 | TYPED | 1111 | yes | full verifier | intents realised as direct typed graph operations (no rule library) |
 | 1111 | all views DSL/metamodel | yes | full verifier | intents realised by DPO rule application |
 | 16 masks | per-view mix | yes | checks applicable to modelled views | RQ4 |
-| FREE | free-text harness edits by an LLM editor | yes | conventional | BLOCKED pending editor implementation |
+| FREE | free-text harness edits by an LLM editor (`evolution/free_editor.py`, the E2-seq DSL-U prompt with parser-feedback repairs) | yes | conventional | implemented 2026-12-21 (D22); in the pilot |
 | NATIVE | upstream CLI agent | — | — | BLOCKED (D5) |
 
 ## Conditions

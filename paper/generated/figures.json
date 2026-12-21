@@ -1,0 +1,1198 @@
+{
+ "seqv4_steps": {
+  "qwen3.8:27b": {
+   "PY": {
+    "valid_share_by_step": [
+     1.0,
+     0.6,
+     0.6,
+     0.6,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cum_cv_by_step": [
+     1.0,
+     1.6,
+     2.2,
+     2.8,
+     2.8,
+     2.8,
+     2.8
+    ],
+    "valid_met_by_step": [
+     1.0,
+     1.2,
+     1.8,
+     2.4,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trajectories": 15
+   },
+   "DSL-U": {
+    "valid_share_by_step": [
+     1.0,
+     0.4,
+     0.4,
+     0.4,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cum_cv_by_step": [
+     1.0,
+     1.4,
+     1.8,
+     2.2,
+     2.2,
+     2.2,
+     2.2
+    ],
+    "valid_met_by_step": [
+     1.0,
+     0.8,
+     1.2,
+     1.6,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trajectories": 15
+   },
+   "DSL-C": {
+    "valid_share_by_step": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cum_cv_by_step": [
+     1.0,
+     1.467,
+     2.467,
+     3.467,
+     3.733,
+     4.733,
+     5.733
+    ],
+    "valid_met_by_step": [
+     1.0,
+     1.467,
+     2.467,
+     3.467,
+     3.733,
+     4.733,
+     5.733
+    ],
+    "trajectories": 15
+   },
+   "TYPED": {
+    "valid_share_by_step": [
+     1.0,
+     1.0,
+     0.733,
+     0.733,
+     0.733,
+     0.733,
+     0.733
+    ],
+    "cum_cv_by_step": [
+     1.0,
+     1.667,
+     2.4,
+     3.133,
+     3.4,
+     4.133,
+     4.867
+    ],
+    "valid_met_by_step": [
+     1.0,
+     1.667,
+     1.933,
+     2.667,
+     2.933,
+     3.667,
+     4.4
+    ],
+    "trajectories": 15
+   },
+   "RULES": {
+    "valid_share_by_step": [
+     1.0,
+     1.0,
+     0.867,
+     0.867,
+     0.867,
+     0.867,
+     0.867
+    ],
+    "cum_cv_by_step": [
+     0.867,
+     1.467,
+     2.333,
+     3.2,
+     3.4,
+     4.2,
+     5.0
+    ],
+    "valid_met_by_step": [
+     0.867,
+     1.467,
+     2.2,
+     3.067,
+     3.267,
+     4.067,
+     4.867
+    ],
+    "trajectories": 15
+   }
+  },
+  "qwen3-coder:30b (strict)": {
+   "PY": {
+    "valid_share_by_step": [
+     0.667,
+     0.333,
+     0.333,
+     0.333,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cum_cv_by_step": [
+     0.667,
+     1.0,
+     1.333,
+     1.667,
+     1.667,
+     1.667,
+     1.667
+    ],
+    "valid_met_by_step": [
+     0.667,
+     0.667,
+     1.0,
+     1.333,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trajectories": 15
+   },
+   "DSL-U": {
+    "valid_share_by_step": [
+     0.867,
+     0.6,
+     0.133,
+     0.067,
+     0.067,
+     0.067,
+     0.067
+    ],
+    "cum_cv_by_step": [
+     0.4,
+     0.667,
+     0.8,
+     0.867,
+     0.867,
+     0.867,
+     0.933
+    ],
+    "valid_met_by_step": [
+     0.4,
+     0.533,
+     0.4,
+     0.267,
+     0.267,
+     0.267,
+     0.333
+    ],
+    "trajectories": 15
+   },
+   "DSL-C": {
+    "valid_share_by_step": [
+     1.0,
+     1.0,
+     0.133,
+     0.067,
+     0.067,
+     0.067,
+     0.067
+    ],
+    "cum_cv_by_step": [
+     0.4,
+     0.8,
+     0.933,
+     1.0,
+     1.0,
+     1.0,
+     1.067
+    ],
+    "valid_met_by_step": [
+     0.4,
+     0.8,
+     0.4,
+     0.267,
+     0.267,
+     0.267,
+     0.333
+    ],
+    "trajectories": 15
+   },
+   "TYPED": {
+    "valid_share_by_step": [
+     1.0,
+     1.0,
+     0.2,
+     0.267,
+     0.267,
+     0.267,
+     0.267
+    ],
+    "cum_cv_by_step": [
+     0.667,
+     1.333,
+     1.4,
+     1.667,
+     1.667,
+     1.933,
+     2.067
+    ],
+    "valid_met_by_step": [
+     0.667,
+     1.333,
+     0.4,
+     0.733,
+     0.733,
+     1.0,
+     1.133
+    ],
+    "trajectories": 15
+   },
+   "RULES": {
+    "valid_share_by_step": [
+     1.0,
+     1.0,
+     0.4,
+     0.067,
+     0.067,
+     0.0,
+     0.0
+    ],
+    "cum_cv_by_step": [
+     0.467,
+     0.6,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "valid_met_by_step": [
+     0.467,
+     0.6,
+     0.733,
+     0.067,
+     0.067,
+     0.0,
+     0.0
+    ],
+    "trajectories": 15
+   }
+  },
+  "qwen3-coder:30b (lenient)": {
+   "PY": {
+    "valid_share_by_step": [
+     0.667,
+     0.333,
+     0.333,
+     0.333,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "cum_cv_by_step": [
+     0.667,
+     1.0,
+     1.333,
+     1.667,
+     1.667,
+     1.667,
+     1.667
+    ],
+    "valid_met_by_step": [
+     0.667,
+     0.667,
+     1.0,
+     1.333,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "trajectories": 15
+   },
+   "DSL-U": {
+    "valid_share_by_step": [
+     0.667,
+     0.267,
+     0.267,
+     0.133,
+     0.067,
+     0.067,
+     0.0
+    ],
+    "cum_cv_by_step": [
+     0.667,
+     0.933,
+     1.2,
+     1.333,
+     1.333,
+     1.4,
+     1.4
+    ],
+    "valid_met_by_step": [
+     0.667,
+     0.533,
+     0.8,
+     0.533,
+     0.267,
+     0.333,
+     0.0
+    ],
+    "trajectories": 15
+   },
+   "DSL-C": {
+    "valid_share_by_step": [
+     1.0,
+     1.0,
+     0.8,
+     0.8,
+     0.8,
+     0.8,
+     0.8
+    ],
+    "cum_cv_by_step": [
+     0.733,
+     1.4,
+     2.2,
+     3.0,
+     3.067,
+     3.867,
+     4.267
+    ],
+    "valid_met_by_step": [
+     0.733,
+     1.4,
+     2.0,
+     2.8,
+     2.867,
+     3.667,
+     4.067
+    ],
+    "trajectories": 15
+   },
+   "TYPED": {
+    "valid_share_by_step": [
+     1.0,
+     1.0,
+     0.2,
+     0.267,
+     0.267,
+     0.267,
+     0.267
+    ],
+    "cum_cv_by_step": [
+     0.667,
+     1.333,
+     1.4,
+     1.667,
+     1.667,
+     1.933,
+     2.067
+    ],
+    "valid_met_by_step": [
+     0.667,
+     1.333,
+     0.4,
+     0.733,
+     0.733,
+     1.0,
+     1.133
+    ],
+    "trajectories": 15
+   },
+   "RULES": {
+    "valid_share_by_step": [
+     1.0,
+     1.0,
+     0.4,
+     0.067,
+     0.067,
+     0.0,
+     0.0
+    ],
+    "cum_cv_by_step": [
+     0.467,
+     0.6,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "valid_met_by_step": [
+     0.467,
+     0.6,
+     0.733,
+     0.067,
+     0.067,
+     0.0,
+     0.0
+    ],
+    "trajectories": 15
+   }
+  }
+ },
+ "seqv4_violins": {
+  "qwen3.8:27b": {
+   "PY": {
+    "cv": {
+     "median": 4.0,
+     "mean": 2.8
+    },
+    "faulty": {
+     "median": 3.0,
+     "mean": 4.2
+    },
+    "fvi": {
+     "median": 0.0,
+     "mean": 0.0
+    },
+    "tokens": {
+     "median": 48.038,
+     "mean": 49.348
+    }
+   },
+   "DSL-U": {
+    "cv": {
+     "median": 1.0,
+     "mean": 2.2
+    },
+    "faulty": {
+     "median": 6.0,
+     "mean": 4.8
+    },
+    "fvi": {
+     "median": 0.0,
+     "mean": 0.0
+    },
+    "tokens": {
+     "median": 21.957,
+     "mean": 23.036
+    }
+   },
+   "DSL-C": {
+    "cv": {
+     "median": 6.0,
+     "mean": 5.733
+    },
+    "faulty": {
+     "median": 0.0,
+     "mean": 0.0
+    },
+    "fvi": {
+     "median": 6.0,
+     "mean": 5.733
+    },
+    "tokens": {
+     "median": 31.259,
+     "mean": 32.986
+    }
+   },
+   "TYPED": {
+    "cv": {
+     "median": 6.0,
+     "mean": 4.867
+    },
+    "faulty": {
+     "median": 0.0,
+     "mean": 0.867
+    },
+    "fvi": {
+     "median": 6.0,
+     "mean": 4.4
+    },
+    "tokens": {
+     "median": 100.179,
+     "mean": 103.312
+    }
+   },
+   "RULES": {
+    "cv": {
+     "median": 6.0,
+     "mean": 5.0
+    },
+    "faulty": {
+     "median": 0.0,
+     "mean": 0.133
+    },
+    "fvi": {
+     "median": 6.0,
+     "mean": 4.867
+    },
+    "tokens": {
+     "median": 40.489,
+     "mean": 41.569
+    }
+   }
+  },
+  "qwen3-coder:30b (strict)": {
+   "PY": {
+    "cv": {
+     "median": 1.0,
+     "mean": 1.667
+    },
+    "faulty": {
+     "median": 6.0,
+     "mean": 5.333
+    },
+    "fvi": {
+     "median": 0.0,
+     "mean": 0.0
+    },
+    "tokens": {
+     "median": 47.987,
+     "mean": 48.521
+    }
+   },
+   "DSL-U": {
+    "cv": {
+     "median": 1.0,
+     "mean": 0.933
+    },
+    "faulty": {
+     "median": 3.0,
+     "mean": 3.067
+    },
+    "fvi": {
+     "median": 0.0,
+     "mean": 0.333
+    },
+    "tokens": {
+     "median": 47.719,
+     "mean": 44.572
+    }
+   },
+   "DSL-C": {
+    "cv": {
+     "median": 1.0,
+     "mean": 1.067
+    },
+    "faulty": {
+     "median": 0.0,
+     "mean": 0.667
+    },
+    "fvi": {
+     "median": 0.0,
+     "mean": 0.333
+    },
+    "tokens": {
+     "median": 63.501,
+     "mean": 61.905
+    }
+   },
+   "TYPED": {
+    "cv": {
+     "median": 1.0,
+     "mean": 2.067
+    },
+    "faulty": {
+     "median": 3.0,
+     "mean": 2.267
+    },
+    "fvi": {
+     "median": 0.0,
+     "mean": 1.133
+    },
+    "tokens": {
+     "median": 130.836,
+     "mean": 131.631
+    }
+   },
+   "RULES": {
+    "cv": {
+     "median": 1.0,
+     "mean": 1.0
+    },
+    "faulty": {
+     "median": 0.0,
+     "mean": 0.133
+    },
+    "fvi": {
+     "median": 0.0,
+     "mean": 0.0
+    },
+    "tokens": {
+     "median": 62.147,
+     "mean": 62.584
+    }
+   }
+  },
+  "qwen3-coder:30b (lenient)": {
+   "PY": {
+    "cv": {
+     "median": 1.0,
+     "mean": 1.667
+    },
+    "faulty": {
+     "median": 6.0,
+     "mean": 5.333
+    },
+    "fvi": {
+     "median": 0.0,
+     "mean": 0.0
+    },
+    "tokens": {
+     "median": 47.987,
+     "mean": 48.521
+    }
+   },
+   "DSL-U": {
+    "cv": {
+     "median": 1.0,
+     "mean": 1.4
+    },
+    "faulty": {
+     "median": 6.0,
+     "mean": 5.333
+    },
+    "fvi": {
+     "median": 0.0,
+     "mean": 0.0
+    },
+    "tokens": {
+     "median": 32.306,
+     "mean": 32.742
+    }
+   },
+   "DSL-C": {
+    "cv": {
+     "median": 5.0,
+     "mean": 4.267
+    },
+    "faulty": {
+     "median": 0.0,
+     "mean": 0.2
+    },
+    "fvi": {
+     "median": 5.0,
+     "mean": 4.067
+    },
+    "tokens": {
+     "median": 50.432,
+     "mean": 49.515
+    }
+   },
+   "TYPED": {
+    "cv": {
+     "median": 1.0,
+     "mean": 2.067
+    },
+    "faulty": {
+     "median": 3.0,
+     "mean": 2.267
+    },
+    "fvi": {
+     "median": 0.0,
+     "mean": 1.133
+    },
+    "tokens": {
+     "median": 130.836,
+     "mean": 131.631
+    }
+   },
+   "RULES": {
+    "cv": {
+     "median": 1.0,
+     "mean": 1.0
+    },
+    "faulty": {
+     "median": 0.0,
+     "mean": 0.133
+    },
+    "fvi": {
+     "median": 0.0,
+     "mean": 0.0
+    },
+    "tokens": {
+     "median": 62.147,
+     "mean": 62.584
+    }
+   }
+  }
+ },
+ "seqv4_intents": {
+  "cell": "trajectories (of 15) in which the intent was deployed correct and valid",
+  "qwen3.8:27b": {
+   "LocalizationContextRepair": {
+    "PY": 5,
+    "DSL-U": 5,
+    "DSL-C": 15,
+    "TYPED": 14,
+    "RULES": 13
+   },
+   "PatchApplyRecovery": {
+    "PY": 5,
+    "DSL-U": 5,
+    "DSL-C": 14,
+    "TYPED": 11,
+    "RULES": 10
+   },
+   "RollbackOnBrokenBuild": {
+    "PY": 4,
+    "DSL-U": 1,
+    "DSL-C": 12,
+    "TYPED": 11,
+    "RULES": 14
+   },
+   "RegressionEvidence": {
+    "PY": 14,
+    "DSL-U": 11,
+    "DSL-C": 15,
+    "TYPED": 15,
+    "RULES": 12
+   },
+   "ReportSchemaMigration": {
+    "PY": 9,
+    "DSL-U": 6,
+    "DSL-C": 15,
+    "TYPED": 11,
+    "RULES": 13
+   },
+   "RegressionAwareValidation": {
+    "PY": 0,
+    "DSL-U": 0,
+    "DSL-C": 0,
+    "TYPED": 0,
+    "RULES": 0
+   },
+   "ReplaceObsoleteTestTool": {
+    "PY": 5,
+    "DSL-U": 5,
+    "DSL-C": 15,
+    "TYPED": 11,
+    "RULES": 13
+   }
+  },
+  "qwen3-coder:30b (strict)": {
+   "LocalizationContextRepair": {
+    "PY": 5,
+    "DSL-U": 2,
+    "DSL-C": 2,
+    "TYPED": 7,
+    "RULES": 5
+   },
+   "PatchApplyRecovery": {
+    "PY": 0,
+    "DSL-U": 2,
+    "DSL-C": 2,
+    "TYPED": 0,
+    "RULES": 0
+   },
+   "RollbackOnBrokenBuild": {
+    "PY": 0,
+    "DSL-U": 1,
+    "DSL-C": 3,
+    "TYPED": 9,
+    "RULES": 0
+   },
+   "RegressionEvidence": {
+    "PY": 10,
+    "DSL-U": 6,
+    "DSL-C": 6,
+    "TYPED": 10,
+    "RULES": 4
+   },
+   "ReportSchemaMigration": {
+    "PY": 5,
+    "DSL-U": 2,
+    "DSL-C": 2,
+    "TYPED": 1,
+    "RULES": 6
+   },
+   "RegressionAwareValidation": {
+    "PY": 0,
+    "DSL-U": 0,
+    "DSL-C": 0,
+    "TYPED": 0,
+    "RULES": 0
+   },
+   "ReplaceObsoleteTestTool": {
+    "PY": 5,
+    "DSL-U": 1,
+    "DSL-C": 1,
+    "TYPED": 4,
+    "RULES": 0
+   }
+  },
+  "qwen3-coder:30b (lenient)": {
+   "LocalizationContextRepair": {
+    "PY": 5,
+    "DSL-U": 4,
+    "DSL-C": 11,
+    "TYPED": 7,
+    "RULES": 5
+   },
+   "PatchApplyRecovery": {
+    "PY": 0,
+    "DSL-U": 1,
+    "DSL-C": 2,
+    "TYPED": 0,
+    "RULES": 0
+   },
+   "RollbackOnBrokenBuild": {
+    "PY": 0,
+    "DSL-U": 1,
+    "DSL-C": 12,
+    "TYPED": 9,
+    "RULES": 0
+   },
+   "RegressionEvidence": {
+    "PY": 10,
+    "DSL-U": 9,
+    "DSL-C": 15,
+    "TYPED": 10,
+    "RULES": 4
+   },
+   "ReportSchemaMigration": {
+    "PY": 5,
+    "DSL-U": 4,
+    "DSL-C": 12,
+    "TYPED": 1,
+    "RULES": 6
+   },
+   "RegressionAwareValidation": {
+    "PY": 0,
+    "DSL-U": 0,
+    "DSL-C": 0,
+    "TYPED": 0,
+    "RULES": 0
+   },
+   "ReplaceObsoleteTestTool": {
+    "PY": 5,
+    "DSL-U": 2,
+    "DSL-C": 12,
+    "TYPED": 4,
+    "RULES": 0
+   }
+  }
+ },
+ "seqv4_probes": {
+  "label": "FIXTURE probes (not benchmark measurements)",
+  "runtime": {
+   "qwen3.8:27b": {
+    "PY": 0,
+    "DSL-U": 1,
+    "DSL-C": 0,
+    "TYPED": 4,
+    "RULES": 2
+   },
+   "qwen3-coder:30b (strict)": {
+    "PY": 3,
+    "DSL-U": 13,
+    "DSL-C": 13,
+    "TYPED": 14,
+    "RULES": 9
+   },
+   "qwen3-coder:30b (lenient)": {
+    "PY": 3,
+    "DSL-U": 11,
+    "DSL-C": 3,
+    "TYPED": 14,
+    "RULES": 9
+   }
+  },
+  "faults": {
+   "qwen3.8:27b": {
+    "PY": 0,
+    "DSL-U": 1,
+    "DSL-C": 0,
+    "TYPED": 0,
+    "RULES": 0
+   },
+   "qwen3-coder:30b (strict)": {
+    "PY": 5,
+    "DSL-U": 8,
+    "DSL-C": 0,
+    "TYPED": 0,
+    "RULES": 0
+   },
+   "qwen3-coder:30b (lenient)": {
+    "PY": 5,
+    "DSL-U": 5,
+    "DSL-C": 0,
+    "TYPED": 0,
+    "RULES": 0
+   }
+  }
+ },
+ "matrix_components": {
+  "median_by_k": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0,
+   "6": 1.0,
+   "7": 2.0,
+   "8": 4.0,
+   "9": 7.0,
+   "10": 11.0
+  },
+  "n_by_k": {
+   "0": 1,
+   "1": 10,
+   "2": 45,
+   "3": 120,
+   "4": 210,
+   "5": 252,
+   "6": 210,
+   "7": 120,
+   "8": 45,
+   "9": 10,
+   "10": 1
+  },
+  "marginal": {
+   "W": 0.5938,
+   "C": 1.8438,
+   "R": 0.0,
+   "P": 0.2812,
+   "X": 0.7812,
+   "K": 0.75,
+   "U": 0.7188,
+   "D": 0.1875,
+   "B": 0.2188,
+   "G": 0.4375
+  }
+ },
+ "s7_marshmallow": {
+  "note": "lines offset by up to 14 tests for visibility",
+  "v1": {
+   "mean_by_arm": {
+    "0000": [
+     907.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     0.0,
+     0.0,
+     0.0,
+     909.0,
+     909.0,
+     0.0,
+     909.0
+    ],
+    "1111": [
+     907.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     0.0,
+     0.0,
+     0.0,
+     909.0,
+     909.0,
+     0.0,
+     909.0
+    ],
+    "FIXED": [
+     907.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0
+    ],
+    "NOEVO": [
+     907.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     0.0,
+     0.0,
+     0.0,
+     909.0,
+     909.0,
+     0.0,
+     909.0
+    ],
+    "TYPED": [
+     907.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     0.0,
+     0.0,
+     0.0,
+     909.0,
+     909.0,
+     0.0,
+     909.0
+    ]
+   },
+   "accepted": {
+    "0000": [
+     []
+    ],
+    "1111": [
+     []
+    ],
+    "FIXED": [
+     []
+    ],
+    "NOEVO": [
+     []
+    ],
+    "TYPED": [
+     []
+    ]
+   },
+   "episodes_per_arm": 1
+  },
+  "v2": {
+   "mean_by_arm": {
+    "0000": [
+     907.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     0.0,
+     0.0,
+     0.0,
+     909.0,
+     909.0,
+     0.0,
+     909.0
+    ],
+    "1111": [
+     907.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "FIXED": [
+     907.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0
+    ],
+    "NOEVO": [
+     907.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     0.0,
+     0.0,
+     0.0,
+     909.0,
+     909.0,
+     0.0,
+     909.0
+    ],
+    "TYPED": [
+     907.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     909.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "accepted": {
+    "0000": [
+     []
+    ],
+    "1111": [
+     [
+      [
+       4,
+       "ReportSchemaMigration"
+      ],
+      [
+       8,
+       "ReplaceObsoleteTestTool"
+      ]
+     ]
+    ],
+    "FIXED": [
+     []
+    ],
+    "NOEVO": [
+     []
+    ],
+    "TYPED": [
+     [
+      [
+       4,
+       "ReportSchemaMigration"
+      ],
+      [
+       8,
+       "ReplaceObsoleteTestTool"
+      ]
+     ]
+    ]
+   },
+   "episodes_per_arm": 1
+  }
+ }
+}

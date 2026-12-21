@@ -2,6 +2,7 @@ PY ?= ../.venv/bin/python
 .PHONY: exhibits draft release audit verify-sources literature clean
 exhibits:
 	$(PY) scripts/gen_exhibits.py
+	$(PY) scripts/gen_figures.py
 draft: exhibits
 	rm -f release.flag; latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 release: exhibits audit

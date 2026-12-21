@@ -18,6 +18,7 @@ Fixture demonstration & complete (fixture) & Table~\ref{tab:fixture} \\
 Live probes (S0, \LiveTasks{} task(s), \LiveTrajectories{} trajectories) & debugging only & Table~\ref{tab:smoke} \\
 Sequential editing study E2-seq (one editor, one chain) & three runs & Table~\ref{tab:seqedit} \\
 E2-seq v4 (3 chains, 2 editors, 5 arms, 5 seeds) & complete, 1,050 steps & Table~\ref{tab:seqv4} \\
+S7 staged shifts on marshmallow (2 runs, 5 arms) & complete, one seed per run & Fig.~\ref{fig:s7} \\
 Pilot, confirmatory factorial, S1--S6, transfer & not run & -- \\
 FREE and NATIVE arms & blocked & docs/deviations.md \\
 \bottomrule
@@ -84,6 +85,35 @@ The plain probe, however, found stale reads in checked final harnesses that neve
 \centering\scriptsize\input{generated/tables/matrix_views}
 \end{table}
 
+Figures~\ref{fig:seqv4steps}--\ref{fig:seqv4probes} show the same records step by step, per trajectory and per intent.
+With qwen3.8 27B, the share of trajectories whose current harness passed the verifier dropped to 0.6 (PY) and 0.4 (DSL-U) at the second step and to zero by the fifth, whereas DSL-C stayed at 1.0 at every step (Fig.~\ref{fig:seqv4steps}a).
+Once an unchecked harness is invalid, later edits no longer count as correct and valid, so the unchecked curves flatten in panel (b), and the intents met by a valid harness fall to zero in panel (c).
+With qwen3-coder 30B under strict parsing, every arm, checked or not, lost validity at the report migration (step 3), because nearly every checked answer was rejected and the harness stalled before the shift (Fig.~\ref{fig:seqv4steps}d--f).
+Under lenient parsing, DSL-C kept 0.8 of its trajectories valid after that step (Fig.~\ref{fig:seqv4steps}g).
+The violin plots show that these means are not carried by a few trajectories: the DSL-C distributions of correct-and-valid steps and of final valid intents sit at the top of the scale for qwen3.8 27B, while the unchecked arms' final valid intents are zero in every trajectory (Fig.~\ref{fig:seqv4violins}).
+TYPED used the most editor tokens with both editors (Fig.~\ref{fig:seqv4violins}d, h, l).
+Per intent, regression-aware validation was never deployed correct and valid by any arm, and regression evidence was the intent the unchecked arms met most often with every editor (Fig.~\ref{fig:seqv4intents}).
+
+\begin{figure}[!tbp]
+\centering\includegraphics[width=\linewidth]{figures/pdf/seqv4_steps}
+\caption{E2-seq v4 per chain step, mean over 15 trajectories with 95\% trajectory bootstrap bands. Rows: editor model and parser. (a, d, g) share of trajectories whose current harness passes the full verifier; (b, e, h) cumulative correct-and-valid deployed steps; (c, f, i) intents whose witness holds in the current harness, counted only when the harness is valid. Dashed lines: unchecked arms. Chain steps are in chain order, so the step index covers different intents in chains A, B and C; the report migration is step 3 in every chain.}\label{fig:seqv4steps}
+\end{figure}
+
+\begin{figure}[!tbp]
+\centering\includegraphics[width=\linewidth]{figures/pdf/seqv4_violins}
+\caption{Per-trajectory distributions in E2-seq v4 (15 trajectories per arm and editor). Violins show kernel density, dots the trajectories (counts jittered vertically by at most 0.12), bars the median and diamonds the mean.}\label{fig:seqv4violins}
+\end{figure}
+
+\begin{figure}[!tbp]
+\centering\includegraphics[width=\linewidth]{figures/pdf/seqv4_intents}
+\caption{Trajectories (of 15) in which an intent was deployed correct and valid, per editor and arm.}\label{fig:seqv4intents}
+\end{figure}
+
+\begin{figure}[!tbp]
+\centering\includegraphics[width=\linewidth]{figures/pdf/seqv4_probes}
+\caption{Fixture probes of the E2-seq v4 final harnesses (fixture measurements, not benchmark results). (a) Final harnesses with a crash, deadlock, stale read, incompatible write or gate violation in a scripted run under the final environment. (b) Final harnesses that deadlock when the test tool times out, fails to collect, reports an infrastructure error or fails persistently. No oracle harness had a fault in either probe.}\label{fig:seqv4probes}
+\end{figure}
+
 \subsection{RQ2: benefit of evolution and modelling}
 The fixture shows the mechanism but not its size on the benchmark (Table~\ref{tab:fixture}).
 After the report change, arms without the information view kept writing records in the old schema and read stale fields.
@@ -92,6 +122,24 @@ Table~\ref{tab:smoke} reports later debugging probes with a 30B model.
 FIXED, which adds test-exposing and recovery composites to H0, fixed two of 21 target tests on marshmallow and kept them, while NOEVO did not move.
 The other tasks stayed flat.
 These trajectories served to debug the pipeline and are not evidence for RQ2.
+
+The staged-shift condition S7 connects the editing study with task outcomes on marshmallow, the only task on which an arm moved (Fig.~\ref{fig:s7}).
+Before the first shift every arm passed 909 of 928 tests.
+After it, the agent's patch broke the build in every arm without a rollback; FIXED, which rolls back a broken build, kept 909 at every epoch.
+In the first run no evolving arm changed its harness: a defect in the proposer's slot order kept the triggered migrations from ever being proposed (deviation D21), so 0000, TYPED and 1111 behaved like NOEVO.
+In the second run the migrations were proposed, and checking decided their fate.
+After the shift the replay scored every candidate and the incumbent 0, and ties keep the incumbent, so 0000 never migrated and kept reading the removed report field (16 stale reads).
+In 1111 and TYPED the verifier marked the stale incumbent invalid, so the migrated candidates were accepted and no stale read remained.
+Yet these arms passed no test from epoch 6 on, while 0000 and NOEVO recovered 909 at epochs 9, 10 and 12.
+The traces show why: read correctly, the broken build's failing-test list filled the 1,500-token localisation context and displaced the file list, so localisation failed at every later epoch; the stale harness saw no failures and kept patching until a patch restored the build.
+The repair that enlarges this context was proposed at epoch 10 and lost the replay on a tie.
+So the verified migration removed the defect the verifier checks and exposed one it does not check, context capacity under a flood of failures.
+This is one episode per run on one task, and it does not support hypothesis H-seq3 that the modelled arm keeps its pass count through staged shifts.
+
+\begin{figure}[!tbp]
+\centering\includegraphics[width=\linewidth]{figures/pdf/s7_marshmallow}
+\caption{Condition S7 on marshmallow (SWE-CI adapted, qwen3-coder 30B, horizon 12): tests passing per epoch. Dotted lines mark the report change (before epoch 5) and the test-tool change (before epoch 9). Lines are offset by up to 14 tests so that identical sequences stay visible. (a) Proposer v1, in which no evolving arm proposed a migration. (b) Proposer v2: TYPED and 1111 accepted both migrations, 0000 accepted none.}\label{fig:s7}
+\end{figure}
 The paired contrasts between arms under a stable (S0) and a shifting (S5) environment require the pilot and confirmatory runs, which have not been performed.
 \awaiting{paired S0 and S5 contrasts from the confirmatory runs}
 
@@ -119,7 +167,8 @@ The construction cost is one-off: the model-driven layer roughly doubles the cod
 
 \subsection{RQ4: views}
 Across all \MatrixTenMasks{} ten-bit masks, every applicable check passes on every valid harness (\MatrixTenFailures{} false alarms).
-Table~\ref{tab:marginal} shows the mean change in detected faults when a single component is modelled.
+Table~\ref{tab:marginal} and Fig.~\ref{fig:matrix} show the mean change in detected faults when a single component is modelled.
+Detection grows with the number of checked components, but slowly at first: the median mask detects no seeded fault with five or fewer checked components, one with six, seven with nine and all 11 with all ten (Fig.~\ref{fig:matrix}a).
 The strategy component adds no detection, because no seeded fault involves a strategy.
 Whether the structural ranking of views carries over to task outcomes requires the 16-cell factorial on live trajectories, which has not been performed.
 \awaiting{16-cell factorial on live trajectories}
@@ -128,3 +177,8 @@ Whether the structural ranking of views carries over to task outcomes requires t
 \caption{Marginal structural detection by component across 1024 masks (mean detected faults with the component modelled minus without)}\label{tab:marginal}
 \centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/matrix_marginal}}
 \end{table}
+
+\begin{figure}[!tbp]
+\centering\includegraphics[width=\linewidth]{figures/pdf/matrix_components}
+\caption{Structural fault detection across the 1024 ten-bit component masks (no model calls). (a) Seeded faults detected (of 11) by the number of checked components; violins over masks, bars the median, diamonds the mean. (b) Mean extra faults detected when a component is checked, as in Table~\ref{tab:marginal}.}\label{fig:matrix}
+\end{figure}

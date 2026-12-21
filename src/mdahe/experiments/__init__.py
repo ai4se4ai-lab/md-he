@@ -65,7 +65,7 @@ def _initial(arm: str):
 
 
 def run_profile(profile: str, *, resume: bool = False, models=None, tasks=None, limit=None, arms=None,
-                conditions=None, horizon=None) -> int:
+                conditions=None, horizon=None, seeds=None) -> int:
     study = load_study()
     if profile == "exhaustive":
         from ..matrix import verify_components
@@ -75,6 +75,8 @@ def run_profile(profile: str, *, resume: bool = False, models=None, tasks=None, 
     cfg = dict(study["profiles"][profile])
     if conditions:
         cfg["conditions"] = conditions
+    if seeds:
+        cfg["seeds"] = list(seeds)
     if horizon:
         cfg["horizon"] = horizon
         cfg["boundaries"] = [b for b in range(2, horizon, 2)]
@@ -128,8 +130,12 @@ def run_profile(profile: str, *, resume: bool = False, models=None, tasks=None, 
                             k += 1
                         out.rename(out.parent / f"{out.name}.retry{k}")
                     env = SweCIEpisode(task, REPO / "work" / "swe-ci", shift=_shift(cond, cfg["horizon"]))
+                    editor = None
+                    if arm == "FREE":
+                        from ..evolution.free_editor import FreeEditor
+                        editor = FreeEditor(prov, seed=seed, temperature=dec["temperature"])
                     t = Trajectory(env, arm_from_id(arm), _initial(arm), prov, RuleBasedProposer(), sched, out,
-                                   seed=seed, condition=cond)
+                                   seed=seed, condition=cond, editor=editor)
                     s = t.run()
                     print(json.dumps({"cond": cond, "task": task, "arm": arm, "seed": seed, "seq": s["sequence"],
                                       "init": s["init_pass"], "target": s["target_pass"],

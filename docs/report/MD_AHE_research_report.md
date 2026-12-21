@@ -689,21 +689,40 @@ DSL-C's runtime defects fall from 13 of 15 to 3 of 15 once its answers are no lo
 | TYPED | same as NOEVO | 0 of 10 (8 rejected by the verifier, 2 by replay) | 16 | −0.270 |
 | 1111 | same as NOEVO | 0 of 10 (8 rejected by the verifier, 2 by replay) | 16 | −0.270 |
 
-**What happened.**
+**What happened in run 1.**
 
 1. **Before the shifts, every arm reached 909.** The baseline harness now solves 2 of the 21 gap tests, as FIXED does.
-2. **After the report shift, every harness without a rollback lost every test at 4 of 8 epochs.** Those harnesses still read the v1 report field `failed_tests`, which v2 removed. This produced 16 stale reads per episode. In these epochs the agent's patch broke the build, and all 909 tests failed. FIXED rolls back broken builds and kept 909 at every epoch.
+2. **After the report shift, every harness without a rollback lost every test at 4 of 8 epochs.** In these epochs the agent's patch broke the build (the targeted tests failed 0 of 19 at epochs 5 and 6), and nothing rolled it back. FIXED rolls back broken builds and kept 909 at every epoch. Run 2 shows that the stale report is not the cause: harnesses that migrated also broke at epoch 6.
 3. **No evolving arm ever proposed the needed migration. This is a defect in the proposer's priority, not a result about representations.**
    - With 2 proposals per boundary, the frozen proposer `rule-based-v1` has one primary slot and one exploratory slot.
    - RollbackOnBrokenBuild is always placed first, and every boundary reported broken builds, so it took the primary slot every time.
    - ReportSchemaMigration was triggered from epoch 6, and ReplaceObsoleteTestTool from epoch 8. Both were cut off and never proposed.
-   - In 1111 and TYPED, the incumbent failed the verifier after the shift (`schema Report v1 does not match public report v2`, and after epoch 9 also `adapter pytest_json_v1 is not offered`). The checker therefore rejected every candidate that did not migrate, including RollbackOnBrokenBuild.
-   - In 0000 the same candidates passed the conventional check but lost the replay.
-4. **H-seq3 is not tested by this run.** Because no arm could migrate, 1111 and 0000 ran the same initial harness throughout, and their sequences are identical by construction.
+   - In 1111 and TYPED, the incumbent failed the verifier after the shift. The checker therefore rejected every candidate that did not migrate.
+4. **H-seq3 is not tested by run 1.** No arm could migrate, so 1111 and 0000 ran the same initial harness throughout.
 
-**What the run does show.** The S7 schedule hurts a static harness that lacks rollback. In 1111 and TYPED, the verifier flagged the stale harness at the first boundary after each shift. A run can only show whether evolution repairs that once the proposer offers the migration.
+**Run 2: proposer v2 (D21).** Triggered migrations now take the primary slot. Run `sequence_qwen3-coder_30b_52eaa18e`, log `artifacts/logs/seq_s7v2_marshmallow_20261221T*.log`.
 
-**Limits.** One task, one seed, one model. The pre-shift gain is 2 tests out of 21.
+| Arm | Pass count by epoch (0–12) | Accepted edits | Stale reads |
+|---|---|---|---|
+| FIXED | 907, then 909 at every epoch | (static arm) | 0 |
+| NOEVO | 907, 909 ×5, **0, 0, 0**, 909, 909, **0**, 909 | (static arm) | 16 |
+| 0000 | same as NOEVO | none: ReportSchemaMigration was proposed at all 4 boundaries from epoch 4 and lost the replay each time (ties at 0 three times, 0 against 0.5 at epoch 10); ReplaceObsoleteTestTool never reached the primary slot | 16 |
+| TYPED | 907, 909 ×5, **0 from epoch 6 to 12** | ReportSchemaMigration (epoch 4), ReplaceObsoleteTestTool (epoch 8) | 0 |
+| 1111 | same as TYPED | same as TYPED | 0 |
+
+1. **Checking decided whether the migrations were accepted.** After the shift, the replay scored every candidate and the incumbent 0, so no candidate was strictly better. In 0000, a tie keeps the incumbent, so the migration was never accepted (and at epoch 10 it scored below the incumbent), leaving 16 stale reads. In 1111 and TYPED, the verifier marked the stale incumbent invalid, so the valid migrated candidate won. These arms had no stale reads.
+2. **The verified migration exposed a second defect that the verifier does not check.** Once the v2 report is read correctly, the broken build's roughly 900 failing test IDs fill the 1,500-token localisation context. This pushes out the file list and logs. From epoch 7, localisation returned invalid output in every epoch, and no further patch was written. The stale harness saw no failures, kept its context small (368 tokens), kept patching, and happened to restore the build at epoch 9.
+3. **The repair existed but lost on a tie.** LocalizationContextRepair, which enlarges that context, was proposed at epoch 10 and rejected by the replay (0 against 0).
+4. **FIXED's advantage is rollback.** The replay rejected RollbackOnBrokenBuild at every boundary (0 against 0.17 before the shift, and 0 against 0 after), so no evolving arm acquired it.
+
+**Reading.**
+
+- On this task, staged shifts reward rollback and context capacity more than correct migration.
+- A valid harness is not a sufficient one. The verifier checks that the migrated report is read correctly, not that the context can hold what the report delivers when many tests fail.
+- The replay's tie rule blocks both repairs. These are properties of the frozen acceptance rule and of the 1,500-token localisation budget, not of the representation.
+- H-seq3 is **not supported** on this episode. 1111 removed the stale reads, as the editing study predicts, but lost more tests than 0000.
+
+**Limits.** One task, one seed per run, one model. The pre-shift gain is 2 tests out of 21. Step 2 (S7 on all 11 tasks, 2 seeds) is in `artifacts/logs/seq_s7v2_all_20261221T160129.log`.
 
 ---
 
@@ -853,7 +872,7 @@ These hypotheses come from the mechanisms observed in the fixture and smoke runs
 | H-RQ4 | Information (I) and Capability (C) carry most of the benefit; Behaviour (B) adds value mainly together with Capability and Operations (B×C×O interaction) | 1024-mask marginals: C +1.84, X +0.78, K +0.75; behavioural model check needs B, C and O | single-view masks match 1111 |
 | H-seq1 | With more chains and a second editor model, checked arms keep 0 introduced verifier failures, while unchecked arms keep failing at most deployments | E2-seq R2/R3: 0 of 34 vs 63 of 63 | **Supported (5.9):** 0 edit-introduced faults in checked arms; unchecked deployments faulty in 60–80% of steps |
 | H-seq2 | With a language reference in the prompt, DSL-C's correct-and-valid steps per chain rise above RULES' and approach PY's raw deployment count | E2-seq: DSL-C 10, RULES 6, PY 15 deployments (none valid); the step-1 failures were learnability failures | **Supported for qwen3.8:27b (5.9):** DSL-C 86 vs RULES 75 correct and valid; 86 deployments vs PY 105. For qwen3-coder:30b, only with lenient parsing (64 vs 15) |
-| H-seq3 | On SWE-CI with staged shifts (S7), 1111 keeps its post-shift pass count, while 0000 loses tests after the second shift | E2-seq runtime probe: stale reads only in harnesses that FAIL the verifier; first S7 run (5.10) is uninformative, because the proposer never offered the migrations | no pass-count difference after the shifts |
+| H-seq3 | On SWE-CI with staged shifts (S7), 1111 keeps its post-shift pass count, while 0000 loses tests after the second shift | E2-seq runtime probe: stale reads only in harnesses that FAIL the verifier; S7 on marshmallow (5.10): with proposer v2, 1111 migrated and removed the stale reads, but lost more tests than 0000, because the correct report flooded its localisation context | no pass-count difference after the shifts |
 | H-meth | Without a shared response cache, arm differences on local models are dominated by serving noise | observed in cohort 2 | repeated identical requests return identical completions on other servers |
 
 Some threats could reverse the central conclusion:

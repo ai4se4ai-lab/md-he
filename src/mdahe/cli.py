@@ -121,7 +121,7 @@ def cmd_benchmark(a) -> int:
 def cmd_run(a) -> int:
     from .experiments import run_profile
     return run_profile(a.profile, resume=a.resume, models=a.models, tasks=a.tasks, limit=a.limit,
-                       arms=a.arms, conditions=a.conditions, horizon=a.horizon)
+                       arms=a.arms, conditions=a.conditions, horizon=a.horizon, seeds=a.seeds)
 
 
 def cmd_rq1(a) -> int:
@@ -133,8 +133,10 @@ def cmd_rq1(a) -> int:
 
 
 def cmd_seqedit(a) -> int:
+    from .experiments import seqedit as S
     from .experiments.seqedit import ARMS, run_seqedit
     from .providers.base import CachingProvider, OllamaProvider
+    S.RAV_EXPLICIT = bool(a.rav_explicit)
     d = _new_run_dir("seqedit", a.model.replace(":", "_").replace("/", "_"))
     if a.reuse_cache:  # identical requests replay the recorded completion (D10 common random numbers)
         import shutil
@@ -208,6 +210,7 @@ def main(argv=None) -> int:
     r.add_argument("--arms", nargs="*")
     r.add_argument("--conditions", nargs="*")
     r.add_argument("--horizon", type=int)
+    r.add_argument("--seeds", type=int, nargs="*", help="override the profile's seed list")
     q = sub.add_parser("rq1")
     q.add_argument("--model", default="qwen2.5-coder:7b-instruct-q8_0")
     q.add_argument("--seeds", type=int, default=2)
@@ -219,6 +222,7 @@ def main(argv=None) -> int:
     se.add_argument("--temperature", type=float, default=0.0)
     se.add_argument("--chains", nargs="*", default=["A"], choices=["A", "B", "C"])
     se.add_argument("--reuse-cache", help="llm_cache directory of an earlier run with the same model")
+    se.add_argument("--rav-explicit", action="store_true", help="explicit RegressionAwareValidation request (D23)")
     f = sub.add_parser("freeze")
     f.add_argument("--config", default=str(EXPERIMENTS_DIR / "study.yaml"))
     sub.add_parser("audit").add_argument("--all", action="store_true")

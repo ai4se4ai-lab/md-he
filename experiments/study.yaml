@@ -39,7 +39,7 @@ profiles:
     replay_pool: 2
   pilot:
     tasks: parity_exact            # every downloaded task with exact parity
-    arms: [NOEVO, FIXED, "0000", TYPED, "1111", "1000", "0100", "0010", "0001"]
+    arms: [NOEVO, FIXED, "0000", TYPED, "1111", "1000", "0100", "0010", "0001", FREE]   # FREE added (D22)
     conditions: [S0, S5]
     seeds: [0, 1]
     horizon: 8
