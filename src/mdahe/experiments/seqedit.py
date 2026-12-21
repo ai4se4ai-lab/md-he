@@ -196,7 +196,8 @@ SPEC_ON = True
 # to the editor (every arm failed them): failure outcomes of the test tool, the retry fallback, the reserved
 # validation budget.  Off by default, so earlier runs reproduce; recorded in design.json.
 RAV_EXPLICIT = False
-RAV_EXPLICIT_TEXT = ("Also route RegressionCheck -timeout-> TargetedCheck and RegressionCheck -error-> TargetedCheck, "
+RAV_EXPLICIT_TEXT = ("The RegressionCheck capability reads the PassedTests memory store (effect "
+                     "read_memory:PassedTests) and runs those tests. Also route RegressionCheck -timeout-> TargetedCheck and RegressionCheck -error-> TargetedCheck, "
                      "and route every further failure outcome the current test tool declares (for example "
                      "collection_error and infra_error of runner v2) from RegressionCheck to TargetedCheck; the retry "
                      "RegressionCheck -fail-> ReadContext has priority 1 and at most 3 visits, with a fallback "
