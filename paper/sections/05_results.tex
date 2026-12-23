@@ -17,10 +17,12 @@ Benchmark parity & partial, \ParityTasks{} tasks & Table~\ref{tab:parity} \\
 Fixture demonstration & complete (fixture) & Table~\ref{tab:fixture} \\
 Live probes (S0, \LiveTasks{} task(s), \LiveTrajectories{} trajectories) & debugging only & Table~\ref{tab:smoke} \\
 Sequential editing study E2-seq (one editor, one chain) & three runs & Table~\ref{tab:seqedit} \\
-E2-seq v4 (3 chains, 2 editors, 5 arms, 5 seeds) & complete, 1,050 steps & Table~\ref{tab:seqv4} \\
-S7 staged shifts on marshmallow (2 runs, 5 arms) & complete, one seed per run & Fig.~\ref{fig:s7} \\
-Pilot, confirmatory factorial, S1--S6, transfer & not run & -- \\
-FREE and NATIVE arms & blocked & docs/deviations.md \\
+E2-seq v4 (3 chains, 3 editors from 2 families, 5 arms, 5 seeds) & complete, 1,575 steps & Table~\ref{tab:seqv4} \\
+E2-seq explicit RAV request (qwen3.8 27B, separate run) & complete, 525 steps & Table~\ref{tab:seqrav} \\
+S7 staged shifts (marshmallow, then 11 tasks $\times$ 2 seeds, 5 arms) & complete, 110 episodes & Figs.~\ref{fig:s7}, \ref{fig:s7tasks} \\
+Pilot (with the FREE arm) & running & -- \\
+Confirmatory factorial, S1--S6, transfer & not run & -- \\
+NATIVE arm & blocked & docs/deviations.md \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -60,15 +62,37 @@ TYPED and RULES also exceeded PY, by \SeqVATypedPyCV{} and \SeqVARulesPyCV{} poi
 With qwen3-coder 30B, the model returned most DSL answers without the requested code fences, and the strict parser rejected them.
 With uniform lenient parsing, DSL-C exceeded PY by \SeqVBDSLCPyCV{} points and ended \SeqVBDSLCFinalValid{} of 15 trajectories valid; under strict parsing the difference was \SeqVSDSLCPyCV{}.
 For qwen3.8 27B the lenient rerun gave \SeqVLenientSame{} counts.
-No checked deployment added a diagnostic of its own: every faulty harness that a checked arm deployed was inherited or fell at an environment-change step that the edit did not repair.
-The reference removed the learnability failure of the first runs: DSL-C met the first request in all 15 trajectories with both editors (qwen3-coder 30B under lenient parsing).
+The third editor, devstral 24B from another model family, was the weakest, and the ordering held.
+DSL-C deployed \SeqVDDSLCCV{} correct and valid edits against \SeqVDPyCV{} for PY (a difference of \SeqVDDSLCPyCV{} points in rate), had \SeqVDDSLCPyF{} points fewer faulty deployments and ended \SeqVDDSLCFinalValid{} of 15 trajectories valid, against none for PY and DSL-U.
+TYPED and RULES exceeded PY by \SeqVDTypedPyCV{} and \SeqVDRulesPyCV{} points; unlike with qwen3.8 27B, the interval for DSL-C against TYPED included zero (\SeqVDDSLCTypedCV{}).
+With all three editors, no checked deployment added a diagnostic of its own: every faulty harness that a checked arm deployed was inherited or fell at an environment-change step that the edit did not repair.
+The reference removed the learnability failure of the first runs: DSL-C met the first request in all 15 trajectories with both qwen editors (qwen3-coder 30B under lenient parsing) and in 13 with devstral 24B.
 One request defeated every arm.
 Regression-aware validation also requires handling the test tool's timeout and error outcomes and a fallback after the retry bound, which the request does not mention.
 The checked arms never got it past the verifier, and the unchecked arms deployed it each time with a reachable deadlock.
-In 29 of the 30 unchecked final harnesses of qwen3.8 27B, the new regression check reads no memory store and passes without running any test.
+In 29 of the 30 unchecked final harnesses of qwen3.8 27B, the new regression check reads no memory store and passes without running any test; devstral 24B wired the store in 15 of its 30.
 The runtime evidence is mixed.
 Under injected test faults, only unchecked harnesses deadlocked.
 The plain probe, however, found stale reads in checked final harnesses that never deployed the report migration, most often in qwen3-coder 30B's strict run, where the checker rejected nearly every DSL answer: stalling is itself a defect once the environment moves.
+A third probe injects a silent regression: in every epoch one previously passing test fails at its first run (Fig.~\ref{fig:seqv4probes}c).
+The oracle harnesses detected it in all nine epochs, and no checked final harness detected it in any epoch with any editor, because no checked arm ever deployed the regression check.
+Some unchecked harnesses whose check reads the memory store did detect it: three PY and one or two DSL-U finals of qwen3-coder 30B, one DSL-U final of qwen3.8 27B, and six PY and eleven DSL-U finals of devstral 24B.
+Of these 27 detecting harnesses, 26 deadlock under injected tool faults (Fig.~\ref{fig:seqv4probes}b); one devstral DSL-U final does both.
+Here checking traded a missing feature for the absence of faults.
+
+Because the request for regression-aware validation leaves outcome handling implicit, we ran qwen3.8 27B once more with a request that states the memory read, the routing of the tool's timeout and error outcomes, a fallback after the retry bound and a reserve of test runs, replaying recorded completions for identical prompts (Table~\ref{tab:seqrav}).
+This request was written after seeing the results, so it is reported as a separate run and does not replace the v4 record (deviation D23).
+With it, DSL-C deployed the validation correct and valid in \SeqRavDSLCRAV{} of 15 trajectories, TYPED in \SeqRavTypedRAV{}, PY in \SeqRavPyRAV{}, DSL-U in \SeqRavDSLURAV{} and RULES in \SeqRavRulesRAV{}, against none in any arm with the original request.
+DSL-C ended all \SeqRavDSLCFinalValid{} trajectories with a valid harness meeting \SeqRavDSLCFVI{} of seven intents on average and deployed no faulty harness; PY and DSL-U ended \SeqRavPyFinalValid{} and \SeqRavDSLUFinalValid{} of 15 valid.
+The precise request helped the unchecked arms as well, so the margins narrowed: DSL-C exceeded PY by \SeqRavDSLCPyCV{} points and TYPED by \SeqRavDSLCTypedCV{}, while the intervals for TYPED and RULES against PY included zero (\SeqRavTypedPyCV{} and \SeqRavRulesPyCV{}).
+In the live-regression probe, 14 DSL-C final harnesses detected the regression and none deadlocked under injected tool faults; all 15 PY finals detected it, but 7 of them deadlocked.
+The checked arms' remaining runtime defects were again stale reads in harnesses that never completed the report migration (four TYPED and two RULES finals).
+An under-specified request thus cost the checked arms the feature and the unchecked arms a deadlock; the precise request removed the first cost but not the second.
+
+\begin{table}[t]
+\caption{Original and explicit regression-aware validation (RAV) requests, qwen3.8 27B, lenient parsing, 15 trajectories per arm. The explicit run is a separate run written after the original results (deviation D23). Correct and valid: deployed steps of 105. RAV correct and valid: trajectories in which that step was deployed correct and valid. Final valid intents: mean over trajectories, 0 for an invalid final harness.}\label{tab:seqrav}
+\centering\scriptsize\input{generated/tables/seqedit_rav}
+\end{table}
 
 \begin{table}[t]
 \caption{E2-seq v4: 15 trajectories (3 chains $\times$ 5 seeds, 7 steps) per arm and editor. Correct and valid: rate over 105 steps with 95\% trajectory bootstrap interval. Faulty: deployed harnesses the verifier rejects, split into new (previous harness valid) and inherited. Final valid intents: intents met by the final harness, 0 if it is invalid. Deadlocks under faults: final harnesses that deadlock in the fault-injection probe (fixture).}\label{tab:seqv4}
@@ -90,13 +114,14 @@ With qwen3.8 27B, the share of trajectories whose current harness passed the ver
 Once an unchecked harness is invalid, later edits no longer count as correct and valid, so the unchecked curves flatten in panel (b), and the intents met by a valid harness fall to zero in panel (c).
 With qwen3-coder 30B under strict parsing, every arm, checked or not, lost validity at the report migration (step 3), because nearly every checked answer was rejected and the harness stalled before the shift (Fig.~\ref{fig:seqv4steps}d--f).
 Under lenient parsing, DSL-C kept 0.8 of its trajectories valid after that step (Fig.~\ref{fig:seqv4steps}g).
+devstral 24B left only a third of its PY harnesses valid after the first step and none after the second, while DSL-C and TYPED stayed valid until the report migration and DSL-C kept 0.53 of its trajectories valid to the end (Fig.~\ref{fig:seqv4steps}j).
 The violin plots show that these means are not carried by a few trajectories: the DSL-C distributions of correct-and-valid steps and of final valid intents sit at the top of the scale for qwen3.8 27B, while the unchecked arms' final valid intents are zero in every trajectory (Fig.~\ref{fig:seqv4violins}).
-TYPED used the most editor tokens with both editors (Fig.~\ref{fig:seqv4violins}d, h, l).
-Per intent, regression-aware validation was never deployed correct and valid by any arm, and regression evidence was the intent the unchecked arms met most often with every editor (Fig.~\ref{fig:seqv4intents}).
+TYPED used the most editor tokens with every editor (Fig.~\ref{fig:seqv4violins}d, h, l, p).
+Per intent, regression-aware validation was never deployed correct and valid by any arm, and regression evidence was the intent the unchecked arms met most often, except for devstral 24B's PY arm, whose only correct and valid edits were five localisation context repairs (Fig.~\ref{fig:seqv4intents}).
 
 \begin{figure}[!tbp]
 \centering\includegraphics[width=\linewidth]{figures/pdf/seqv4_steps}
-\caption{E2-seq v4 per chain step, mean over 15 trajectories with 95\% trajectory bootstrap bands. Rows: editor model and parser. (a, d, g) share of trajectories whose current harness passes the full verifier; (b, e, h) cumulative correct-and-valid deployed steps; (c, f, i) intents whose witness holds in the current harness, counted only when the harness is valid. Dashed lines: unchecked arms. Chain steps are in chain order, so the step index covers different intents in chains A, B and C; the report migration is step 3 in every chain.}\label{fig:seqv4steps}
+\caption{E2-seq v4 per chain step, mean over 15 trajectories with 95\% trajectory bootstrap bands. Rows: editor model and parser. (a, d, g, j) share of trajectories whose current harness passes the full verifier; (b, e, h, k) cumulative correct-and-valid deployed steps; (c, f, i, l) intents whose witness holds in the current harness, counted only when the harness is valid. Dashed lines: unchecked arms. Chain steps are in chain order, so the step index covers different intents in chains A, B and C; the report migration is step 3 in every chain.}\label{fig:seqv4steps}
 \end{figure}
 
 \begin{figure}[!tbp]
@@ -111,7 +136,7 @@ Per intent, regression-aware validation was never deployed correct and valid by 
 
 \begin{figure}[!tbp]
 \centering\includegraphics[width=\linewidth]{figures/pdf/seqv4_probes}
-\caption{Fixture probes of the E2-seq v4 final harnesses (fixture measurements, not benchmark results). (a) Final harnesses with a crash, deadlock, stale read, incompatible write or gate violation in a scripted run under the final environment. (b) Final harnesses that deadlock when the test tool times out, fails to collect, reports an infrastructure error or fails persistently. No oracle harness had a fault in either probe.}\label{fig:seqv4probes}
+\caption{Fixture probes of the E2-seq v4 final harnesses (fixture measurements, not benchmark results). (a) Final harnesses with a crash, deadlock, stale read, incompatible write or gate violation in a scripted run under the final environment. (b) Final harnesses that deadlock when the test tool times out, fails to collect, reports an infrastructure error or fails persistently. (c) Final harnesses whose regression check detects a regression: in every epoch one previously passing test fails at its first run. No oracle harness had a fault in (a) or (b), and every oracle harness detected the regression in every epoch of (c).}\label{fig:seqv4probes}
 \end{figure}
 
 \subsection{RQ2: benefit of evolution and modelling}
@@ -134,11 +159,24 @@ Yet these arms passed no test from epoch 6 on, while 0000 and NOEVO recovered 90
 The traces show why: read correctly, the broken build's failing-test list filled the 1,500-token localisation context and displaced the file list, so localisation failed at every later epoch; the stale harness saw no failures and kept patching until a patch restored the build.
 The repair that enlarges this context was proposed at epoch 10 and lost the replay on a tie.
 So the verified migration removed the defect the verifier checks and exposed one it does not check, context capacity under a flood of failures.
-This is one episode per run on one task, and it does not support hypothesis H-seq3 that the modelled arm keeps its pass count through staged shifts.
+On its own this is one episode, and it does not support hypothesis H-seq3 that the modelled arm keeps its pass count through staged shifts.
+
+Across all 11 tasks with exact parity and two seeds (110 episodes, Fig.~\ref{fig:s7tasks}), the pattern holds.
+1111 and TYPED accepted both migrations in all 22 episodes and had no stale read; 0000 migrated in 1 of 22 and averaged 15.3 stale reads.
+The two checked arms produced identical trajectories, because both realise each intent through the same rule application, and TYPED's typed operations rebuild the same model.
+Their maintenance outcomes did not differ from 0000: the paired EvoScore difference was +0.012 (95\% bootstrap interval -0.034 to +0.070), with 15 of 22 pairs tied.
+FIXED, which carries rollback and larger contexts from the start, exceeded 1111 by +0.215 (+0.094 to +0.346) and won 14 of 22 pairs.
+The largest losses came from builds that broke and were never restored, on dnspython, both pycparser tasks, claude-agent-sdk and marshmallow; FIXED's rollback avoided some of these losses but not all (it also collapsed on dnspython and the first pycparser task), while the one clear gain from evolution came on pynetbox, where every evolving arm accepted the localisation-context repair at epoch 6 and rose from 11 to 18 passing tests, the level FIXED reached at the start.
+Under staged shifts, the checked representation reliably delivered the migrations, but on these tasks migrations were not what limited maintenance.
+
+\begin{figure}[!tbp]
+\centering\includegraphics[width=\linewidth]{figures/pdf/s7_tasks}
+\caption{Condition S7 on the 11 SWE-CI tasks with exact parity (proposer v2, qwen3-coder 30B, horizon 12): tests passing relative to the initial count, mean over two seeds. Dotted lines mark the two environment changes. TYPED and 1111 coincide.}\label{fig:s7tasks}
+\end{figure}
 
 \begin{figure}[!tbp]
 \centering\includegraphics[width=\linewidth]{figures/pdf/s7_marshmallow}
-\caption{Condition S7 on marshmallow (SWE-CI adapted, qwen3-coder 30B, horizon 12): tests passing per epoch. Dotted lines mark the report change (before epoch 5) and the test-tool change (before epoch 9). Lines are offset by up to 14 tests so that identical sequences stay visible. (a) Proposer v1, in which no evolving arm proposed a migration. (b) Proposer v2: TYPED and 1111 accepted both migrations, 0000 accepted none.}\label{fig:s7}
+\caption{Condition S7 on marshmallow (SWE-CI adapted, qwen3-coder 30B, horizon 12): tests passing per epoch. Dotted lines mark the report change (before epoch 5) and the test-tool change (before epoch 9). Lines are offset by up to 14 tests so that identical sequences stay visible. (a) Proposer v1, in which no evolving arm proposed a migration. (b, c) Proposer v2, seeds 0 and 1: TYPED and 1111 accepted both migrations, 0000 accepted none.}\label{fig:s7}
 \end{figure}
 The paired contrasts between arms under a stable (S0) and a shifting (S5) environment require the pilot and confirmatory runs, which have not been performed.
 \awaiting{paired S0 and S5 contrasts from the confirmatory runs}

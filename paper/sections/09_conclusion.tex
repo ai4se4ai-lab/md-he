@@ -5,8 +5,9 @@ The structural results show that the checks catch cross-component faults only wh
 The sequential editing study shows the clearest benefit so far.
 When a harness is changed repeatedly by an LLM, unchecked edits carry defects into every later version.
 Checked edits do not, provided that acceptance is judged against the incumbent and that change requests name their interfaces.
-Across three orders of changes and two editor models, this held with wide margins for the stronger editor and, under uniform lenient parsing, for the other, and a one-page notation reference removed the learnability failures of the first runs.
-Whether this integrity translates into better maintenance scores on SWE-CI is the question of the pilot and confirmatory runs, which come next.
+Across three orders of changes and three editor models from two families, this held with wide margins for the strongest editor and, under uniform lenient parsing, for the other two, and a one-page notation reference removed the learnability failures of the first runs.
+On SWE-CI with staged environment changes, this integrity did not by itself translate into better maintenance scores: the checked arms delivered every migration, but rollback, context capacity and the acceptance rule's tie-break decided the outcomes.
+The pilot and confirmatory runs test the stable and single-shift conditions at scale.
 
 \section*{Declarations}
 \noindent\textbf{Data and code availability.} \authorcheck{repository and archive DOI}\\

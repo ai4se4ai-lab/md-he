@@ -5,7 +5,7 @@ The seeded faults were written by the authors of the verifier, so detection rate
 In E2-seq the verifier also defines a faulty deployment.
 We therefore decide correctness with independent witnesses and confirm faults with runtime runs, but those runs use a fixture and a scripted model and reach only some paths.
 The witnesses and the change requests were written by the authors, and the second E2-seq run showed that under-specified requests defeat every arm.
-In v4 one request left outcome handling implicit and defeated every arm; we kept it unchanged rather than tune requests after seeing results.
+In v4 one request left outcome handling implicit and defeated every arm; we kept it unchanged rather than tune requests after seeing results, and report a rerun with an explicit request separately, as a post hoc analysis.
 \subsection{Internal validity}
 FIXED includes a composite derived from smoke debugging, which favours FIXED.
 Local model serving is not bitwise deterministic, which we observed directly.
@@ -15,7 +15,7 @@ All arms share the proposer, opportunities and budgets, and the integration test
 \subsection{External validity}
 Results come from small local models on Python repositories in an arm64 rebuild.
 Tasks without exact parity are excluded, which may bias task selection.
-E2-seq R1--R3 use one editor model and one chain of seven requests; v4 uses two local editor models of similar size and three orders of the same seven requests on one harness family.
+E2-seq R1--R3 use one editor model and one chain of seven requests; v4 uses three local editor models of similar size from two families and three orders of the same seven requests on one harness family.
 \subsection{Conclusion validity}
 The E2-seq R1--R3 seeds are repeated measures of one chain; for them we report counts only.
 For v4 we resample trajectories and pair contrasts by trajectory, but chains are treated as fixed, so the intervals do not cover other intent orders or harness families.

@@ -1,0 +1,1 @@
+{"text": "{\n  \"files\": [\n    \"src/claude_code_sdk/_internal/message_parser.py\",\n    \"src/claude_code_sdk/_internal/client.py\",\n    \"src/claude_code_sdk/client.py\"\n  ]\n}", "input_tokens": 1322, "output_tokens": 48, "model": "qwen3-coder:30b"}

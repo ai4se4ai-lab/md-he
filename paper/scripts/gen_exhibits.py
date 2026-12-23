@@ -351,8 +351,10 @@ def seqedit():
 
 
 V4_RUNS = {"27B": "20261221T014343_seqedit_qwen3.8_27b", "30B": "20261220T222308_seqedit_qwen3-coder_30b",
-           "30BL": "20261221T053347_seqedit_qwen3-coder_30b", "27BL": "20261221T062841_seqedit_qwen3.8_27b"}
-V4_LABEL = {"27B": "qwen3.8 27B", "30B": "qwen3-coder 30B (strict)", "30BL": "qwen3-coder 30B (lenient)"}
+           "30BL": "20261221T053347_seqedit_qwen3-coder_30b", "27BL": "20261221T062841_seqedit_qwen3.8_27b",
+           "DEV": "20261222T104914_seqedit_devstral_24b"}
+V4_LABEL = {"27B": "qwen3.8 27B", "30B": "qwen3-coder 30B (strict)", "30BL": "qwen3-coder 30B (lenient)",
+            "DEV": "devstral 24B (lenient)"}
 V4_ARM = {"PY": "Py", "DSL-U": "DSLU", "DSL-C": "DSLC", "TYPED": "Typed", "RULES": "Rules"}
 
 
@@ -367,7 +369,7 @@ def seqedit_v4():
     lines = [r"\begin{tabular}{llrrrrrrr}", r"\toprule",
              r"Editor & Arm & Deployed & Correct and valid (95\% CI) & Faulty: new/inherited & Final valid & "
              r"Final valid intents (95\% CI) & Deadlocks under faults & Tokens (k) \\", r"\midrule"]
-    for k in ("27B", "30B", "30BL"):
+    for k in ("27B", "30B", "30BL", "DEV"):
         r = res[k]
         fp = REPO / "artifacts" / "analysis" / f"seqedit_faults_{V4_RUNS[k]}.json"
         faults = json.loads(fp.read_text()) if fp.exists() else {}
@@ -382,16 +384,16 @@ def seqedit_v4():
                          f"({100*e:.0f}\\% [{100*lo:.0f}, {100*hi:.0f}]) & {a['faulty_introduced']}/{a['faulty_inherited']} & "
                          f"{a['final_valid']}/{r['trajectories']} & {fe:.2f} [{flo:.2f}, {fhi:.2f}] & {dl} & "
                          f"{a['tokens']/1000:.0f} \\\\")
-            if k in ("27B", "30BL"):
-                tag = ("A" if k == "27B" else "B") + V4_ARM[arm]
+            if k in ("27B", "30BL", "DEV"):
+                tag = {"27B": "A", "30BL": "B", "DEV": "D"}[k] + V4_ARM[arm]
                 mac(f"SeqV{tag}CV", a["correct_valid"]); mac(f"SeqV{tag}Faulty", a["faulty"])
                 mac(f"SeqV{tag}FinalValid", a["final_valid"]); mac(f"SeqV{tag}Tokens", round(a["tokens"] / 1000))
                 mac(f"SeqV{tag}FVI", f"{fe:.1f}")
-        if k != "30BL":
+        if k != "DEV":
             lines.append(r"\addlinespace")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (TAB / "seqedit_v4.tex").write_text("\n".join(lines) + "\n")
-    for k, tag in (("27B", "A"), ("30BL", "B"), ("30B", "S")):
+    for k, tag in (("27B", "A"), ("30BL", "B"), ("30B", "S"), ("DEV", "D")):
         for c, ct in (("DSL-C - PY", "DSLCPy"), ("DSL-C - DSL-U", "DSLCDSLU"), ("TYPED - PY", "TypedPy"),
                       ("RULES - PY", "RulesPy"), ("DSL-C - RULES", "DSLCRules"), ("DSL-C - TYPED", "DSLCTyped")):
             for meas, mt in (("cv_rate", "CV"), ("faulty_rate", "F")):
@@ -403,11 +405,59 @@ def seqedit_v4():
     (GEN / "seqedit_v4.json").write_text(json.dumps({"runs": V4_RUNS, "analysis": res}, indent=1, default=str))
 
 
+RAV_RUN = "20261222T213600_seqedit_qwen3.8_27b"  # explicit RegressionAwareValidation request (D23b)
+
+
+def seqedit_rav():
+    """Explicit-RAV run against the lenient qwen3.8 27B run whose cache it reused (separate run, D23)."""
+    from mdahe.analysis.seqedit_v4 import analyse
+    runs = REPO / "artifacts" / "runs"
+    if not (runs / RAV_RUN / "rows.jsonl").exists():
+        return
+    base, rav = analyse(runs / V4_RUNS["27BL"]), analyse(runs / RAV_RUN)
+    lines = [r"\begin{tabular}{lrrrrrr}", r"\toprule",
+             r"Arm & \multicolumn{2}{c}{Correct and valid} & \multicolumn{2}{c}{RAV correct and valid} & "
+             r"\multicolumn{2}{c}{Final valid intents} \\",
+             r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}",
+             r" & original & explicit & original & explicit & original & explicit \\", r"\midrule"]
+    for arm in base["arms"]:
+        b_, r_ = base["arms"][arm], rav["arms"][arm]
+        bi, ri = base["by_intent"]["RegressionAwareValidation"][arm], rav["by_intent"]["RegressionAwareValidation"][arm]
+        lines.append(f"{arm} & {b_['correct_valid']} & {r_['correct_valid']} & {bi[0]}/{bi[1]} & {ri[0]}/{ri[1]} & "
+                     f"{b_['final_valid_met_ci'][0]:.2f} & {r_['final_valid_met_ci'][0]:.2f} \\\\")
+        t = V4_ARM[arm]
+        mac(f"SeqRav{t}CV", r_["correct_valid"]); mac(f"SeqRav{t}RAV", ri[0])
+        mac(f"SeqRav{t}FinalValid", r_["final_valid"]); mac(f"SeqRav{t}FVI", f"{r_['final_valid_met_ci'][0]:.1f}")
+        mac(f"SeqRav{t}Faulty", r_["faulty"])
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "seqedit_rav.tex").write_text("\n".join(lines) + "\n")
+    for c, ct in (("DSL-C - PY", "DSLCPy"), ("DSL-C - DSL-U", "DSLCDSLU"), ("DSL-C - TYPED", "DSLCTyped"),
+                  ("TYPED - PY", "TypedPy"), ("RULES - PY", "RulesPy")):
+        for meas, mt in (("cv_rate", "CV"), ("faulty_rate", "F")):
+            e, lo, hi = rav["contrasts"][c][meas]
+            mac(f"SeqRav{ct}{mt}", f"{100*e:+.0f} [{100*lo:+.0f}, {100*hi:+.0f}]")
+    (GEN / "seqedit_rav.json").write_text(json.dumps({"run": RAV_RUN, "baseline": V4_RUNS["27BL"], "analysis": rav},
+                                                     indent=1, default=str))
+
+
+def s7():
+    """S7 staged-shift macros from artifacts/analysis/s7_summary.json (python -m mdahe.analysis.s7_report)."""
+    f = REPO / "artifacts" / "analysis" / "s7_summary.json"
+    if not f.exists():
+        return
+    s = json.loads(f.read_text())
+    mac("SSevenEpisodes", s["episodes"]); mac("SSevenTasks", len(s["tasks"]))
+    p = s["paired_evoscore"]["1111-0000"]
+    mac("SSevenDiff", f"{p['mean_diff']:+.3f}, 95% interval {p['ci95'][0]:+.3f} to {p['ci95'][1]:+.3f}")
+    q = s["paired_evoscore"]["FIXED-1111"]
+    mac("SSevenFixedDiff", f"{q['mean_diff']:+.3f}, 95% interval {q['ci95'][0]:+.3f} to {q['ci95'][1]:+.3f}")
+
+
 def main():
     GEN.mkdir(parents=True, exist_ok=True)
     TAB.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
-    parity(); matrix(); verifier_costs(); rules(); metamodel_stats(); tests(); fixture(); live(); seqedit(); seqedit_v4(); class_diagram()
+    parity(); matrix(); verifier_costs(); rules(); metamodel_stats(); tests(); fixture(); live(); seqedit(); seqedit_v4(); seqedit_rav(); s7(); class_diagram()
     evolution_exhibits()
     mac("GeneratedAt", time.strftime("%Y-%m-%d"))
     (GEN / "values.json").write_text(json.dumps(values, indent=2, default=str))

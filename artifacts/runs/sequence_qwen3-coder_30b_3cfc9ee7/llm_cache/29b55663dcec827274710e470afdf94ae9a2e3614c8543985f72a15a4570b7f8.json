@@ -1,0 +1,1 @@
+{"text": "```json\n{\n  \"files\": [\n    \"pynetbox/api.py\",\n    \"pynetbox/core/endpoint.py\",\n    \"pynetbox/models/dcim.py\"\n  ]\n}\n```", "input_tokens": 4527, "output_tokens": 42, "model": "qwen3-coder:30b"}

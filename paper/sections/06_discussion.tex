@@ -4,7 +4,7 @@ The live smoke run exposed a failure class that the initial harness could not ha
 The structural results show that most detection power comes from the capability and information components, where typed ports and report bindings live.
 The sequential editing study shows where the approach helps first.
 Each unchecked harness edit carried defects into the next, so a chain of plausible edits produced harnesses that met many intents and were all invalid.
-Checked edits advanced more slowly but never introduced a fault, and the extended study with three intent orders and two editors shows the same pattern with larger margins.
+Checked edits advanced more slowly but never introduced a fault, and the extended study with three intent orders and three editors from two model families shows the same pattern with larger margins.
 Acceptance must compare against the incumbent's own diagnostics, because once the environment moves, a checked editor that insists on a fully valid result stalls on an outdated harness that is itself defective.
 \subsection*{When checking pays off}
 Static checking costs milliseconds, and a single rejected candidate saves at least one replay epoch.
@@ -17,14 +17,24 @@ Two costs remain.
 A checked editor that cannot get a migration past the verifier keeps an outdated harness, which reads stale fields after the shift.
 And an unchecked editor can satisfy a request's visible interface while the component does nothing, as the vacuous regression checks show; neither a witness nor a fixture run reveals this, only a check of the data flow.
 
+\subsection*{Integrity is not maintenance}
+On SWE-CI with staged shifts, checking did what the editing study predicts: the checked arms delivered both migrations in every episode and never read a removed field.
+It did not improve maintenance outcomes, because migrations were not what limited them.
+Broken builds without rollback, localisation contexts too small for a flood of failures, and an acceptance rule that keeps the incumbent on ties decided the outcomes; FIXED, which has rollback and larger contexts from the start, did best.
+On marshmallow the verified migration even exposed a capacity defect that the stale harness had masked.
+Two consequences follow.
+The verifier's notion of validity should include capacity obligations, such as whether a context can hold what its sources deliver under a plausible failure count.
+And acceptance needs a tie-break that does not always favour the incumbent, because the replay could not distinguish rollback or context repair from doing nothing.
+
 \subsection*{Guidance for practitioners}
 \begin{itemize}
 \item Check every harness change before deployment, and accept it when it introduces no new diagnostic, rather than requiring a fully valid result.
-\item Write change requests that name the components, fields and states they expect, because an editor cannot infer interface names that a request leaves implicit.
+\item Write change requests that name the components, fields and states they expect, and the outcomes a new state must handle, because an editor cannot infer what a request leaves implicit; in E2-seq, stating outcome handling turned a request that defeated every arm into one that checked DSL editing met in 14 of 15 trajectories.
 \item Keep examples of every construct in the editor's prompt, because the construct without an example was the one that every representation failed, and a one-page reference removed the failure.
 \item Make the parser accept what the editor actually writes, uniformly for every representation, because format rejections turn checking into stalling.
 \item Watch for checked editors that stall on a migration; a stalled harness becomes defective when the environment moves.
 \item Expect the main return of modelling in repeated change under environment shifts, not in a stable setting, where the fixture showed identical behaviour.
+\item Do not read a valid harness as a sufficient one: give rollback on a broken build and enough localisation context priority over correct migration, and check context capacity as well as bindings.
 \end{itemize}
 
 \awaiting{interpretation of the confirmatory results and break-even analysis on SWE-CI}

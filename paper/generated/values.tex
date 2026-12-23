@@ -10,13 +10,13 @@
 \newcommand{\MatrixTenDetectAll}{2}
 \newcommand{\MatrixTenDetectNone}{644}
 \newcommand{\MatrixTenSeconds}{0.13}
-\newcommand{\VerifyMedianMsMax}{2.12}
+\newcommand{\VerifyMedianMsMax}{2.08}
 \newcommand{\VerifyObjectsHZero}{74}
 \newcommand{\NumPrimitiveRules}{36}
 \newcommand{\NumCompositeRules}{11}
 \newcommand{\NumClasses}{22}
 \newcommand{\NumInvariants}{30}
-\newcommand{\NumTests}{105}
+\newcommand{\NumTests}{111}
 \newcommand{\FixtureRun}{20261219T221134\_demo\_regression-memory}
 \newcommand{\LiveCohort}{smoke\_qwen3-coder\_30b\_914ac504}
 \newcommand{\LiveModel}{qwen3-coder 30b}
@@ -94,6 +94,31 @@
 \newcommand{\SeqVBRulesFinalValid}{0}
 \newcommand{\SeqVBRulesTokens}{939}
 \newcommand{\SeqVBRulesFVI}{0.0}
+\newcommand{\SeqVDPyCV}{5}
+\newcommand{\SeqVDPyFaulty}{99}
+\newcommand{\SeqVDPyFinalValid}{0}
+\newcommand{\SeqVDPyTokens}{900}
+\newcommand{\SeqVDPyFVI}{0.0}
+\newcommand{\SeqVDDSLUCV}{25}
+\newcommand{\SeqVDDSLUFaulty}{65}
+\newcommand{\SeqVDDSLUFinalValid}{0}
+\newcommand{\SeqVDDSLUTokens}{649}
+\newcommand{\SeqVDDSLUFVI}{0.0}
+\newcommand{\SeqVDDSLCCV}{55}
+\newcommand{\SeqVDDSLCFaulty}{12}
+\newcommand{\SeqVDDSLCFinalValid}{8}
+\newcommand{\SeqVDDSLCTokens}{845}
+\newcommand{\SeqVDDSLCFVI}{2.9}
+\newcommand{\SeqVDTypedCV}{39}
+\newcommand{\SeqVDTypedFaulty}{25}
+\newcommand{\SeqVDTypedFinalValid}{6}
+\newcommand{\SeqVDTypedTokens}{2167}
+\newcommand{\SeqVDTypedFVI}{1.5}
+\newcommand{\SeqVDRulesCV}{25}
+\newcommand{\SeqVDRulesFaulty}{15}
+\newcommand{\SeqVDRulesFinalValid}{4}
+\newcommand{\SeqVDRulesTokens}{1125}
+\newcommand{\SeqVDRulesFVI}{0.9}
 \newcommand{\SeqVADSLCPyCV}{+42 [+31, +53]}
 \newcommand{\SeqVADSLCPyF}{-60 [-71, -49]}
 \newcommand{\SeqVADSLCDSLUCV}{+50 [+41, +60]}
@@ -130,10 +155,61 @@
 \newcommand{\SeqVSDSLCRulesF}{+8 [+1, +14]}
 \newcommand{\SeqVSDSLCTypedCV}{-14 [-29, -1]}
 \newcommand{\SeqVSDSLCTypedF}{-23 [-35, -10]}
+\newcommand{\SeqVDDSLCPyCV}{+48 [+33, +62]}
+\newcommand{\SeqVDDSLCPyF}{-83 [-91, -74]}
+\newcommand{\SeqVDDSLCDSLUCV}{+29 [+13, +45]}
+\newcommand{\SeqVDDSLCDSLUF}{-50 [-64, -38]}
+\newcommand{\SeqVDTypedPyCV}{+32 [+21, +44]}
+\newcommand{\SeqVDTypedPyF}{-70 [-83, -58]}
+\newcommand{\SeqVDRulesPyCV}{+19 [+10, +30]}
+\newcommand{\SeqVDRulesPyF}{-80 [-88, -72]}
+\newcommand{\SeqVDDSLCRulesCV}{+29 [+13, +45]}
+\newcommand{\SeqVDDSLCRulesF}{-3 [-10, +5]}
+\newcommand{\SeqVDDSLCTypedCV}{+15 [-7, +36]}
+\newcommand{\SeqVDDSLCTypedF}{-12 [-30, +5]}
 \newcommand{\SeqVLenientSame}{identical}
+\newcommand{\SeqRavPyCV}{65}
+\newcommand{\SeqRavPyRAV}{7}
+\newcommand{\SeqRavPyFinalValid}{5}
+\newcommand{\SeqRavPyFVI}{2.3}
+\newcommand{\SeqRavPyFaulty}{40}
+\newcommand{\SeqRavDSLUCV}{57}
+\newcommand{\SeqRavDSLURAV}{5}
+\newcommand{\SeqRavDSLUFinalValid}{5}
+\newcommand{\SeqRavDSLUFVI}{2.3}
+\newcommand{\SeqRavDSLUFaulty}{48}
+\newcommand{\SeqRavDSLCCV}{101}
+\newcommand{\SeqRavDSLCRAV}{14}
+\newcommand{\SeqRavDSLCFinalValid}{15}
+\newcommand{\SeqRavDSLCFVI}{6.6}
+\newcommand{\SeqRavDSLCFaulty}{0}
+\newcommand{\SeqRavTypedCV}{83}
+\newcommand{\SeqRavTypedRAV}{10}
+\newcommand{\SeqRavTypedFinalValid}{11}
+\newcommand{\SeqRavTypedFVI}{4.7}
+\newcommand{\SeqRavTypedFaulty}{14}
+\newcommand{\SeqRavRulesCV}{73}
+\newcommand{\SeqRavRulesRAV}{2}
+\newcommand{\SeqRavRulesFinalValid}{13}
+\newcommand{\SeqRavRulesFVI}{4.7}
+\newcommand{\SeqRavRulesFaulty}{3}
+\newcommand{\SeqRavDSLCPyCV}{+34 [+20, +50]}
+\newcommand{\SeqRavDSLCPyF}{-38 [-53, -24]}
+\newcommand{\SeqRavDSLCDSLUCV}{+42 [+29, +55]}
+\newcommand{\SeqRavDSLCDSLUF}{-46 [-61, -30]}
+\newcommand{\SeqRavDSLCTypedCV}{+17 [+1, +35]}
+\newcommand{\SeqRavDSLCTypedF}{-13 [-26, -3]}
+\newcommand{\SeqRavTypedPyCV}{+17 [-9, +40]}
+\newcommand{\SeqRavTypedPyF}{-25 [-45, -4]}
+\newcommand{\SeqRavRulesPyCV}{+8 [-7, +24]}
+\newcommand{\SeqRavRulesPyF}{-35 [-50, -22]}
+\newcommand{\SSevenEpisodes}{110}
+\newcommand{\SSevenTasks}{11}
+\newcommand{\SSevenDiff}{+0.012, 95\% interval -0.034 to +0.070}
+\newcommand{\SSevenFixedDiff}{+0.215, 95\% interval +0.094 to +0.346}
 \newcommand{\CrossViewRefs}{5}
 \newcommand{\ObjectsHZero}{74}
 \newcommand{\ObjectsHOne}{77}
 \newcommand{\ObjectsHTwo}{88}
 \newcommand{\ObjectsHThree}{88}
-\newcommand{\GeneratedAt}{2026-12-21}
+\newcommand{\GeneratedAt}{2026-12-23}

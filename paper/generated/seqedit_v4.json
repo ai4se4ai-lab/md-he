@@ -3,7 +3,8 @@
   "27B": "20261221T014343_seqedit_qwen3.8_27b",
   "30B": "20261220T222308_seqedit_qwen3-coder_30b",
   "30BL": "20261221T053347_seqedit_qwen3-coder_30b",
-  "27BL": "20261221T062841_seqedit_qwen3.8_27b"
+  "27BL": "20261221T062841_seqedit_qwen3.8_27b",
+  "DEV": "20261222T104914_seqedit_devstral_24b"
  },
  "analysis": {
   "27B": {
@@ -2001,6 +2002,506 @@
      ],
      "RULES": [
       14,
+      15
+     ]
+    }
+   }
+  },
+  "DEV": {
+   "run": "20261222T104914_seqedit_devstral_24b",
+   "editor": "devstral:24b",
+   "trajectories": 15,
+   "arms": {
+    "PY": {
+     "deployed": 104,
+     "steps": 105,
+     "correct_valid": 5,
+     "faulty": 99,
+     "faulty_introduced": 15,
+     "faulty_inherited": 84,
+     "step1_ok": 15,
+     "final_valid": 0,
+     "final_valid_met_mean": 0.0,
+     "final_met_mean": 5.466666666666667,
+     "valid_prefix_mean": 0.3333333333333333,
+     "tokens": 900345,
+     "calls": 116,
+     "cv_rate_ci": [
+      0.047619047619047616,
+      0.01904761904761905,
+      0.08571428571428572
+     ],
+     "faulty_rate_ci": [
+      0.9428571428571428,
+      0.9047619047619048,
+      0.9809523809523809
+     ],
+     "final_valid_met_ci": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DSL-U": {
+     "deployed": 90,
+     "steps": 105,
+     "correct_valid": 25,
+     "faulty": 65,
+     "faulty_introduced": 10,
+     "faulty_inherited": 55,
+     "step1_ok": 12,
+     "final_valid": 0,
+     "final_valid_met_mean": 0.0,
+     "final_met_mean": 4.733333333333333,
+     "valid_prefix_mean": 1.4,
+     "tokens": 649342,
+     "calls": 151,
+     "cv_rate_ci": [
+      0.23809523809523808,
+      0.14285714285714285,
+      0.34285714285714286
+     ],
+     "faulty_rate_ci": [
+      0.6190476190476191,
+      0.5047619047619047,
+      0.7238095238095238
+     ],
+     "final_valid_met_ci": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "DSL-C": {
+     "deployed": 67,
+     "steps": 105,
+     "correct_valid": 55,
+     "faulty": 12,
+     "faulty_introduced": 0,
+     "faulty_inherited": 12,
+     "step1_ok": 13,
+     "final_valid": 8,
+     "final_valid_met_mean": 2.8666666666666667,
+     "final_met_mean": 4.466666666666667,
+     "valid_prefix_mean": 1.8,
+     "tokens": 844872,
+     "calls": 196,
+     "cv_rate_ci": [
+      0.5238095238095238,
+      0.38095238095238093,
+      0.6571428571428571
+     ],
+     "faulty_rate_ci": [
+      0.11428571428571428,
+      0.047619047619047616,
+      0.18095238095238095
+     ],
+     "final_valid_met_ci": [
+      2.8666666666666667,
+      1.4,
+      4.2
+     ]
+    },
+    "TYPED": {
+     "deployed": 73,
+     "steps": 105,
+     "correct_valid": 39,
+     "faulty": 25,
+     "faulty_introduced": 2,
+     "faulty_inherited": 23,
+     "step1_ok": 12,
+     "final_valid": 6,
+     "final_valid_met_mean": 1.5333333333333334,
+     "final_met_mean": 3.533333333333333,
+     "valid_prefix_mean": 1.1333333333333333,
+     "tokens": 2166865,
+     "calls": 189,
+     "cv_rate_ci": [
+      0.37142857142857144,
+      0.26666666666666666,
+      0.47619047619047616
+     ],
+     "faulty_rate_ci": [
+      0.23809523809523808,
+      0.12380952380952381,
+      0.3619047619047619
+     ],
+     "final_valid_met_ci": [
+      1.5333333333333334,
+      0.6666666666666666,
+      2.533333333333333
+     ]
+    },
+    "RULES": {
+     "deployed": 42,
+     "steps": 105,
+     "correct_valid": 25,
+     "faulty": 15,
+     "faulty_introduced": 2,
+     "faulty_inherited": 13,
+     "step1_ok": 7,
+     "final_valid": 4,
+     "final_valid_met_mean": 0.9333333333333333,
+     "final_met_mean": 2.533333333333333,
+     "valid_prefix_mean": 0.7333333333333333,
+     "tokens": 1125426,
+     "calls": 256,
+     "cv_rate_ci": [
+      0.23809523809523808,
+      0.14285714285714285,
+      0.34285714285714286
+     ],
+     "faulty_rate_ci": [
+      0.14285714285714285,
+      0.0761904761904762,
+      0.21904761904761905
+     ],
+     "final_valid_met_ci": [
+      0.9333333333333333,
+      0.2,
+      1.8
+     ]
+    }
+   },
+   "contrasts": {
+    "DSL-C - DSL-U": {
+     "cv_rate": [
+      0.2857142857142857,
+      0.13333333333333333,
+      0.44761904761904764
+     ],
+     "faulty_rate": [
+      -0.5047619047619047,
+      -0.638095238095238,
+      -0.38095238095238093
+     ],
+     "final_valid_met": [
+      2.8666666666666667,
+      1.4,
+      4.2
+     ]
+    },
+    "DSL-C - PY": {
+     "cv_rate": [
+      0.47619047619047616,
+      0.3333333333333333,
+      0.6190476190476191
+     ],
+     "faulty_rate": [
+      -0.8285714285714286,
+      -0.9142857142857143,
+      -0.7428571428571429
+     ],
+     "final_valid_met": [
+      2.8666666666666667,
+      1.4,
+      4.2
+     ]
+    },
+    "TYPED - PY": {
+     "cv_rate": [
+      0.3238095238095238,
+      0.20952380952380953,
+      0.4380952380952381
+     ],
+     "faulty_rate": [
+      -0.7047619047619048,
+      -0.8285714285714286,
+      -0.580952380952381
+     ],
+     "final_valid_met": [
+      1.5333333333333334,
+      0.6666666666666666,
+      2.533333333333333
+     ]
+    },
+    "RULES - PY": {
+     "cv_rate": [
+      0.19047619047619047,
+      0.09523809523809523,
+      0.29523809523809524
+     ],
+     "faulty_rate": [
+      -0.8,
+      -0.8761904761904762,
+      -0.7238095238095238
+     ],
+     "final_valid_met": [
+      0.9333333333333333,
+      0.2,
+      1.8
+     ]
+    },
+    "DSL-C - TYPED": {
+     "cv_rate": [
+      0.1523809523809524,
+      -0.06666666666666667,
+      0.3619047619047619
+     ],
+     "faulty_rate": [
+      -0.12380952380952381,
+      -0.29523809523809524,
+      0.047619047619047616
+     ],
+     "final_valid_met": [
+      1.3333333333333333,
+      -0.8,
+      3.4
+     ]
+    },
+    "DSL-C - RULES": {
+     "cv_rate": [
+      0.2857142857142857,
+      0.13333333333333333,
+      0.44761904761904764
+     ],
+     "faulty_rate": [
+      -0.02857142857142857,
+      -0.09523809523809523,
+      0.047619047619047616
+     ],
+     "final_valid_met": [
+      1.9333333333333333,
+      0.5333333333333333,
+      3.3333333333333335
+     ]
+    }
+   },
+   "by_chain": {
+    "A": {
+     "PY": {
+      "cv": 0,
+      "faulty": 35,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 5,
+      "faulty": 25,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 18,
+      "faulty": 4,
+      "final_valid": 3
+     },
+     "TYPED": {
+      "cv": 11,
+      "faulty": 12,
+      "final_valid": 2
+     },
+     "RULES": {
+      "cv": 9,
+      "faulty": 6,
+      "final_valid": 2
+     }
+    },
+    "B": {
+     "PY": {
+      "cv": 0,
+      "faulty": 34,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 5,
+      "faulty": 25,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 20,
+      "faulty": 2,
+      "final_valid": 3
+     },
+     "TYPED": {
+      "cv": 17,
+      "faulty": 5,
+      "final_valid": 2
+     },
+     "RULES": {
+      "cv": 6,
+      "faulty": 4,
+      "final_valid": 2
+     }
+    },
+    "C": {
+     "PY": {
+      "cv": 5,
+      "faulty": 30,
+      "final_valid": 0
+     },
+     "DSL-U": {
+      "cv": 15,
+      "faulty": 15,
+      "final_valid": 0
+     },
+     "DSL-C": {
+      "cv": 17,
+      "faulty": 6,
+      "final_valid": 2
+     },
+     "TYPED": {
+      "cv": 11,
+      "faulty": 8,
+      "final_valid": 2
+     },
+     "RULES": {
+      "cv": 10,
+      "faulty": 5,
+      "final_valid": 0
+     }
+    }
+   },
+   "by_intent": {
+    "RegressionEvidence": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      11,
+      15
+     ],
+     "DSL-C": [
+      13,
+      15
+     ],
+     "TYPED": [
+      11,
+      15
+     ],
+     "RULES": [
+      6,
+      15
+     ]
+    },
+    "RegressionAwareValidation": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      0,
+      15
+     ],
+     "DSL-C": [
+      0,
+      15
+     ],
+     "TYPED": [
+      0,
+      15
+     ],
+     "RULES": [
+      0,
+      15
+     ]
+    },
+    "ReportSchemaMigration": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      3,
+      15
+     ],
+     "DSL-C": [
+      8,
+      15
+     ],
+     "TYPED": [
+      4,
+      15
+     ],
+     "RULES": [
+      6,
+      15
+     ]
+    },
+    "ReplaceObsoleteTestTool": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      2,
+      15
+     ],
+     "DSL-C": [
+      8,
+      15
+     ],
+     "TYPED": [
+      6,
+      15
+     ],
+     "RULES": [
+      4,
+      15
+     ]
+    },
+    "PatchApplyRecovery": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      1,
+      15
+     ],
+     "DSL-C": [
+      5,
+      15
+     ],
+     "TYPED": [
+      3,
+      15
+     ],
+     "RULES": [
+      0,
+      15
+     ]
+    },
+    "LocalizationContextRepair": {
+     "PY": [
+      5,
+      15
+     ],
+     "DSL-U": [
+      5,
+      15
+     ],
+     "DSL-C": [
+      11,
+      15
+     ],
+     "TYPED": [
+      9,
+      15
+     ],
+     "RULES": [
+      9,
+      15
+     ]
+    },
+    "RollbackOnBrokenBuild": {
+     "PY": [
+      0,
+      15
+     ],
+     "DSL-U": [
+      3,
+      15
+     ],
+     "DSL-C": [
+      10,
+      15
+     ],
+     "TYPED": [
+      6,
+      15
+     ],
+     "RULES": [
+      0,
       15
      ]
     }

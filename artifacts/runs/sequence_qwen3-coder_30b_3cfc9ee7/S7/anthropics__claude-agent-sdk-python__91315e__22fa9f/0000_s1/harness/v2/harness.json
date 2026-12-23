@@ -1,0 +1,10 @@
+{
+  "mask": "0000",
+  "version": 2,
+  "parent": "04d68e4f5b1b3dbc4580181385505e6278b614201d7418da7d5bafe95d3822e8",
+  "digest": "0de7cc41cdd03ad9d72bf8c46904bf1e81f6dce747e7e4a2e95a82b15c4e25c9",
+  "meta": {
+    "intent": "ReportSchemaMigration",
+    "epoch": 4
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "mask": "0001",
+  "version": 1,
+  "parent": "73fbcc7eded6c2e908284f1c91623dcd2326909faee214f3ad352c1802ccaca3",
+  "digest": "ce43ea6ac9be8f85354b143ef864944716a86a67612b580a7d4229a2feca8ad6",
+  "meta": {
+    "intent": "ExposeTestSpecification",
+    "epoch": 4
+  }
+}

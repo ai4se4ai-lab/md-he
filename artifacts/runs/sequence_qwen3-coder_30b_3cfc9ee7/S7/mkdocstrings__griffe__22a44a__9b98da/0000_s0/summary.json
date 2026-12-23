@@ -1,0 +1,88 @@
+{
+  "task": "mkdocstrings__griffe__22a44a__9b98da",
+  "arm": "0000",
+  "mask": "0000",
+  "seed": 0,
+  "condition": "S7",
+  "init_pass": 14,
+  "target_pass": 88,
+  "sequence": [
+    14,
+    14,
+    14,
+    14,
+    14,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": -0.08333333333333331,
+    "Resolved": 0.0,
+    "Zero_reg.": 0.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 2,
+    "tests_ever_lost": 2,
+    "ever_passed_not_final": 2
+  },
+  "running_quality": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.14285714285714285,
+    -0.14285714285714285,
+    -0.14285714285714285,
+    -0.14285714285714285,
+    -0.14285714285714285,
+    -0.14285714285714285,
+    -0.14285714285714285
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": null,
+  "versions": [
+    {
+      "version": 0,
+      "digest": "aacf2051e8ccf2c908b3755e772cdf7f4ab5a3f4befef67c0192e3644ff7f2d9",
+      "epoch": 0
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 20,
+      "tokens": 51055,
+      "test_runs": 3,
+      "tool_calls": 20,
+      "seconds": 125.89657385399914
+    },
+    "evolution": {
+      "llm_calls": 50,
+      "tokens": 127797,
+      "test_runs": 9,
+      "proposal_tokens": 0,
+      "check_seconds": 0.017960142009542324,
+      "replay_seconds": 205.3951579100103,
+      "candidates": 10,
+      "rejected_static": 0,
+      "rejected_conventional": 0,
+      "rejected_empirical": 10,
+      "precondition_failures": 0,
+      "accepted": 0,
+      "opportunities": 5,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 16,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 355.2202595550043,
+  "terminal": "complete"
+}

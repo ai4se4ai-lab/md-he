@@ -58,7 +58,7 @@ A fifth arm, TYPED, writes typed graph operations checked by the full verifier.
 Every prompt includes a one-page reference: an unrelated example harness that uses every construct, rendered in the arm's own notation (the metamodel and example operations for TYPED; RULES keeps its rule catalogue).
 Every request ends with the same sentence asking the editor to keep earlier changes consistent with the current environment.
 Seeds change the order of views, objects and rule catalogue in the prompt.
-Two editor models, qwen3-coder 30B and qwen3.8 27B, each run three chains with five seeds and five arms, for 1,050 edit steps.
+Two editor models, qwen3-coder 30B and qwen3.8 27B, each run three chains with five seeds and five arms, for 1,050 edit steps; a third editor from another model family, devstral 24B, ran the same design afterwards with lenient parsing (525 steps, deviation D23).
 We resample trajectories (chain and seed) with a percentile bootstrap ($B=10{,}000$) and pair arm contrasts by trajectory; three chains are too few to resample, so chain-level results are descriptive.
 After the first run, the view parser was made to accept answers without code fences, identically for all text arms, and both editors were rerun; the first runs remain the primary record.
 A fault-injection probe complements the runtime probe: the programmer's targeted test runs time out, fail to collect, report an infrastructure error or keep failing, and we record deadlocks.

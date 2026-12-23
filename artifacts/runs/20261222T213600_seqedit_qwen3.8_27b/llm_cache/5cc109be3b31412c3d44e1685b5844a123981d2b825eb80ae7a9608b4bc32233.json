@@ -1,0 +1,1 @@
+{"text": "[\n  {\n    \"rule\": \"SetTokenLimit\",\n    \"params\": {\n      \"ctx\": \"LocalizeCtx\",\n      \"tokens\": 5000\n    }\n  },\n  {\n    \"rule\": \"SetSourcePriority\",\n    \"params\": {\n      \"ctx\": \"LocalizeCtx\",\n      \"src\": \"files\",\n      \"priority\": 5\n    }\n  }\n]", "input_tokens": 2899, "output_tokens": 99, "model": "qwen3.8:27b"}

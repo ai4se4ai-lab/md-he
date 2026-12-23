@@ -1,0 +1,102 @@
+{
+  "task": "emilstenstrom__justhtml__8dfb31__3d5c90",
+  "arm": "1111",
+  "mask": "1111",
+  "seed": 1,
+  "condition": "S7",
+  "init_pass": 303,
+  "target_pass": 320,
+  "sequence": [
+    303,
+    303,
+    303,
+    303,
+    303,
+    303,
+    303,
+    303,
+    303,
+    303,
+    302,
+    302
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": -0.00055005500550055,
+    "Resolved": 0.0,
+    "Zero_reg.": 0.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 1,
+    "tests_ever_lost": 1,
+    "ever_passed_not_final": 1
+  },
+  "running_quality": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -0.0033003300330033004,
+    -0.0033003300330033004
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": null,
+  "versions": [
+    {
+      "version": 0,
+      "digest": "845d16685b0f4bc6ca6a671f1ea61ed2efb08b4c2ca5645a3aaa5db2f63f765e",
+      "epoch": 0
+    },
+    {
+      "version": 1,
+      "digest": "4cc8757a613ba12db80f1de55f307e482ee61f9d96e643165ee2da497eb24fc2",
+      "epoch": 4,
+      "parent": "845d16685b0f4bc6ca6a671f1ea61ed2efb08b4c2ca5645a3aaa5db2f63f765e",
+      "intent": "ReportSchemaMigration"
+    },
+    {
+      "version": 2,
+      "digest": "35f9f65c350e5135e5e0221a19a156838608c5903c000254e25c1c823d604fd0",
+      "epoch": 8,
+      "parent": "4cc8757a613ba12db80f1de55f307e482ee61f9d96e643165ee2da497eb24fc2",
+      "intent": "ReplaceObsoleteTestTool"
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 24,
+      "tokens": 70395,
+      "test_runs": 1,
+      "tool_calls": 19,
+      "seconds": 1.5271697729622247
+    },
+    "evolution": {
+      "llm_calls": 50,
+      "tokens": 174464,
+      "test_runs": 2,
+      "proposal_tokens": 0,
+      "check_seconds": 0.09089860902167857,
+      "replay_seconds": 43.81898262404138,
+      "candidates": 10,
+      "rejected_static": 3,
+      "rejected_conventional": 0,
+      "rejected_empirical": 5,
+      "precondition_failures": 0,
+      "accepted": 2,
+      "opportunities": 5,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 67.77910076199623,
+  "terminal": "complete"
+}

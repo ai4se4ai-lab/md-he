@@ -1,0 +1,9 @@
+budget llm 8 tokens 60000 tools 30 tests 3 wall 1800 exhaust Failed {
+  alloc analysis llm 2
+  alloc repair llm 4
+  alloc validation tests 2 reserved
+}
+
+governance permissions [read_repo, write_repo, exec_tests, restore_repo] scope ["**", "!tests/**"] {
+  gate SubmitGate require_validation guard Submit via RegressionCheck
+}

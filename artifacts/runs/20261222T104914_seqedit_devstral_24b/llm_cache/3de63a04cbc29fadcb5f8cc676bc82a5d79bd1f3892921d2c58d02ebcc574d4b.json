@@ -1,0 +1,1 @@
+{"text": "[\n  {\"rule\": \"RebindSourceField\", \"params\": {\"ctx\": \"LocalizeCtx\", \"src\": \"latest\", \"field\": \"failures[].test.id\"}},\n  {\"rule\": \"RebindSourceField\", \"params\": {\"ctx\": \"PatchCtx\", \"src\": \"latest\", \"field\": \"failures[].test.id\"}}\n]", "input_tokens": 4132, "output_tokens": 80, "model": "devstral:24b"}

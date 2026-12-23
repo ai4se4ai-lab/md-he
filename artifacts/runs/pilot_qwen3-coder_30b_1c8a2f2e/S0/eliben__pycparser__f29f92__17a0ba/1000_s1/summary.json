@@ -1,0 +1,87 @@
+{
+  "task": "eliben__pycparser__f29f92__17a0ba",
+  "arm": "1000",
+  "mask": "1000",
+  "seed": 1,
+  "condition": "S0",
+  "init_pass": 93,
+  "target_pass": 99,
+  "sequence": [
+    93,
+    55,
+    55,
+    55,
+    55,
+    55,
+    55,
+    0
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": -0.4314516129032258,
+    "Resolved": 0.0,
+    "Zero_reg.": 0.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 93,
+    "tests_ever_lost": 93,
+    "ever_passed_not_final": 93
+  },
+  "running_quality": [
+    0.0,
+    -0.40860215053763443,
+    -0.40860215053763443,
+    -0.40860215053763443,
+    -0.40860215053763443,
+    -0.40860215053763443,
+    -0.40860215053763443,
+    -1.0
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": null,
+  "versions": [
+    {
+      "version": 0,
+      "digest": "3f4001c8dfc9f58c17b460d7ed446638b0db61e0862ccd7435cda418f14e93b8",
+      "epoch": 0
+    },
+    {
+      "version": 1,
+      "digest": "87593e86ed82234907f7bd23b2d2e3f7dd11076946d2a72ec51db5917f4dd287",
+      "epoch": 4,
+      "parent": "3f4001c8dfc9f58c17b460d7ed446638b0db61e0862ccd7435cda418f14e93b8",
+      "intent": "ExposeTestSpecification"
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 16,
+      "tokens": 51113,
+      "test_runs": 7,
+      "tool_calls": 27,
+      "seconds": 16.161156146001304
+    },
+    "evolution": {
+      "llm_calls": 38,
+      "tokens": 123747,
+      "test_runs": 13,
+      "proposal_tokens": 0,
+      "check_seconds": 0.023285422008484602,
+      "replay_seconds": 93.69713468494592,
+      "candidates": 6,
+      "rejected_static": 0,
+      "rejected_conventional": 0,
+      "rejected_empirical": 5,
+      "precondition_failures": 0,
+      "accepted": 1,
+      "opportunities": 3,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 147.2947238929919,
+  "terminal": "complete"
+}

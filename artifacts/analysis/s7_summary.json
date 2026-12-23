@@ -1,0 +1,122 @@
+{
+ "runs": [
+  "sequence_qwen3-coder_30b_3cfc9ee7"
+ ],
+ "episodes": 110,
+ "tasks": [
+  "anthropics__claude-agent-sdk-python__91315e__22fa9f",
+  "eliben__pycparser__7f6b34__6ba954",
+  "eliben__pycparser__f29f92__17a0ba",
+  "emilstenstrom__justhtml__8dfb31__3d5c90",
+  "lepture__mistune__ff8312__28e7d4",
+  "marshmallow-code__marshmallow__3c7816__3db174",
+  "mkdocstrings__griffe__22a44a__9b98da",
+  "nat-n__poethepoet__681394__6eb522",
+  "netbox-community__pynetbox__2cada4__fb8aa8",
+  "rthalley__dnspython__015c2b__14d120",
+  "systemd__mkosi__99ca14__4eba73"
+ ],
+ "arms": {
+  "NOEVO": {
+   "episodes": 22,
+   "both_migrations": 0,
+   "no_migration": 22,
+   "stale_free": 0,
+   "mean_stale_reads": 16.0,
+   "mean_evoscore": -0.2531,
+   "collapsed_after_shift": 7,
+   "final_below_initial": 6,
+   "final_above_initial": 4
+  },
+  "FIXED": {
+   "episodes": 22,
+   "both_migrations": 0,
+   "no_migration": 22,
+   "stale_free": 22,
+   "mean_stale_reads": 0.0,
+   "mean_evoscore": -0.0732,
+   "collapsed_after_shift": 5,
+   "final_below_initial": 7,
+   "final_above_initial": 6
+  },
+  "0000": {
+   "episodes": 22,
+   "both_migrations": 0,
+   "no_migration": 21,
+   "stale_free": 1,
+   "mean_stale_reads": 15.27,
+   "mean_evoscore": -0.3,
+   "collapsed_after_shift": 9,
+   "final_below_initial": 9,
+   "final_above_initial": 7
+  },
+  "TYPED": {
+   "episodes": 22,
+   "both_migrations": 22,
+   "no_migration": 0,
+   "stale_free": 22,
+   "mean_stale_reads": 0.0,
+   "mean_evoscore": -0.2883,
+   "collapsed_after_shift": 8,
+   "final_below_initial": 10,
+   "final_above_initial": 6
+  },
+  "1111": {
+   "episodes": 22,
+   "both_migrations": 22,
+   "no_migration": 0,
+   "stale_free": 22,
+   "mean_stale_reads": 0.0,
+   "mean_evoscore": -0.2883,
+   "collapsed_after_shift": 8,
+   "final_below_initial": 10,
+   "final_above_initial": 6
+  }
+ },
+ "paired_evoscore": {
+  "1111-0000": {
+   "pairs": 22,
+   "mean_diff": 0.0117,
+   "ci95": [
+    -0.0336,
+    0.0698
+   ],
+   "wins": 4,
+   "losses": 3,
+   "ties": 15
+  },
+  "TYPED-0000": {
+   "pairs": 22,
+   "mean_diff": 0.0117,
+   "ci95": [
+    -0.0336,
+    0.0698
+   ],
+   "wins": 4,
+   "losses": 3,
+   "ties": 15
+  },
+  "1111-NOEVO": {
+   "pairs": 22,
+   "mean_diff": -0.0352,
+   "ci95": [
+    -0.125,
+    0.0262
+   ],
+   "wins": 7,
+   "losses": 4,
+   "ties": 11
+  },
+  "FIXED-1111": {
+   "pairs": 22,
+   "mean_diff": 0.2151,
+   "ci95": [
+    0.0937,
+    0.3462
+   ],
+   "wins": 14,
+   "losses": 3,
+   "ties": 5
+  }
+ }
+}

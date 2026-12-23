@@ -1,0 +1,1 @@
+{"text": "{\n  \"files\": [\n    \"dns/ipv4.py\",\n    \"dns/ipv6.py\",\n    \"dns/name.py\"\n  ]\n}", "input_tokens": 5566, "output_tokens": 32, "model": "qwen3-coder:30b"}

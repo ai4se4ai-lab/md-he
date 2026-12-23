@@ -1,0 +1,1 @@
+{"text": "{\n  \"files\": [\n    \"poethepoet/task/sequence.py\",\n    \"poethepoet/task/base.py\",\n    \"poethepoet/app.py\"\n  ]\n}", "input_tokens": 1640, "output_tokens": 40, "model": "qwen3-coder:30b"}

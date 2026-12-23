@@ -534,7 +534,7 @@ RULES  s*  -  -  D+  D+  -  -  -
 - Seeds are not independent tasks, so no significance test is reported.
 - The runtime probe uses a scripted provider on a fixture, so it exercises only the paths that the fixture reaches. For example, the ApplyPatch-error deadlock that the verifier reports for PY in R3 is never triggered there.
 
-### 5.9 Extended sequential-editing study (E2-seq v4): three chains, two editors, five arms
+### 5.9 Extended sequential-editing study (E2-seq v4): three chains, three editors, five arms
 
 **Why this experiment.** E2-seq R3 (5.8) used one chain, one editor and three seeds. Every arm failed step 1 because no example showed the memory construct, and the seeds often coincided. v4 is the RQ1 design planned in 8.1. It tests whether the R3 pattern holds when those limits are removed.
 
@@ -657,13 +657,51 @@ DSL-C's runtime defects fall from 13 of 15 to 3 of 15 once its answers are no lo
    - We keep the request as written. Rewriting it after seeing the results would tune the experiment.
 7. **The runtime picture is mixed and is reported as such.**
    - **Stale reads come from checked arms that stalled.** The checked arms' runtime defects are stale reads in final harnesses where a schema migration was never deployed: the checker rejected every attempt, and the old harness reads obsolete report fields after the shift. This is the stall cost already seen in R1, now in trajectories where the migration was rejected. It is concentrated in `qwen3-coder:30b`'s strict run, where most DSL answers were rejected unparsed.
-   - **Deadlocks occur only in unchecked harnesses.** The fault injection deadlocked 13 unchecked harnesses with `qwen3-coder:30b` (strict run; 10 in the lenient run) and 1 with `qwen3.8:27b`. It deadlocked no checked harness and no oracle harness in any run.
+   - **Deadlocks occur only in unchecked harnesses.** The fault injection deadlocked 13 unchecked harnesses with `qwen3-coder:30b` (strict run; 10 in the lenient run) and 1 with `qwen3.8:27b`. With `devstral:24b` it deadlocked 19 (PY 9, DSL-U 10). It deadlocked no checked harness and no oracle harness in any run.
    - **The fixture cannot reach the unchecked arms' main fault.** For `qwen3.8:27b`, the RegressionCheck is vacuous, so the fixture never reaches the faulty state. The plain probe therefore shows PY as clean, although the requested validation does nothing.
-8. **Cost.** With `qwen3.8:27b`, DSL-C used 495k tokens for 86 valid deployments, against PY's 740k for 42 correct-and-valid ones. Checking with a compact DSL was the cheapest route to valid harnesses. TYPED was the most expensive arm with both editors.
+8. **Live-regression probe (D23, fixture).** In every epoch, one previously passing test fails at its first run.
+   - The oracle harnesses detected the regression in 9 of 9 epochs.
+   - No checked final harness (DSL-C, TYPED, RULES) detected it with any editor. None of them has a regression check, because RegressionAwareValidation never passed the verifier.
+   - Some unchecked finals with a live check did detect it: PY 3 of 15 and DSL-U 1 of 15 (qwen3-coder:30b strict); PY 3 and DSL-U 2 (lenient); DSL-U 1 (qwen3.8:27b); PY 6 and DSL-U 11 (devstral:24b).
+   - Of these 27 detecting finals, 26 deadlock under injected tool faults. One devstral DSL-U final both detects the regression and survives the faults.
+   - Checking traded a missing feature for the absence of faults. Records: `artifacts/analysis/seqedit_regression_*.json`.
+9. **Third editor family (`devstral:24b`, Mistral family, lenient parsing, D23; run `20261222T104914_seqedit_devstral_24b`).** It was the weakest of the three editors, and the ordering held.
+
+   | Arm | Deployed | Correct and valid (95% CI) | Faulty: new / inherited | Final valid | Final valid intents |
+   |---|---|---|---|---|---|
+   | PY | 104/105 | 5 (5% [2, 9]) | 15 / 84 | 0/15 | 0.00 |
+   | DSL-U | 90/105 | 25 (24% [14, 34]) | 10 / 55 | 0/15 | 0.00 |
+   | DSL-C | 67/105 | 55 (52% [38, 66]) | 0 / 12 | 8/15 | 2.87 [1.40, 4.20] |
+   | TYPED | 73/105 | 39 (37% [27, 48]) | 2 / 23 | 6/15 | 1.53 [0.67, 2.53] |
+   | RULES | 42/105 | 25 (24% [14, 34]) | 2 / 13 | 4/15 | 0.93 [0.20, 1.80] |
+
+   - Paired contrasts (percentage points): DSL-C − PY in the correct-and-valid rate +48 [+33, +62], with −83 [−91, −74] fewer faulty deployments; DSL-C − DSL-U +29 [+13, +45]; TYPED − PY +32 [+21, +44]; RULES − PY +19 [+10, +30]. DSL-C − TYPED is +15 [−7, +36], which does not exclude zero.
+   - The four "new" faults in checked arms (TYPED 2, RULES 2) all fall at the report-migration step (S0 → S1), and their only diagnostics are the report bindings. Takeaway 2 therefore holds for all three editors.
+   - PY was invalid after step 1 in 10 of 15 trajectories and in all 15 from step 2. Its only correct and valid edits were five LocalizationContextRepair steps.
+   - devstral wired the memory store into 15 of its 30 unchecked RegressionChecks (qwen3.8:27b: 1 of 30). This explains why more of its unchecked finals detect the live regression, and almost all of them deadlock.
+   - Tokens: TYPED again the most expensive (2.17 M).
+
+10. **Explicit RegressionAwareValidation request (D23b, post hoc, separate run `20261222T213600_seqedit_qwen3.8_27b`).** The request now states the memory read, routing of the tool's timeout and error outcomes, a fallback after the retry bound and a reserve of test runs. qwen3.8:27b, lenient parsing, recorded completions reused for identical prompts.
+
+   | Arm | Correct and valid (original → explicit) | RAV correct and valid | Final valid | Final valid intents | Live regression detected / deadlock under faults |
+   |---|---|---|---|---|---|
+   | PY | 42 → 65 | 0 → 7 of 15 | 0 → 5 | 0.00 → 2.27 | 15 / 7 |
+   | DSL-U | 33 → 57 | 0 → 5 | 0 → 5 | 0.00 → 2.33 | 15 / 2 |
+   | DSL-C | 86 → 101 | 0 → 14 | 15 → 15 | 5.73 → 6.60 | 14 / 0 |
+   | TYPED | 73 → 83 | 0 → 10 | 11 → 11 | 4.40 → 4.73 | 10 / 0 |
+   | RULES | 75 → 73 | 0 → 2 | 13 → 13 | 4.87 → 4.67 | 7 / 0 |
+
+   - DSL-C − PY +34 [+20, +50] points in correct-and-valid rate (faulty −38 [−53, −24]); DSL-C − TYPED +17 [+1, +35]; TYPED − PY +17 [−9, +40] and RULES − PY +8 [−7, +24] no longer exclude zero.
+   - The precise request removed the checked arms' cost (the missing feature) but not the unchecked arms' cost (deadlocks): DSL-C is the only arm whose finals almost all detect the regression without deadlocking.
+   - Checked-arm runtime defects are again stale reads in finals that never completed the report migration (TYPED 4, RULES 2).
+   - RULES rarely realised RAV (2 of 15); why has not been analysed yet.
+   - Reading: request precision matters to every arm. It narrows, but does not remove, the advantage of checked DSL editing.
+
+11. **Cost.** With `qwen3.8:27b`, DSL-C used 495k tokens for 86 valid deployments, against PY's 740k for 42 correct-and-valid ones. Checking with a compact DSL was the cheapest route to valid harnesses. TYPED was the most expensive arm with both editors.
 
 **Limits.**
 
-- Two local editor models, both in the 27–30B class.
+- Three local editor models from two families (Qwen, Mistral), all in the 24–30B class.
 - One synthetic harness family and seven intents, with change requests written by the authors.
 - The verifier defines "valid", and the authors wrote it. The witnesses and the probes are independent of the verifier but cover fewer properties.
 - The runtime probes run on one fixture with a scripted provider.
@@ -722,7 +760,38 @@ DSL-C's runtime defects fall from 13 of 15 to 3 of 15 once its answers are no lo
 - The replay's tie rule blocks both repairs. These are properties of the frozen acceptance rule and of the 1,500-token localisation budget, not of the representation.
 - H-seq3 is **not supported** on this episode. 1111 removed the stale reads, as the editing study predicts, but lost more tests than 0000.
 
-**Limits.** One task, one seed per run, one model. The pre-shift gain is 2 tests out of 21. Step 2 (S7 on all 11 tasks, 2 seeds) is in `artifacts/logs/seq_s7v2_all_20261221T160129.log`.
+**Step 2: S7 on all 11 parity tasks, seeds 0 and 1 (proposer v2, 110 episodes).**
+- **Runs:** `sequence_qwen3-coder_30b_3cfc9ee7`. It holds 73 episodes copied from `..._8448dee5`, whose session ended mid-run (see `PROVENANCE.txt`), plus 37 resumed episodes.
+- **Analysis:** `python -m mdahe.analysis.s7_report`, written to `artifacts/analysis/s7_summary.{json,md}`.
+- **Figures:** paper Figs. s7tasks and s7.
+| Arm | Episodes | Both migrations | No migration | Stale-free | Mean stale reads | Mean EvoScore | Collapsed to 0 after shift | Final < initial | Final > initial |
+|---|---|---|---|---|---|---|---|---|---|
+| NOEVO | 22 | 0 | 22 | 0 | 16.0 | -0.2531 | 7 | 6 | 4 |
+| FIXED | 22 | 0 | 22 | 22 | 0.0 | -0.0732 | 5 | 7 | 6 |
+| 0000 | 22 | 0 | 21 | 1 | 15.27 | -0.3000 | 9 | 9 | 7 |
+| TYPED | 22 | 22 | 0 | 22 | 0.0 | -0.2883 | 8 | 10 | 6 |
+| 1111 | 22 | 22 | 0 | 22 | 0.0 | -0.2883 | 8 | 10 | 6 |
+
+| Paired EvoScore | Pairs | Mean difference [95% CI] | Wins / losses / ties |
+|---|---|---|---|
+| 1111-0000 | 22 | +0.0117 [-0.0336, +0.0698] | 4 / 3 / 15 |
+| TYPED-0000 | 22 | +0.0117 [-0.0336, +0.0698] | 4 / 3 / 15 |
+| 1111-NOEVO | 22 | -0.0352 [-0.1250, +0.0262] | 7 / 4 / 11 |
+| FIXED-1111 | 22 | +0.2151 [+0.0937, +0.3462] | 14 / 3 / 5 |
+
+1. **Checked arms delivered the migrations every time:** 1111 and TYPED accepted both in 22 of 22 episodes, with 0 stale reads. 0000 migrated in 1 of 22 and averaged 15.3 stale reads.
+2. **TYPED and 1111 are identical.** Each intent is realised by the same rule application, and TYPED's typed operations rebuild the same model, so under common random numbers the trajectories coincide.
+3. **No outcome difference from checking:** 1111 − 0000 EvoScore was +0.012 (95% CI −0.034 to +0.070), with 15 of 22 pairs tied.
+4. **FIXED was best:** FIXED − 1111 was +0.215 (95% CI +0.094 to +0.346), with FIXED winning 14 of 22 pairs. It carries rollback and larger contexts from epoch 0.
+5. **Losses came from builds that broke and were never restored:** dnspython, both pycparser tasks, claude-agent-sdk (seed 1) and marshmallow (seed 0). FIXED also collapsed on dnspython and pycparser-1.
+6. **The one clear gain from evolution was on pynetbox.** Every evolving arm accepted LocalizationContextRepair at epoch 6 and rose from 11 to 18 passing tests, the level FIXED reached at epoch 1.
+
+**Reading.**
+- On SWE-CI with staged shifts, checking reliably delivers migrations, but migrations were not the binding constraint.
+- Rollback, context capacity and the replay's tie rule decide the outcomes.
+- H-seq3 is **not supported** (22 pairs).
+
+**Limits.** One model, two seeds, horizon 12, the frozen rule-based proposer.
 
 ---
 
@@ -835,8 +904,9 @@ Wall-clock times of replays are not comparable across arms within a cohort. The 
 Status: the floor effect is partly escaped (5.7), and the sequential-editing study is done at RQ1 scale (5.8, 5.9).
 
 1. **E2-seq v4: done (5.9).** Second editor, chains B and C, language reference, TYPED arm, 5 seeds with seed-dependent ordering, 1,050 edit steps, paired trajectory bootstrap. Follow-ups:
-   - a third editor from a different model family, and a chain where the shift steps require the migration (to measure the stall cost of F26 directly);
-   - a fixture path that exercises RegressionCheck with a live memory, so the fault probe can reach the faults that F25 hides;
+   - DONE: a third editor from a different model family (`devstral:24b`, 5.9 item 9). Still open: a chain where the shift steps require the migration (to measure the stall cost of F26 directly);
+   - DONE: a fixture path that exercises RegressionCheck with a live memory (live-regression probe, 5.9 item 8);
+   - DONE: explicit RegressionAwareValidation request with `qwen3.8:27b` (D23b), reported as a separate run (5.9 item 10);
    - mutation-generated harness families (E3), to address the single-family limit.
 2. **Run the S7 sequence profile on SWE-CI.** Horizon 12, staged shifts (report v2 at epoch 5, tool v2 at epoch 9), on marshmallow and the tasks where FIXED moved. This joins E2-seq's editing result with task outcomes: does a harness that stays valid through a chain of shifts keep its maintenance quality, while an invalid one loses it?
 3. **Widen the task pool.** 11 tasks have exact parity; aim for ≥ 15 across ≥ 8 repositories before the pilot.
@@ -870,9 +940,9 @@ These hypotheses come from the mechanisms observed in the fixture and smoke runs
 | H-RQ2c | FIXED is a strong baseline in S0 and weaker in S5, so 0000 − FIXED is ≤ 0 in S0 and ≥ 0 in S5 | fixture: FIXED scored highest in S0; static policies cannot migrate | FIXED dominates in S5 too |
 | H-RQ3 | Static rejection saves replay cost: each statically rejected candidate avoids roughly 2 epochs × (model calls + test runs); evolution overhead stays large when few candidates are accepted | smoke: evolving arms spent 2.1–2.9× NOEVO's tokens with no acceptances | static rejections are rare in practice, so checks add cost without savings |
 | H-RQ4 | Information (I) and Capability (C) carry most of the benefit; Behaviour (B) adds value mainly together with Capability and Operations (B×C×O interaction) | 1024-mask marginals: C +1.84, X +0.78, K +0.75; behavioural model check needs B, C and O | single-view masks match 1111 |
-| H-seq1 | With more chains and a second editor model, checked arms keep 0 introduced verifier failures, while unchecked arms keep failing at most deployments | E2-seq R2/R3: 0 of 34 vs 63 of 63 | **Supported (5.9):** 0 edit-introduced faults in checked arms; unchecked deployments faulty in 60–80% of steps |
+| H-seq1 | With more chains and a second editor model, checked arms keep 0 introduced verifier failures, while unchecked arms keep failing at most deployments | E2-seq R2/R3: 0 of 34 vs 63 of 63 | **Supported (5.9), with three editors from two families:** 0 edit-introduced faults in checked arms; unchecked deployments faulty in 60–94% of steps |
 | H-seq2 | With a language reference in the prompt, DSL-C's correct-and-valid steps per chain rise above RULES' and approach PY's raw deployment count | E2-seq: DSL-C 10, RULES 6, PY 15 deployments (none valid); the step-1 failures were learnability failures | **Supported for qwen3.8:27b (5.9):** DSL-C 86 vs RULES 75 correct and valid; 86 deployments vs PY 105. For qwen3-coder:30b, only with lenient parsing (64 vs 15) |
-| H-seq3 | On SWE-CI with staged shifts (S7), 1111 keeps its post-shift pass count, while 0000 loses tests after the second shift | E2-seq runtime probe: stale reads only in harnesses that FAIL the verifier; S7 on marshmallow (5.10): with proposer v2, 1111 migrated and removed the stale reads, but lost more tests than 0000, because the correct report flooded its localisation context | no pass-count difference after the shifts |
+| H-seq3 | On SWE-CI with staged shifts (S7), 1111 keeps its post-shift pass count, while 0000 loses tests after the second shift | E2-seq runtime probe: stale reads only in harnesses that FAIL the verifier; S7 (5.10), 11 tasks × 2 seeds: 1111 migrated in 22/22 and removed stale reads, yet EvoScore did not differ from 0000 (+0.012 [−0.034, +0.070]); FIXED beat 1111 by +0.215 | no pass-count difference after the shifts |
 | H-meth | Without a shared response cache, arm differences on local models are dominated by serving noise | observed in cohort 2 | repeated identical requests return identical completions on other servers |
 
 Some threats could reverse the central conclusion:

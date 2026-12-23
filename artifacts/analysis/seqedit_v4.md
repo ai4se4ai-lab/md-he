@@ -137,3 +137,38 @@ By intent (correct and valid deployments / steps):
 - PatchApplyRecovery: PY 5/15; DSL-U 5/15; DSL-C 14/15; TYPED 11/15; RULES 10/15
 - LocalizationContextRepair: PY 5/15; DSL-U 5/15; DSL-C 15/15; TYPED 14/15; RULES 13/15
 - RollbackOnBrokenBuild: PY 4/15; DSL-U 1/15; DSL-C 12/15; TYPED 11/15; RULES 14/15
+
+## 20261222T104914_seqedit_devstral_24b (editor devstral:24b, 15 trajectories per arm)
+
+| Arm | Deployed | Correct and valid (rate, 95% CI) | Faulty deployed: new / inherited | Step 1 ok | Final valid | Final valid intents (mean, CI) | Valid prefix | Tokens |
+|---|---|---|---|---|---|---|---|---|
+| PY | 104/105 | 5 (5% [2, 9]) | 99: 15 / 84 | 15/15 | 0/15 | 0.00 [0.00, 0.00] | 0.3 | 900k |
+| DSL-U | 90/105 | 25 (24% [14, 34]) | 65: 10 / 55 | 12/15 | 0/15 | 0.00 [0.00, 0.00] | 1.4 | 649k |
+| DSL-C | 67/105 | 55 (52% [38, 66]) | 12: 0 / 12 | 13/15 | 8/15 | 2.87 [1.40, 4.20] | 1.8 | 845k |
+| TYPED | 73/105 | 39 (37% [27, 48]) | 25: 2 / 23 | 12/15 | 6/15 | 1.53 [0.67, 2.53] | 1.1 | 2167k |
+| RULES | 42/105 | 25 (24% [14, 34]) | 15: 2 / 13 | 7/15 | 4/15 | 0.93 [0.20, 1.80] | 0.7 | 1125k |
+
+| Paired contrast | Correct-and-valid rate | Faulty-deployment rate | Final valid intents |
+|---|---|---|---|
+| DSL-C - DSL-U | 29% [13, 45] | -50% [-64, -38] | 2.87 [1.40, 4.20] |
+| DSL-C - PY | 48% [33, 62] | -83% [-91, -74] | 2.87 [1.40, 4.20] |
+| TYPED - PY | 32% [21, 44] | -70% [-83, -58] | 1.53 [0.67, 2.53] |
+| RULES - PY | 19% [10, 30] | -80% [-88, -72] | 0.93 [0.20, 1.80] |
+| DSL-C - TYPED | 15% [-7, 36] | -12% [-30, 5] | 1.33 [-0.80, 3.40] |
+| DSL-C - RULES | 29% [13, 45] | -3% [-10, 5] | 1.93 [0.53, 3.33] |
+
+By chain (correct and valid / faulty / final valid):
+
+- A: PY 0/35/0; DSL-U 5/25/0; DSL-C 18/4/3; TYPED 11/12/2; RULES 9/6/2
+- B: PY 0/34/0; DSL-U 5/25/0; DSL-C 20/2/3; TYPED 17/5/2; RULES 6/4/2
+- C: PY 5/30/0; DSL-U 15/15/0; DSL-C 17/6/2; TYPED 11/8/2; RULES 10/5/0
+
+By intent (correct and valid deployments / steps):
+
+- RegressionEvidence: PY 0/15; DSL-U 11/15; DSL-C 13/15; TYPED 11/15; RULES 6/15
+- RegressionAwareValidation: PY 0/15; DSL-U 0/15; DSL-C 0/15; TYPED 0/15; RULES 0/15
+- ReportSchemaMigration: PY 0/15; DSL-U 3/15; DSL-C 8/15; TYPED 4/15; RULES 6/15
+- ReplaceObsoleteTestTool: PY 0/15; DSL-U 2/15; DSL-C 8/15; TYPED 6/15; RULES 4/15
+- PatchApplyRecovery: PY 0/15; DSL-U 1/15; DSL-C 5/15; TYPED 3/15; RULES 0/15
+- LocalizationContextRepair: PY 5/15; DSL-U 5/15; DSL-C 11/15; TYPED 9/15; RULES 9/15
+- RollbackOnBrokenBuild: PY 0/15; DSL-U 3/15; DSL-C 10/15; TYPED 6/15; RULES 0/15

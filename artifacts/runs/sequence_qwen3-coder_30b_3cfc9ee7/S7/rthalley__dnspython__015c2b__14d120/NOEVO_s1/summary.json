@@ -1,0 +1,88 @@
+{
+  "task": "rthalley__dnspython__015c2b__14d120",
+  "arm": "NOEVO",
+  "mask": "1111",
+  "seed": 1,
+  "condition": "S7",
+  "init_pass": 1131,
+  "target_pass": 1144,
+  "sequence": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": -1.0,
+    "Resolved": 0.0,
+    "Zero_reg.": 0.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 1131,
+    "tests_ever_lost": 1131,
+    "ever_passed_not_final": 1131
+  },
+  "running_quality": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": null,
+  "versions": [
+    {
+      "version": 0,
+      "digest": "845d16685b0f4bc6ca6a671f1ea61ed2efb08b4c2ca5645a3aaa5db2f63f765e",
+      "epoch": 0
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 24,
+      "tokens": 71652,
+      "test_runs": 7,
+      "tool_calls": 35,
+      "seconds": 75.70036583105684
+    },
+    "evolution": {
+      "llm_calls": 0,
+      "tokens": 0,
+      "test_runs": 0,
+      "proposal_tokens": 0,
+      "check_seconds": 0.0,
+      "replay_seconds": 0.0,
+      "candidates": 0,
+      "rejected_static": 0,
+      "rejected_conventional": 0,
+      "rejected_empirical": 0,
+      "precondition_failures": 0,
+      "accepted": 0,
+      "opportunities": 0,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 16,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 101.97405355700175,
+  "terminal": "complete"
+}

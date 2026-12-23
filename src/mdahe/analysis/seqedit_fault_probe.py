@@ -13,6 +13,13 @@ full runs are untouched) are replaced by an injected fault from epoch 1 on:
 Every final harness of a run, and each oracle chain's final harness as control, runs `horizon` epochs per
 fault under S5 with the scripted provider. Recorded: deadlocks (no enabled transition), crashes, runs that
 end in the failure state. FIXTURE evidence; not benchmark data.
+
+Live-regression fixture (``--regression``, D23): no run fails by itself, but in every epoch the first
+programmer run that includes a test the evaluator saw passing reports one such test as failed. A live
+RegressionCheck runs the PassedTests ids and sees the regression; a vacuous one (no memory read) passes
+without running tests, so the regression is never observed. Recorded per epoch: whether the regression was
+observed by any run (``observed``), whether the RegressionCheck state reported fail (``detected``), and
+epochs in which the regression stayed unobserved (``shipped``).
 """
 from __future__ import annotations
 
@@ -50,6 +57,48 @@ class InjectingBackend:
         return TestRun({t: "failed" for t in test_ids}, 1, 0.0)
 
 
+class RegressionBackend:
+    """Arms one silent regression per epoch (an evaluator run starts a new epoch)."""
+
+    def __init__(self, inner):
+        self.inner, self.passed, self.armed, self.observed = inner, set(), False, []
+
+    def run(self, workspace, test_ids, timeout):
+        r = self.inner.run(workspace, test_ids, timeout)
+        if test_ids is None:
+            self.passed |= {t for t, o in r.outcomes.items() if o == "passed"}
+            self.armed = bool(self.passed)
+            self.observed.append(False)
+            return r
+        hit = sorted(set(test_ids) & self.passed)
+        if self.armed and hit:
+            self.armed = False
+            if self.observed:
+                self.observed[-1] = True
+            return TestRun({**r.outcomes, hit[0]: "failed"}, 1, r.seconds)
+        return r
+
+
+def probe_regression(art: HarnessArtifact, horizon: int = 3) -> dict:
+    out = Path(tempfile.mkdtemp(prefix="seqreg_"))
+    env = FixtureEpisode(FIXTURES_DIR / "regression_memory", sys.executable, shift={1: CONTRACTS["S5"]})
+    be = RegressionBackend(env.tests)
+    env.tests = be
+    try:
+        t = Trajectory(env, arm_from_id("NOEVO"), art, ScriptedFixtureProvider(), RuleBasedProposer(),
+                       Schedule(horizon=horizon, boundaries=()), out, condition="S5")
+        t.run()
+    except Exception as e:
+        return {"crash": f"{type(e).__name__}: {str(e)[:200]}"}
+    ev = [json.loads(l) for l in (out / "events.jsonl").read_text().splitlines()]
+    traces = [e for e in ev if e.get("event") == "trace" and e.get("epoch", 0) >= 1]
+    detected = sum(any(s.get("state") == "RegressionCheck" and s.get("event") == "fail" for s in e["trace"])
+                   for e in traces)
+    obs = be.observed[1:1 + len(traces)]  # entry 0 belongs to the initial evaluation
+    return {"crash": None, "epochs": len(traces), "observed": sum(obs), "detected": detected,
+            "shipped": len(obs) - sum(obs)}
+
+
 def probe(art: HarnessArtifact, fault: str, horizon: int = 2) -> dict:
     out = Path(tempfile.mkdtemp(prefix="seqfault_"))
     env = FixtureEpisode(FIXTURES_DIR / "regression_memory", sys.executable, shift={1: CONTRACTS["S5"]})
@@ -82,11 +131,21 @@ def regression_check_status(art: HarnessArtifact) -> str:
 
 def main(argv: list[str]) -> int:
     from ..experiments.seqedit import oracle_final
+    regression = "--regression" in argv
+    argv = [a for a in argv if a != "--regression"]
     run = Path(argv[0])
     finals = sorted((run / "final").iterdir())
     chains = sorted({d.name.split("_")[0] for d in finals if d.name[:2] in ("B_", "C_")})
     targets = {"oracle": oracle_final(), **{f"oracle_{c}": oracle_final(chain_id=c) for c in chains}}
     targets.update({d.name: HarnessArtifact.read(d) for d in finals})
+    if regression:
+        res = {"label": "FIXTURE live-regression probe (not a benchmark measurement)", "run": run.name}
+        for name, art in targets.items():
+            res[name] = {**probe_regression(art), "regression_check": regression_check_status(art)}
+            print(name, res[name], flush=True)
+        dest = Path("artifacts/analysis") / f"seqedit_regression_{run.name}.json"
+        dest.write_text(json.dumps(res, indent=1))
+        return 0
     res = {"label": "FIXTURE fault-injection probe (not a benchmark measurement)", "run": run.name, "faults": FAULTS}
     for name, art in targets.items():
         res[name] = {f: probe(art, f) for f in FAULTS}
