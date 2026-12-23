@@ -1,0 +1,1 @@
+{"cond": "S0", "task": "nat-n__poethepoet__681394__6eb522", "arm": "0000", "seed": 0, "seq": [156, 156, 157, 157, 157, 157, 157, 157], "init": 156, "target": 164, "evoscore": 0.0938, "accepted": ["ExposeTestSpecification"], "seconds": 3619}
