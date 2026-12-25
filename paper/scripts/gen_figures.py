@@ -462,11 +462,11 @@ def fig_swe(profile: str):
     eps = episode_summaries(profile)
     if not eps:
         return
-    arms = [a for a in ["NOEVO", "FIXED", "0000", "TYPED", "1111", "1000", "0100", "0010", "0001"]
+    arms = [a for a in ["NOEVO", "FIXED", "0000", "TYPED", "1111", "1000", "0100", "0010", "0001", "FREE"]
             if any(e["arm"] == a for e in eps)]
     conds = sorted({e["condition"] for e in eps})
     pal = {"NOEVO": "#666666", "FIXED": "#6a4ce2", "0000": "#f47230", "TYPED": "#f2a600", "1111": "#00b894",
-           "1000": "#257de0", "0100": "#ee7fac", "0010": "#008a17", "0001": "#ec4647"}
+           "1000": "#257de0", "0100": "#ee7fac", "0010": "#008a17", "0001": "#ec4647", "FREE": "#8b5a2b"}
     # (a, b) EvoScore violins per condition; (c, d) mean normalised progress per epoch per arm
     fig, axes = plt.subplots(2, len(conds), figsize=(WIDTH, 3.9), squeeze=False)
     nums = {}
@@ -484,30 +484,27 @@ def fig_swe(profile: str):
         nums.setdefault(c, {})["evoscore"] = {a: {"n": len(d), "mean": round(float(np.mean(d)), 4) if d else None,
                                                   "median": float(np.median(d)) if d else None}
                                               for a, d in zip(arms, data)}
+    styles = {"NOEVO": "-", "FIXED": "-", "1111": "-", "0100": (0, (3, 1.5)), "FREE": (0, (1, 1))}
     for j, c in enumerate(conds):
         ax = axes[1, j]
         for a in arms:
-            curves = []
-            for e in eps:
-                if e["arm"] != a or e["condition"] != c:
-                    continue
-                gap = max(1, e["target_pass"] - e["init_pass"])
-                curves.append([(p - e["init_pass"]) / gap for p in [e["init_pass"]] + e["sequence"]])
+            curves = [[p / e["target_pass"] for p in [e["init_pass"]] + e["sequence"]]
+                      for e in eps if e["arm"] == a and e["condition"] == c and e["target_pass"] > 0]
             if not curves:
                 continue
             L = min(map(len, curves))
-            mat = np.array([cv[:L] for cv in curves])
-            m, lo, hi = boot_band(mat)
-            x = np.arange(L)
-            ax.fill_between(x, lo, hi, color=pal[a], alpha=0.10, lw=0)
-            ax.plot(x, m, color=pal[a], lw=1.1, label=a, ls="-" if a in ("1111", "TYPED", "FIXED") else (0, (3, 1.5)))
-            nums[c].setdefault("progress", {})[a] = m.round(4).tolist()
-        ax.axhline(0, color=INK2, lw=0.6)
+            m = np.array([cv[:L] for cv in curves]).mean(axis=0)
+            nums[c].setdefault("passing_over_reference", {})[a] = m.round(4).tolist()
+            if a in ("0000", "TYPED", "1000", "0010", "0001"):
+                continue  # identical or near-identical to 1111 (see caption); values kept in figures.json
+            ax.plot(np.arange(L), m, color=pal[a], lw=1.2, label=a if a != "1111" else "1111 (= other masks)",
+                    ls=styles.get(a, "-"), marker="o", ms=2.5)
         ax.set_xlabel("epoch")
-        panel_label(ax, f"({next(letters)}) normalised progress, {c}")
-    axes[1, 0].set_ylabel("(pass − initial) / gap")
+        ax.set_ylim(0, 1.0)
+        panel_label(ax, f"({next(letters)}) passing / reference, {c}")
+    axes[1, 0].set_ylabel("mean over episodes")
     h, l = axes[1, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=min(9, len(l)), frameon=False)
+    axes[1, 1].legend(h, l, loc="lower left", fontsize=6, frameon=False)
     fig.tight_layout(h_pad=0.8, w_pad=0.6)
     fig.savefig(OUT / f"swe_{profile}.pdf")
     plt.close(fig)

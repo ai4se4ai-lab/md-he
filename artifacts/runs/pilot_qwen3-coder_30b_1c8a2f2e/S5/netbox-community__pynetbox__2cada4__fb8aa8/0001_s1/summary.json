@@ -1,0 +1,87 @@
+{
+  "task": "netbox-community__pynetbox__2cada4__fb8aa8",
+  "arm": "0001",
+  "mask": "0001",
+  "seed": 1,
+  "condition": "S5",
+  "init_pass": 11,
+  "target_pass": 265,
+  "sequence": [
+    11,
+    11,
+    11,
+    11,
+    0,
+    11,
+    11,
+    0
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": -0.25,
+    "Resolved": 0.0,
+    "Zero_reg.": 0.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 22,
+    "tests_ever_lost": 11,
+    "ever_passed_not_final": 11
+  },
+  "running_quality": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    -1.0,
+    0.0,
+    0.0,
+    -1.0
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": null,
+  "versions": [
+    {
+      "version": 0,
+      "digest": "73fbcc7eded6c2e908284f1c91623dcd2326909faee214f3ad352c1802ccaca3",
+      "epoch": 0
+    },
+    {
+      "version": 1,
+      "digest": "75396268e759ffb2b75291a8f4c1641a30bea7e17673929f7501cdc64210b8dc",
+      "epoch": 2,
+      "parent": "73fbcc7eded6c2e908284f1c91623dcd2326909faee214f3ad352c1802ccaca3",
+      "intent": "LocalizationContextRepair"
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 14,
+      "tokens": 46201,
+      "test_runs": 2,
+      "tool_calls": 18,
+      "seconds": 5.235076961980667
+    },
+    "evolution": {
+      "llm_calls": 34,
+      "tokens": 122366,
+      "test_runs": 2,
+      "proposal_tokens": 0,
+      "check_seconds": 0.014517097035422921,
+      "replay_seconds": 269.7292874039849,
+      "candidates": 6,
+      "rejected_static": 0,
+      "rejected_conventional": 0,
+      "rejected_empirical": 5,
+      "precondition_failures": 0,
+      "accepted": 1,
+      "opportunities": 3,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 401.5613844280015,
+  "terminal": "complete"
+}

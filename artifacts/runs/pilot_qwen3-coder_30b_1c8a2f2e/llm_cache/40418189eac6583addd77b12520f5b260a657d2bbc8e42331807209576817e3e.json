@@ -1,0 +1,1 @@
+{"text": "{\n  \"files\": [\n    \"dns/dnssec.py\",\n    \"dns/rdtypes/ANY/DNSKEY.py\",\n    \"dns/rdtypes/ANY/RRSIG.py\"\n  ]\n}", "input_tokens": 2077, "output_tokens": 44, "model": "qwen3-coder:30b"}

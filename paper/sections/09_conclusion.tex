@@ -7,7 +7,8 @@ When a harness is changed repeatedly by an LLM, unchecked edits carry defects in
 Checked edits do not, provided that acceptance is judged against the incumbent and that change requests name their interfaces.
 Across three orders of changes and three editor models from two families, this held with wide margins for the strongest editor and, under uniform lenient parsing, for the other two, and a one-page notation reference removed the learnability failures of the first runs.
 On SWE-CI with staged environment changes, this integrity did not by itself translate into better maintenance scores: the checked arms delivered every migration, but rollback, context capacity and the acceptance rule's tie-break decided the outcomes.
-The pilot and confirmatory runs test the stable and single-shift conditions at scale.
+The pilot under a stable and a combined shift confirmed this and added a lesson about acceptance: under the stable condition every modelling mask accepted the same edits, and under the combined shift the benchmark controller's requirement of a fully valid candidate stopped the checked arms from migrating, because no single migration repairs both changes.
+The confirmatory runs should therefore use incumbent-relative acceptance, as the editing study does, and a replay that can credit rollback after a broken build.
 
 \section*{Declarations}
 \noindent\textbf{Data and code availability.} \authorcheck{repository and archive DOI}\\

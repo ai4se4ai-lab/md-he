@@ -453,11 +453,75 @@ def s7():
     mac("SSevenFixedDiff", f"{q['mean_diff']:+.3f}, 95% interval {q['ci95'][0]:+.3f} to {q['ci95'][1]:+.3f}")
 
 
+def pilot():
+    """SWE-CI pilot (S0, S5) macros and tables from artifacts/analysis/pilot_summary.json
+    (python -m mdahe.analysis.pilot_report)."""
+    f = REPO / "artifacts" / "analysis" / "pilot_summary.json"
+    if not f.exists():
+        return
+    s = json.loads(f.read_text())
+    mac("PilotEpisodes", s["episodes"]); mac("PilotTasks", len(s["tasks"])); mac("PilotSeeds", len(s["seeds"]))
+    tag = {"NOEVO": "Noevo", "FIXED": "Fixed", "0000": "Conv", "TYPED": "Typed", "1111": "Full", "1000": "B",
+           "0100": "I", "0010": "C", "0001": "O", "FREE": "Free"}
+    conds = list(s["conditions"])
+    CT = {"S0": "SZero", "S5": "SFive"}
+    lines = [r"\begin{tabular}{l" + "rrrrr" * len(conds) + "}", r"\toprule",
+             "Arm & " + " & ".join(rf"\multicolumn{{5}}{{c}}{{{c}}}" for c in conds) + r" \\",
+             "".join(rf"\cmidrule(lr){{{2+5*i}-{6+5*i}}}" for i in range(len(conds))),
+             " & " + " & ".join(["EvoScore & Collapsed & Edits & Static rej. & Tokens (k)"] * len(conds)) + r" \\",
+             r"\midrule"]
+    for a in s["conditions"][conds[0]]["arms"]:
+        cells = []
+        for c in conds:
+            x = s["conditions"][c]["arms"][a]
+            tok = x["mean_programmer_tokens_k"] + x["mean_evolution_tokens_k"]
+            cells += [f"{x['mean_evoscore']:+.3f}", str(x["collapsed_to_zero"]), str(x["episodes_with_accepted_edit"]),
+                      str(x["rejected_static"]), f"{tok:.0f}"]
+            t = tag[a] + CT[c]
+            mac(f"Pilot{t}Evo", f"{x['mean_evoscore']:+.3f}"); mac(f"Pilot{t}Collapsed", x["collapsed_to_zero"])
+            mac(f"Pilot{t}Edits", x["episodes_with_accepted_edit"]); mac(f"Pilot{t}Static", x["rejected_static"])
+            mac(f"Pilot{t}Empirical", x["rejected_empirical"]); mac(f"Pilot{t}Stale", x["mean_stale_reads"])
+            mac(f"Pilot{t}ProgTok", f"{x['mean_programmer_tokens_k']:.0f}"); mac(f"Pilot{t}EvoTok", f"{x['mean_evolution_tokens_k']:.0f}")
+            mac(f"Pilot{t}Replay", f"{x['mean_replay_seconds']:.0f}"); mac(f"Pilot{t}Check", f"{1000*x['mean_check_seconds']:.0f}")
+        lines.append(f"{a} & " + " & ".join(cells) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "pilot_arms.tex").write_text("\n".join(lines) + "\n")
+    keys = ["FIXED-NOEVO", "1111-NOEVO", "1111-0000", "TYPED-0000", "0100-0000", "FREE-0000", "FIXED-1111"]
+    lines = [r"\begin{tabular}{l" + "rl" * len(conds) + "r}", r"\toprule",
+             "Contrast & " + " & ".join(rf"\multicolumn{{2}}{{c}}{{{c}}}" for c in conds) + r" & S5$-$S0 \\",
+             "".join(rf"\cmidrule(lr){{{2+2*i}-{3+2*i}}}" for i in range(len(conds))),
+             " & " + " & ".join(["Mean [95\\% CI] & W/L/T"] * len(conds)) + r" & Mean [95\% CI] \\", r"\midrule"]
+    for k in keys:
+        cells = []
+        a, b = k.split("-")
+        kt = tag[a] + tag[b]
+        for c in conds:
+            p = s["conditions"][c]["paired_evoscore"][k]
+            ci = f"{p['mean_diff']:+.3f} [{p['ci95_tasks'][0]:+.3f}, {p['ci95_tasks'][1]:+.3f}]"
+            ci = ci.replace("-0.000", "0.000").replace("+0.000", "0.000")
+            cells += [ci, f"{p['wins']}/{p['losses']}/{p['ties']}"]
+            mac(f"Pilot{kt}{CT[c]}", ci); mac(f"Pilot{kt}{CT[c]}WLT", f"{p['wins']}/{p['losses']}/{p['ties']}")
+        q = s["interaction_S5_minus_S0"][k]
+        iq = f"{q['mean_diff']:+.3f} [{q['ci95_pairs'][0]:+.3f}, {q['ci95_pairs'][1]:+.3f}]"
+        iq = iq.replace("-0.000", "0.000").replace("+0.000", "0.000")
+        mac(f"Pilot{kt}Inter", iq)
+        lines.append(f"{k.replace('-', ' $-$ ')} & " + " & ".join(cells) + f" & {iq} \\\\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    (TAB / "pilot_contrasts.tex").write_text("\n".join(lines).replace("-0.000", "0.000").replace("+0.000", "0.000") + "\n")
+    for k, z in s["sizing"].items():
+        a, b = k.split("-")
+        kt = tag[a] + tag[b]
+        mac(f"PilotSize{kt}SD", f"{z['sd']:.3f}"); mac(f"PilotSize{kt}Five", z["units_for_0.05"])
+        mac(f"PilotSize{kt}Ten", z["units_for_0.10"])
+    m = s["s5_migrations"]
+    mac("PilotIReport", m["0100"]["report_migration"]); mac("PilotToolAny", sum(v["tool_replacement"] for v in m.values()))
+
+
 def main():
     GEN.mkdir(parents=True, exist_ok=True)
     TAB.mkdir(parents=True, exist_ok=True)
     FIG.mkdir(parents=True, exist_ok=True)
-    parity(); matrix(); verifier_costs(); rules(); metamodel_stats(); tests(); fixture(); live(); seqedit(); seqedit_v4(); seqedit_rav(); s7(); class_diagram()
+    parity(); matrix(); verifier_costs(); rules(); metamodel_stats(); tests(); fixture(); live(); seqedit(); seqedit_v4(); seqedit_rav(); s7(); pilot(); class_diagram()
     evolution_exhibits()
     mac("GeneratedAt", time.strftime("%Y-%m-%d"))
     (GEN / "values.json").write_text(json.dumps(values, indent=2, default=str))

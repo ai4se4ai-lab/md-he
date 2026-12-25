@@ -39,12 +39,13 @@ At this draft, the evaluation comprises:
 \item structural fault matrices over all 16 view masks and all \MatrixTenMasks{} component masks;
 \item a fixture demonstration;
 \item a sequential editing study with three local editor models from two families, three orders of seven changes and five representations (1,575 edit steps in its extended form);
-\item live debugging probes.
+\item live debugging probes;
+\item SWE-CI runs with staged environment changes (\SSevenEpisodes{} episodes) and a pilot under a stable and a combined shift (\PilotEpisodes{} episodes, ten arms).
 \end{itemize}
 The main finding so far concerns sequences of harness changes.
 When an LLM edits the harness without checks, defects carry from one change into the next.
 With checks, no deployed change introduced a fault, and with the stronger editor every checked trajectory ended with a valid harness, against none of the unchecked ones.
-The confirmatory benchmark runs for RQ2--RQ4 are still to come.
+On SWE-CI, this integrity has not yet translated into better maintenance scores: in the pilot, all modelling masks accepted the same edits under a stable environment, and under a combined shift the controller's requirement of a fully valid candidate kept the checked arms from migrating at all. The confirmatory benchmark runs for RQ2--RQ4 are still to come.
 
 The paper makes the following contributions, each backed by an artefact in the replication package.
 \begin{itemize}

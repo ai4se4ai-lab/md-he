@@ -1,0 +1,80 @@
+{
+  "task": "nat-n__poethepoet__681394__6eb522",
+  "arm": "FREE",
+  "mask": "1111",
+  "seed": 1,
+  "condition": "S5",
+  "init_pass": 156,
+  "target_pass": 164,
+  "sequence": [
+    156,
+    156,
+    156,
+    156,
+    156,
+    156,
+    156,
+    156
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": 0.0,
+    "Resolved": 0.0,
+    "Zero_reg.": 1.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 0,
+    "tests_ever_lost": 0,
+    "ever_passed_not_final": 0
+  },
+  "running_quality": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": null,
+  "versions": [
+    {
+      "version": 0,
+      "digest": "845d16685b0f4bc6ca6a671f1ea61ed2efb08b4c2ca5645a3aaa5db2f63f765e",
+      "epoch": 0
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 16,
+      "tokens": 44685,
+      "test_runs": 4,
+      "tool_calls": 24,
+      "seconds": 35.3705496199982
+    },
+    "evolution": {
+      "llm_calls": 34,
+      "tokens": 95965,
+      "test_runs": 10,
+      "proposal_tokens": 32290,
+      "check_seconds": 0.02153459397959523,
+      "replay_seconds": 1808.291690654005,
+      "candidates": 6,
+      "rejected_static": 0,
+      "rejected_conventional": 0,
+      "rejected_empirical": 5,
+      "precondition_failures": 1,
+      "accepted": 0,
+      "opportunities": 3,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 2881.158839846001,
+  "terminal": "complete"
+}

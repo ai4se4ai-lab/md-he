@@ -1,0 +1,80 @@
+{
+  "task": "lepture__mistune__ff8312__28e7d4",
+  "arm": "FREE",
+  "mask": "1111",
+  "seed": 1,
+  "condition": "S5",
+  "init_pass": 943,
+  "target_pass": 957,
+  "sequence": [
+    943,
+    943,
+    928,
+    928,
+    943,
+    931,
+    943,
+    943
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": -0.005567338282078472,
+    "Resolved": 0.0,
+    "Zero_reg.": 0.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 27,
+    "tests_ever_lost": 15,
+    "ever_passed_not_final": 0
+  },
+  "running_quality": [
+    0.0,
+    0.0,
+    -0.015906680805938492,
+    -0.015906680805938492,
+    0.0,
+    -0.012725344644750796,
+    0.0,
+    0.0
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": null,
+  "versions": [
+    {
+      "version": 0,
+      "digest": "845d16685b0f4bc6ca6a671f1ea61ed2efb08b4c2ca5645a3aaa5db2f63f765e",
+      "epoch": 0
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 16,
+      "tokens": 48176,
+      "test_runs": 2,
+      "tool_calls": 21,
+      "seconds": 42.825013910987764
+    },
+    "evolution": {
+      "llm_calls": 36,
+      "tokens": 122095,
+      "test_runs": 9,
+      "proposal_tokens": 32246,
+      "check_seconds": 0.026885549988946877,
+      "replay_seconds": 91.53628774502431,
+      "candidates": 6,
+      "rejected_static": 0,
+      "rejected_conventional": 0,
+      "rejected_empirical": 5,
+      "precondition_failures": 1,
+      "accepted": 0,
+      "opportunities": 3,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 151.3764195219992,
+  "terminal": "complete"
+}

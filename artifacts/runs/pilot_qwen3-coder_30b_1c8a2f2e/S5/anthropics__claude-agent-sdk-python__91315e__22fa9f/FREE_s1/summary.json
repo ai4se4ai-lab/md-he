@@ -1,0 +1,80 @@
+{
+  "task": "anthropics__claude-agent-sdk-python__91315e__22fa9f",
+  "arm": "FREE",
+  "mask": "1111",
+  "seed": 1,
+  "condition": "S5",
+  "init_pass": 66,
+  "target_pass": 90,
+  "sequence": [
+    68,
+    69,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": -0.7239583333333334,
+    "Resolved": 0.0,
+    "Zero_reg.": 0.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 69,
+    "tests_ever_lost": 69,
+    "ever_passed_not_final": 69
+  },
+  "running_quality": [
+    0.08333333333333333,
+    0.125,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": null,
+  "versions": [
+    {
+      "version": 0,
+      "digest": "845d16685b0f4bc6ca6a671f1ea61ed2efb08b4c2ca5645a3aaa5db2f63f765e",
+      "epoch": 0
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 15,
+      "tokens": 38751,
+      "test_runs": 3,
+      "tool_calls": 20,
+      "seconds": 6.6028342400095426
+    },
+    "evolution": {
+      "llm_calls": 31,
+      "tokens": 80653,
+      "test_runs": 6,
+      "proposal_tokens": 32290,
+      "check_seconds": 0.035010524006793275,
+      "replay_seconds": 46.28209452000738,
+      "candidates": 6,
+      "rejected_static": 0,
+      "rejected_conventional": 0,
+      "rejected_empirical": 5,
+      "precondition_failures": 1,
+      "accepted": 0,
+      "opportunities": 3,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 8,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 184.97993494900584,
+  "terminal": "complete"
+}

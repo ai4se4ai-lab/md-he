@@ -1,0 +1,87 @@
+{
+  "task": "marshmallow-code__marshmallow__3c7816__3db174",
+  "arm": "0100",
+  "mask": "0100",
+  "seed": 1,
+  "condition": "S5",
+  "init_pass": 907,
+  "target_pass": 928,
+  "sequence": [
+    909,
+    909,
+    909,
+    909,
+    909,
+    909,
+    909,
+    909
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": 0.09523809523809523,
+    "Resolved": 0.0,
+    "Zero_reg.": 1.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 0,
+    "tests_ever_lost": 0,
+    "ever_passed_not_final": 0
+  },
+  "running_quality": [
+    0.09523809523809523,
+    0.09523809523809523,
+    0.09523809523809523,
+    0.09523809523809523,
+    0.09523809523809523,
+    0.09523809523809523,
+    0.09523809523809523,
+    0.09523809523809523
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": null,
+  "versions": [
+    {
+      "version": 0,
+      "digest": "6301686d1b3d7f7135e753a59af425de6555aba4f81864ac82084902a2e40a28",
+      "epoch": 0
+    },
+    {
+      "version": 1,
+      "digest": "c8e8fae74f8a3858c088aee9247ae5f63d2e7b6223493e0485cfd1c70bbf4379",
+      "epoch": 4,
+      "parent": "6301686d1b3d7f7135e753a59af425de6555aba4f81864ac82084902a2e40a28",
+      "intent": "ReportSchemaMigration"
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 16,
+      "tokens": 43082,
+      "test_runs": 2,
+      "tool_calls": 18,
+      "seconds": 3.6407499589695362
+    },
+    "evolution": {
+      "llm_calls": 34,
+      "tokens": 92100,
+      "test_runs": 4,
+      "proposal_tokens": 0,
+      "check_seconds": 0.024593136986368336,
+      "replay_seconds": 48.64973868198285,
+      "candidates": 6,
+      "rejected_static": 1,
+      "rejected_conventional": 0,
+      "rejected_empirical": 4,
+      "precondition_failures": 0,
+      "accepted": 1,
+      "opportunities": 3,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 77.33731534199615,
+  "terminal": "complete"
+}

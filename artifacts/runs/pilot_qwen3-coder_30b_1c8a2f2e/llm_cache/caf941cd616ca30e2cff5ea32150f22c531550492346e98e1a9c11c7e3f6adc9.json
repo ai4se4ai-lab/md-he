@@ -1,0 +1,1 @@
+{"text": "{\n  \"files\": [\n    \"pycparser/c_parser.py\",\n    \"pycparser/c_lexer.py\",\n    \"pycparser/c_generator.py\"\n  ]\n}", "input_tokens": 1564, "output_tokens": 38, "model": "qwen3-coder:30b"}

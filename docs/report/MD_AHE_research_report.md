@@ -275,7 +275,8 @@ The primary comparison is **S0 vs S5**.
 | Fixture demonstration (scripted model) | complete; **fixture only** |
 | Live smoke runs (3 cohorts) | complete; debugging only, not RQ evidence |
 | RQ1 controlled-edit study with LLM editors | not run |
-| Pilot, confirmatory factorial, S1–S6 on SWE-CI, transfer | not run |
+| Pilot on SWE-CI (S0, S5; 10 arms, 11 tasks, 2 seeds; 440 episodes) | complete (5.11) |
+| Confirmatory factorial, S1–S6 on SWE-CI, transfer | not run |
 | FREE arm, NATIVE arm | not implemented / blocked |
 | Literature search via Scopus and IEEE APIs | blocked (API keys not in the environment) |
 | Test suite | 94 tests passing (unit, property, differential, integration) |
@@ -793,6 +794,41 @@ DSL-C's runtime defects fall from 13 of 15 to 3 of 15 once its answers are no lo
 
 **Limits.** One model, two seeds, horizon 12, the frozen rule-based proposer.
 
+
+### 5.11 Pilot on SWE-CI (S0 and S5, 440 episodes)
+
+Design: NOEVO, FIXED, TYPED, FREE and masks 0000, 1111, 1000, 0100, 0010, 0001; 11 tasks at exact parity; seeds 0 and 1; horizon 8; boundaries at epochs 2, 4, 6; S5 switches report schema and test tool together from epoch 5. Analysis: `python -m mdahe.analysis.pilot_report` (artifacts/analysis/pilot_summary.md); paper Tables 14–15 and Fig. `swe_pilot`.
+
+| Arm | S0 EvoScore | S0 collapses | S5 EvoScore | S5 collapses | S5 static rejections |
+|---|---|---|---|---|---|
+| NOEVO | −0.267 | 8 | −0.279 | 9 | 0 |
+| FIXED | +0.019 | 0 | −0.060 | 4 | 0 |
+| 0000 | −0.220 | 8 | −0.205 | 7 | 0 |
+| 1111 / TYPED / 0010 | −0.220 | 8 | −0.205 | 7 | 88 |
+| 1000 / 0001 | −0.220 | 8 | −0.205 | 7 | 0 |
+| 0100 | −0.220 | 8 | −0.229 | 8 | 22 |
+| FREE | −0.261 | 9 | −0.249 | 8 | 0 |
+
+| Paired EvoScore (bootstrap over tasks) | S0 | S5 |
+|---|---|---|
+| FIXED − NOEVO | +0.287 [+0.119, +0.476] | +0.219 [+0.115, +0.328] |
+| 1111 − NOEVO | +0.047 [−0.024, +0.151] | +0.074 [+0.001, +0.195] |
+| 1111 − 0000 | 0.000 (22 ties) | 0.000 (21 ties) |
+| 0100 − 0000 | 0.000 | −0.024 [−0.065, 0.000] |
+| FREE − 0000 | −0.041 [−0.105, +0.003] | −0.045 [−0.107, −0.001] |
+| FIXED − 1111 | +0.239 [+0.110, +0.401] | +0.144 [+0.054, +0.238] |
+
+1. **S0: the masks did not matter.** All six masks and TYPED accepted the same five edits (test exposure on poethepoet ×2 and pycparser-2 seed 1; localisation-context repair on pynetbox ×2), so under the shared cache their trajectories are identical.
+2. **S5: absolute acceptance stalls the checked arms.** The verifier marks the stale incumbent invalid in both the report and the tool view; each migration fixes only one, so 1111, TYPED and 0010 reject both statically. 0100 (report view only) accepts the report migration in 22/22 and has no stale reads afterwards. 0000, 1000 and 0001 reject both on replay ties. Nobody replaces the test tool. In S7 the shifts are staged, so each single migration was valid; this is why S7 did not show the stall.
+3. **0100's migration did not change EvoScore attributably.** Its two losses (justhtml, pycparser-2) are sampling divergence after the harness changed: the same justhtml drop 303→200 occurs in S0 under 1111 with no edit.
+4. **NOEVO is not cache-paired.** Its first programmer request already differs from every other arm's; most of 1111 − NOEVO comes from pairs without accepted edits (pycparser-2 both seeds, dnspython seed 1). Edit-attributable gains: poethepoet +0.094 per seed (S0 and S5); pynetbox +0.012 on one seed and −0.25 on the other (S0).
+5. **Rollback was proposed but never accepted.** 1111 proposed RollbackOnBrokenBuild at 19 of 132 boundaries; the replay tied 15 times and scored lower 4 times.
+6. **FIXED leads in both conditions** but its lead shrinks under S5 (−0.095 [−0.173, −0.028]): it collapsed on dnspython in both seeds at the first epoch under S5 and on one pycparser-1 seed. Why its runtime adaptation failed has not been analysed.
+7. **Cost.** Evolution spent ~109k tokens per episode versus ~41k for the programmer (S0). Under S5, static rejection halved the evolution cost of 1111 (51k tokens, 149 s replay) against 0000 (105k, 307 s) at equal EvoScore, but the rejected candidates were the needed migrations.
+8. **Sample size.** 1111 − 0000 has no variance (SD < 0.001) and cannot size the study. For a margin of 0.10 EvoScore (α 0.05, power 0.8): 29 pairs for 1111 − NOEVO, 60 for FIXED − 1111, 19 for FREE − 1111.
+
+**Reading.** The pilot does not show a maintenance benefit of modelling under S0 or S5. It shows that the SWE-CI controller must adopt the incumbent-relative acceptance of E2-seq (D15) before S5 can test the approach, and that the replay cannot credit rollback.
+
 ---
 
 ## 6. Deviations and threats recorded so far
@@ -910,9 +946,9 @@ Status: the floor effect is partly escaped (5.7), and the sequential-editing stu
    - mutation-generated harness families (E3), to address the single-family limit.
 2. **Run the S7 sequence profile on SWE-CI.** Horizon 12, staged shifts (report v2 at epoch 5, tool v2 at epoch 9), on marshmallow and the tasks where FIXED moved. This joins E2-seq's editing result with task outcomes: does a harness that stays valid through a chain of shifts keep its maintenance quality, while an invalid one loses it?
 3. **Widen the task pool.** 11 tasks have exact parity; aim for ≥ 15 across ≥ 8 repositories before the pilot.
-4. **Implement the FREE arm** (an LLM proposer that writes free-text harness changes inside the evolution loop), reusing the E2-seq editor.
+4. **FREE arm: done** (D22), run in the pilot (5.11).
 5. **Literature search: done** (1,734 unique records, 32 shortlisted; paper Section 8). Remaining: a second screener with an agreement measure, and full-text reading of the closest works (GENE, CoEvolve, VeRO, RePAIR, AHE).
-6. **Freeze the protocol** (`mdahe freeze`) after the pilot and before the confirmatory runs. Compute the sample size with `mdahe plan --from-pilot`.
+6. **Freeze the protocol** (`mdahe freeze`) after the pilot and before the confirmatory runs. Pilot DONE (5.11): `mdahe plan --from-pilot` uses 1111 − 0000, which had no variance, so size from the contrasts in 5.11 item 8 instead. Before freezing: port incumbent-relative acceptance (D15) into the SWE-CI controller and fix the replay tie-break for rollback (user decision; new code hash, new run directory).
 
 ### 8.2 Planned experiments
 

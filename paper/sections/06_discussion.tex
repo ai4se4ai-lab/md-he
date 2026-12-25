@@ -26,6 +26,20 @@ Two consequences follow.
 The verifier's notion of validity should include capacity obligations, such as whether a context can hold what its sources deliver under a plausible failure count.
 And acceptance needs a tie-break that does not always favour the incumbent, because the replay could not distinguish rollback or context repair from doing nothing.
 
+\subsection*{What the pilot adds}
+The pilot repeats the staged-shift lesson under a stable and a combined shift, and adds one about acceptance.
+Under S0 the representation made no difference, because every mask accepted the same five edits; evolution that rarely accepts anything cannot show a benefit of how it checks.
+Under S5 the checked arms stalled for the reason E2-seq predicted: the SWE-CI controller still required a fully valid candidate, and when two environment changes arrive together, no single migration produces one.
+Staged shifts hid this, because each shift there needs only one migration.
+The pilot therefore does not test the hypothesis that modelling helps under a shift; it tests a controller that E2-seq had already shown to be wrong for this case.
+Incumbent-relative acceptance, as in E2-seq, would let 1111 accept the report migration and then the tool replacement, which is what the S5 confirmatory comparison should measure.
+The pilot also shows that NOEVO is a weaker reference than intended, because its requests are not paired with the other arms through the shared cache, and that the outcomes depend more on rollback after a broken build than on any harness edit the proposer made: FIXED was ahead under both conditions.
+
+A break-even analysis is not yet possible.
+Evolution spent about \PilotFullSZeroEvoTok{}k tokens per episode, more than twice the programmer's \PilotFullSZeroProgTok{}k, and produced an EvoScore change that we can attribute to accepted edits on two of 11 tasks only.
+Checking halved this cost under S5 by rejecting candidates before replay, but the rejected candidates were the needed migrations.
+Whether checking pays for itself on SWE-CI depends on a run in which checked evolution accepts the needed edits, which requires incumbent-relative acceptance and a replay that can credit rollback after a broken build: in the pilot, 1111 proposed rollback at 19 boundaries and the replay never preferred it over the incumbent (15 ties, 4 losses).
+
 \subsection*{Guidance for practitioners}
 \begin{itemize}
 \item Check every harness change before deployment, and accept it when it introduces no new diagnostic, rather than requiring a fully valid result.
@@ -37,4 +51,4 @@ And acceptance needs a tie-break that does not always favour the incumbent, beca
 \item Do not read a valid harness as a sufficient one: give rollback on a broken build and enough localisation context priority over correct migration, and check context capacity as well as bindings.
 \end{itemize}
 
-\awaiting{interpretation of the confirmatory results and break-even analysis on SWE-CI}
+The confirmatory runs have not been performed, so their interpretation is not part of this draft.

@@ -2,12 +2,12 @@
 
 \subsection{Coverage}
 Table~\ref{tab:coverage} accounts for every planned experiment.
-Structural experiments, the fixture demonstration, the sequential editing study and live debugging probes are complete at this draft.
+Structural experiments, the fixture demonstration, the sequential editing study, live debugging probes, the staged-shift condition and the pilot are complete at this draft.
 
 \begin{table}[t]
 \caption{Experiment coverage at this draft}\label{tab:coverage}
 \centering\scriptsize
-\begin{tabular}{lll}
+\begin{tabular}{p{0.48\linewidth}p{0.2\linewidth}l}
 \toprule
 Experiment & Status & Evidence \\
 \midrule
@@ -20,7 +20,7 @@ Sequential editing study E2-seq (one editor, one chain) & three runs & Table~\re
 E2-seq v4 (3 chains, 3 editors from 2 families, 5 arms, 5 seeds) & complete, 1,575 steps & Table~\ref{tab:seqv4} \\
 E2-seq explicit RAV request (qwen3.8 27B, separate run) & complete, 525 steps & Table~\ref{tab:seqrav} \\
 S7 staged shifts (marshmallow, then 11 tasks $\times$ 2 seeds, 5 arms) & complete, 110 episodes & Figs.~\ref{fig:s7}, \ref{fig:s7tasks} \\
-Pilot (with the FREE arm) & running & -- \\
+Pilot, S0 and S5 (11 tasks, 2 seeds, 10 arms) & complete, \PilotEpisodes{} episodes & Table~\ref{tab:pilotarms} \\
 Confirmatory factorial, S1--S6, transfer & not run & -- \\
 NATIVE arm & blocked & docs/deviations.md \\
 \bottomrule
@@ -178,8 +178,46 @@ Under staged shifts, the checked representation reliably delivered the migration
 \centering\includegraphics[width=\linewidth]{figures/pdf/s7_marshmallow}
 \caption{Condition S7 on marshmallow (SWE-CI adapted, qwen3-coder 30B, horizon 12): tests passing per epoch. Dotted lines mark the report change (before epoch 5) and the test-tool change (before epoch 9). Lines are offset by up to 14 tests so that identical sequences stay visible. (a) Proposer v1, in which no evolving arm proposed a migration. (b, c) Proposer v2, seeds 0 and 1: TYPED and 1111 accepted both migrations, 0000 accepted none.}\label{fig:s7}
 \end{figure}
-The paired contrasts between arms under a stable (S0) and a shifting (S5) environment require the pilot and confirmatory runs, which have not been performed.
-\awaiting{paired S0 and S5 contrasts from the confirmatory runs}
+The pilot compares all arms under a stable environment (S0) and under a single combined shift (S5), in which the report schema and the test tool change together from epoch 5 on; the evolution boundary at epoch 4 already sees the new contract.
+It covers the \PilotTasks{} tasks with exact parity, \PilotSeeds{} seeds, ten arms and a horizon of eight epochs, for \PilotEpisodes{} episodes (Table~\ref{tab:pilotarms}, Fig.~\ref{fig:pilot}).
+Because it is a pilot, its intervals are descriptive, and Table~\ref{tab:pilotcontrasts} resamples tasks.
+
+\begin{table}[t]
+\caption{SWE-CI pilot per arm (\PilotTasks{} tasks $\times$ \PilotSeeds{} seeds per condition, qwen3-coder 30B, horizon 8): mean EvoScore, episodes whose pass count fell to zero, episodes with at least one accepted harness edit, candidates rejected by static checks, and mean programmer plus evolution tokens per episode}\label{tab:pilotarms}
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/pilot_arms}}
+\end{table}
+
+\begin{table}[t]
+\caption{Paired EvoScore contrasts in the pilot (same task and seed). Intervals are 95\% percentile bootstrap over tasks ($B=10{,}000$); the last column is the S5 contrast minus the S0 contrast per pair, bootstrapped over pairs. W/L/T: wins, losses and ties of the first arm.}\label{tab:pilotcontrasts}
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/pilot_contrasts}}
+\end{table}
+
+\begin{figure}[!tbp]
+\centering\includegraphics[width=\linewidth]{figures/pdf/swe_pilot}
+\caption{SWE-CI pilot. (a, b) EvoScore per episode under S0 and S5; violins over episodes, diamonds the mean. (c, d) Tests passing as a fraction of the reference count, mean over the 22 episodes per arm. In S0 all six masks and TYPED produce identical trajectories; in S5, 0000, TYPED, 1000, 0010 and 0001 differ from 1111 by less than 0.001 at every epoch and are omitted from (c, d).}\label{fig:pilot}
+\end{figure}
+
+Under S0, evolution changed little.
+Every evolving arm proposed 132 candidates, and every checked and unchecked mask accepted the same five edits: test exposure on poethepoet (both seeds) and on one pycparser seed, and the localisation-context repair on pynetbox (both seeds).
+Because all arms of a cohort share one response cache, the six masks and TYPED produced identical trajectories, and the representation contrasts are exactly zero (1111 $-$ 0000: \PilotFullConvSZero{}, \PilotFullConvSZeroWLT{}).
+The free-text editor arm accepted three edits in two episodes and did slightly worse than the rule-based arms (FREE $-$ 0000: \PilotFreeConvSZero{}).
+FIXED did best, with no episode falling to zero passing tests, against \PilotNoevoSZeroCollapsed{} for NOEVO and \PilotFullSZeroCollapsed{} for 1111 (FIXED $-$ 1111: \PilotFixedFullSZero{}).
+On dnspython, the agent's patch broke the package at the first epoch in every arm without rollback, and FIXED kept all 1,131 tests passing. The evolving arms proposed rollback, 1111 at 19 of its 132 boundaries, but the replay never preferred it: it tied with the incumbent 15 times and scored lower 4 times.
+
+Under S5, the checked masks did not migrate.
+The verifier marked the stale incumbent invalid in both the report and the test-tool view, but each library migration repairs only one of the two, so each candidate still failed the full check and was rejected (\PilotFullSFiveStatic{} static rejections in each of 1111 and TYPED); mask 0010, which checks the test-tool view, rejected them in the same way.
+This is a consequence of the SWE-CI controller's acceptance rule, which requires a fully valid candidate, unlike the incumbent-relative rule of E2-seq (Section~\ref{sec:design}); in S7 the two changes arrive one at a time, and each single migration yields a valid harness.
+Mask 0100 checks the report view but not the tool view, so it accepted the report migration in all \PilotIReport{} episodes and had no stale read afterwards; the masks that check neither view rejected both migrations on replay ties.
+No arm replaced the test tool (\PilotToolAny{} episodes).
+The masks that did not migrate kept eight stale reads per episode, as NOEVO did, and their EvoScore did not differ from 0000 (1111 $-$ 0000: \PilotFullConvSFive{}).
+0100's migration removed the stale reads but did not raise EvoScore (0100 $-$ 0000: \PilotIConvSFive{}, \PilotIConvSFiveWLT{}).
+Its two losses, on justhtml and the second pycparser task, are trajectories that the shared cache no longer paired once its harness differed; the same justhtml drop from 303 to 200 tests occurs in S0 under 1111 without any edit, so we do not attribute it to the migration.
+
+Two contrasts against NOEVO need care.
+Evolving arms exceeded NOEVO under S5 (1111 $-$ NOEVO: \PilotFullNoevoSFive{}, \PilotFullNoevoSFiveWLT{}), but most of this difference comes from pairs in which 1111 accepted no edit: NOEVO's first programmer request already differs from that of every other arm, so its trajectories are not paired with theirs through the cache, and on the second pycparser task NOEVO fell to zero while 1111 did not.
+The difference attributable to accepted edits is the test exposure on poethepoet (+0.094 per seed) and, in S0, the localisation-context repair on pynetbox, which helped on one seed (+0.012) and was followed by two collapses on the other ($-$0.25).
+Finally, FIXED's advantage over 1111 shrank under S5 by \PilotFixedFullInter{}: FIXED fell to zero passing tests on dnspython in both seeds at the first epoch under the new contract and on one seed of the first pycparser task, which it had not done under S0; why its runtime adaptation did not prevent this has not been analysed.
+Taken together, the pilot does not show a maintenance benefit of modelling under S0 or S5, and it exposes the absolute acceptance rule as the reason the checked arms could not follow a combined shift.
 
 \begin{table}[t]
 \caption{Fixture demonstration with a deterministic scripted model (fixture measurements, not benchmark results)}\label{tab:fixture}
@@ -200,16 +238,23 @@ Three cost components are measurable at this draft.
 \item \textbf{Per usable change, checked editing is cheaper.} Per correct and valid deployed change, DSL-C needed about one tenth of its \SeqRthreeDSLCTokens{}k tokens. The unchecked arms produced no such change at any cost.
 \item \textbf{Richer harnesses cost programmer tokens.} In the live probes, FIXED spent \LiveFixedTokenRatioMin{}--\LiveFixedTokenRatioMax{} times NOEVO's tokens, because it reads more context and validates more often.
 \end{itemize}
+\begin{itemize}
+\item \textbf{In the pilot, evolution cost more than the programmer.} Under S0 every evolving arm spent \PilotFullSZeroEvoTok{}k evolution tokens per episode on proposals and replays, against \PilotFullSZeroProgTok{}k programmer tokens, for five accepted edits in 22 episodes. FIXED spent \PilotFixedSZeroProgTok{}k programmer tokens and no evolution tokens and scored highest; NOEVO spent \PilotNoevoSZeroProgTok{}k.
+\item \textbf{At equal maintenance quality, static rejection halves the evolution cost.} Under S5, 1111 and 0000 reached the same EvoScore (Table~\ref{tab:pilotcontrasts}). Because 1111 rejected the migrations statically before any replay, it spent \PilotFullSFiveEvoTok{}k evolution tokens and \PilotFullSFiveReplay{}~s of replay per episode, against \PilotConvSFiveEvoTok{}k and \PilotConvSFiveReplay{}~s for 0000. A full check took \PilotFullSFiveCheck{}~ms per episode in total, against \PilotConvSFiveCheck{}~ms for the conventional shape checks. Here the saving bought no benefit, because the rejected migrations were the ones the harness needed.
+\end{itemize}
 The construction cost is one-off: the model-driven layer roughly doubles the code base of an evolving harness.
-\awaiting{costs at equal maintenance quality from the confirmatory runs}
 
 \subsection{RQ4: views}
 Across all \MatrixTenMasks{} ten-bit masks, every applicable check passes on every valid harness (\MatrixTenFailures{} false alarms).
 Table~\ref{tab:marginal} and Fig.~\ref{fig:matrix} show the mean change in detected faults when a single component is modelled.
 Detection grows with the number of checked components, but slowly at first: the median mask detects no seeded fault with five or fewer checked components, one with six, seven with nine and all 11 with all ten (Fig.~\ref{fig:matrix}a).
 The strategy component adds no detection, because no seeded fault involves a strategy.
-Whether the structural ranking of views carries over to task outcomes requires the 16-cell factorial on live trajectories, which has not been performed.
-\awaiting{16-cell factorial on live trajectories}
+The pilot ran six of the sixteen masks on live trajectories: none (0000), all (1111) and each single view (1000, 0100, 0010, 0001).
+Under S0 the six masks produced identical trajectories, because they accepted the same edits, so no view had a measurable effect on task outcomes.
+Under S5 the masks split by the views they check: those checking the test-tool view (1111, TYPED, 0010) rejected the migrations statically, the one checking only the report view (0100) accepted the report migration, and those checking neither (0000, 1000, 0001) rejected them on replay ties.
+Only 0100 differed in EvoScore, by \PilotIConvSFive{}, and that difference is not attributable to the migration (see RQ2).
+The structural ranking therefore did not carry over to task outcomes in the pilot, but the pilot cannot test it: with this proposer, acceptance rule and horizon, the views decided only which migrations were blocked.
+The remaining ten cells have not been run.
 
 \begin{table}[t]
 \caption{Marginal structural detection by component across 1024 masks (mean detected faults with the component modelled minus without)}\label{tab:marginal}

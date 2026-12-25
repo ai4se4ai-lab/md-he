@@ -1,0 +1,1 @@
+{"text": "```json\n{\"files\": [\"griffe/docstrings/google.py\", \"griffe/docstrings/rst.py\"]}\n```", "input_tokens": 1437, "output_tokens": 25, "model": "qwen3-coder:30b"}

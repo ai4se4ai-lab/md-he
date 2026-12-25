@@ -1,0 +1,87 @@
+{
+  "task": "systemd__mkosi__99ca14__4eba73",
+  "arm": "0100",
+  "mask": "0100",
+  "seed": 0,
+  "condition": "S5",
+  "init_pass": 235,
+  "target_pass": 246,
+  "sequence": [
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235,
+    235
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": 0.0,
+    "Resolved": 0.0,
+    "Zero_reg.": 1.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 0,
+    "tests_ever_lost": 0,
+    "ever_passed_not_final": 0
+  },
+  "running_quality": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": null,
+  "versions": [
+    {
+      "version": 0,
+      "digest": "6301686d1b3d7f7135e753a59af425de6555aba4f81864ac82084902a2e40a28",
+      "epoch": 0
+    },
+    {
+      "version": 1,
+      "digest": "c8e8fae74f8a3858c088aee9247ae5f63d2e7b6223493e0485cfd1c70bbf4379",
+      "epoch": 4,
+      "parent": "6301686d1b3d7f7135e753a59af425de6555aba4f81864ac82084902a2e40a28",
+      "intent": "ReportSchemaMigration"
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 16,
+      "tokens": 49658,
+      "test_runs": 4,
+      "tool_calls": 24,
+      "seconds": 8.118975983990822
+    },
+    "evolution": {
+      "llm_calls": 34,
+      "tokens": 94783,
+      "test_runs": 6,
+      "proposal_tokens": 0,
+      "check_seconds": 0.018704732035985216,
+      "replay_seconds": 116.25349589608959,
+      "candidates": 6,
+      "rejected_static": 1,
+      "rejected_conventional": 0,
+      "rejected_empirical": 4,
+      "precondition_failures": 0,
+      "accepted": 1,
+      "opportunities": 3,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 186.01541475599515,
+  "terminal": "complete"
+}

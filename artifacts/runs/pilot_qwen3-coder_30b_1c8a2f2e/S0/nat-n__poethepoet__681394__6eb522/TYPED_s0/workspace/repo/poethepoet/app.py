@@ -137,10 +137,17 @@ class PoeThePoet:
         if not task:
             return 1
 
-        if task.has_deps():
-            return self.run_task_graph(task) or 0
-        else:
-            return self.run_task(task) or 0
+        try:
+            if task.has_deps():
+                return self.run_task_graph(task) or 0
+            else:
+                return self.run_task(task) or 0
+        except SystemExit as e:
+            # Re-raise SystemExit to maintain proper exit codes
+            raise
+        except Exception:
+            # For any other exceptions, return error code
+            return 1
 
     @property
     def task_specs(self):
@@ -163,7 +170,9 @@ class PoeThePoet:
 
         task_name = task[0]
         if task_name not in self.config.task_names:
-            self.print_help(error=PoeException(f"Unrecognised task {task_name!r}"))
+            self.ui.print_error(
+                error=PoeException(f"Unrecognized task {task_name!r}")
+            )
             return None
 
         if task_name.startswith("_") and not allow_hidden:

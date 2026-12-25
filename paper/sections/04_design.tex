@@ -20,7 +20,7 @@ Further adaptations are a deterministic architect, restoration of the protected 
 
 \begin{table}[t]
 \caption{Environment parity of the arm64 rebuild. Base and reference pass counts are measured in the rebuilt containers. Parity is exact when the observed gap equals the metadata gap.}\label{tab:parity}
-\centering\scriptsize\input{generated/tables/parity}
+\centering\scriptsize\resizebox{\linewidth}{!}{\input{generated/tables/parity}}
 \end{table}
 
 \subsection{Arms and conditions}
@@ -30,7 +30,10 @@ Arm 0000 evolves a conventional Python harness with shape checks and replay.
 TYPED evolves the modelled harness with direct typed graph operations and the full verifier.
 Arm 1111 evolves the modelled harness through the rule library and the full verifier.
 The sixteen BICO masks vary which views are modelled.
-Condition S0 keeps the environment stable, and S5 changes the report schema and the test tool halfway through the horizon.
+FREE lets the programmer model rewrite the textual views from the intent, the language reference and the environment documentation, with two repairs from parser feedback and no verifier; replay decides acceptance as for every arm (deviation D22).
+Condition S0 keeps the environment stable, and S5 changes the report schema and the test tool together halfway through the horizon (from epoch 5 of 8).
+The pilot runs NOEVO, FIXED, TYPED, FREE and the masks 0000, 1111, 1000, 0100, 0010 and 0001 under S0 and S5 on the tasks with exact parity, with two seeds, evolution boundaries at epochs 2, 4 and 6, two proposals per boundary and a replay pool of two epochs.
+In every SWE-CI run, a checked arm accepts a candidate only if it passes its checks completely and strictly improves the replay utility; when the checks find the incumbent itself invalid, any candidate that passes them is preferred.
 The explanatory condition S7 stages the two changes over a horizon of 12 epochs: the report schema changes at epoch 5 and the test tool at epoch 9.
 The proposer names at most one primary intent per boundary; from the second S7 run on (deviation D21), an intent triggered by a documented environment change takes that slot before every other intent, because in the first run a recurring rollback intent displaced the triggered migrations at every boundary.
 
@@ -77,4 +80,8 @@ For each epoch it normalises the passed count relative to the base and the refer
 As an arithmetic example, with base 88, reference 96 and passed counts 88 then 92, the second epoch contributes $(92-88)/(96-88)=0.5$.
 We also count losses of individual previously passing tests, because a flat total can hide one loss and one gain.
 Primary contrasts are paired by task and seed.
-\awaiting{sample size from the pilot and the frozen analysis plan}
+We size the confirmatory run from the pilot's paired standard deviations, pooled over S0 and S5 (44 pairs), for a two-sided test at $\alpha=0.05$ with power 0.8 and a practically relevant EvoScore margin of 0.10 (0.05 in brackets).
+The planned primary contrast, 1111 $-$ 0000, had no variance in the pilot (standard deviation below 0.001), because the masks accepted the same edits, so it cannot size the study.
+The contrasts that did vary need \PilotSizeFullNoevoTen{} task--seed pairs for 1111 $-$ NOEVO (\PilotSizeFullNoevoFive{}), \PilotSizeFixedFullTen{} for FIXED $-$ 1111 (\PilotSizeFixedFullFive{}) and \PilotSizeFreeFullTen{} for FREE $-$ 1111 (\PilotSizeFreeFullFive{}).
+With 11 tasks at exact parity, the margin of 0.10 requires about three seeds per task for 1111 $-$ NOEVO and six for FIXED $-$ 1111; the margin of 0.05 would require about 11 and 22 seeds per task, respectively. The 1111 $-$ NOEVO estimate includes the variation from NOEVO's unpaired requests (Section~\ref{sec:results}).
+The analysis plan is not frozen: the pilot showed that the acceptance rule must change before the confirmatory run (Section~\ref{sec:discussion}), and the plan will be frozen with that change.

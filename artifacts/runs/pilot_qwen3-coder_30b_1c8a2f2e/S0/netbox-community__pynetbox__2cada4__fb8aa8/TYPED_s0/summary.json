@@ -1,0 +1,87 @@
+{
+  "task": "netbox-community__pynetbox__2cada4__fb8aa8",
+  "arm": "TYPED",
+  "mask": "1111",
+  "seed": 0,
+  "condition": "S0",
+  "init_pass": 11,
+  "target_pass": 265,
+  "sequence": [
+    11,
+    11,
+    11,
+    11,
+    17,
+    17,
+    17,
+    18
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": 0.012303149606299212,
+    "Resolved": 0.0,
+    "Zero_reg.": 1.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 0,
+    "tests_ever_lost": 0,
+    "ever_passed_not_final": 0
+  },
+  "running_quality": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.023622047244094488,
+    0.023622047244094488,
+    0.023622047244094488,
+    0.027559055118110236
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": null,
+  "versions": [
+    {
+      "version": 0,
+      "digest": "845d16685b0f4bc6ca6a671f1ea61ed2efb08b4c2ca5645a3aaa5db2f63f765e",
+      "epoch": 0
+    },
+    {
+      "version": 1,
+      "digest": "9edf54214965e92556b2c50fd9bca32ad17226b4b5d2b9ec86470a4665f56f4a",
+      "epoch": 2,
+      "parent": "845d16685b0f4bc6ca6a671f1ea61ed2efb08b4c2ca5645a3aaa5db2f63f765e",
+      "intent": "LocalizationContextRepair"
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 14,
+      "tokens": 57944,
+      "test_runs": 5,
+      "tool_calls": 17,
+      "seconds": 12.264963879999414
+    },
+    "evolution": {
+      "llm_calls": 34,
+      "tokens": 137220,
+      "test_runs": 11,
+      "proposal_tokens": 0,
+      "check_seconds": 0.047913792011968326,
+      "replay_seconds": 299.06318971700966,
+      "candidates": 6,
+      "rejected_static": 0,
+      "rejected_conventional": 0,
+      "rejected_empirical": 5,
+      "precondition_failures": 0,
+      "accepted": 1,
+      "opportunities": 3,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 461.8010143240026,
+  "terminal": "complete"
+}

@@ -1,0 +1,87 @@
+{
+  "task": "rthalley__dnspython__015c2b__14d120",
+  "arm": "0100",
+  "mask": "0100",
+  "seed": 0,
+  "condition": "S5",
+  "init_pass": 1131,
+  "target_pass": 1144,
+  "sequence": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "metrics": {
+    "EvoScore(\u03b3=1)": -1.0,
+    "Resolved": 0.0,
+    "Zero_reg.": 0.0,
+    "ZRR": 0.0
+  },
+  "per_test": {
+    "lost_events": 1131,
+    "tests_ever_lost": 1131,
+    "ever_passed_not_final": 1131
+  },
+  "running_quality": [
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0,
+    -1.0
+  ],
+  "ttq_epoch": null,
+  "resolved_epoch": null,
+  "hidden": null,
+  "versions": [
+    {
+      "version": 0,
+      "digest": "6301686d1b3d7f7135e753a59af425de6555aba4f81864ac82084902a2e40a28",
+      "epoch": 0
+    },
+    {
+      "version": 1,
+      "digest": "c8e8fae74f8a3858c088aee9247ae5f63d2e7b6223493e0485cfd1c70bbf4379",
+      "epoch": 4,
+      "parent": "6301686d1b3d7f7135e753a59af425de6555aba4f81864ac82084902a2e40a28",
+      "intent": "ReportSchemaMigration"
+    }
+  ],
+  "costs": {
+    "programmer": {
+      "llm_calls": 16,
+      "tokens": 46463,
+      "test_runs": 4,
+      "tool_calls": 24,
+      "seconds": 6.216233290993841
+    },
+    "evolution": {
+      "llm_calls": 34,
+      "tokens": 95910,
+      "test_runs": 6,
+      "proposal_tokens": 0,
+      "check_seconds": 0.0247164809552487,
+      "replay_seconds": 43.05043370096246,
+      "candidates": 6,
+      "rejected_static": 1,
+      "rejected_conventional": 0,
+      "rejected_empirical": 4,
+      "precondition_failures": 0,
+      "accepted": 1,
+      "opportunities": 3,
+      "migrations": 0
+    }
+  },
+  "stale_reads": 0,
+  "incompatible_writes": 0,
+  "lost_facts": 0,
+  "seconds": 67.90876176700112,
+  "terminal": "complete"
+}

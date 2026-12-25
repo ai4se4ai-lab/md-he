@@ -1,0 +1,1 @@
+{"text": "```json\n{\n  \"files\": [\n    \"src/justhtml/parser.py\",\n    \"src/justhtml/tokenizer.py\",\n    \"src/justhtml/treebuilder.py\"\n  ]\n}\n```", "input_tokens": 1295, "output_tokens": 43, "model": "qwen3-coder:30b"}

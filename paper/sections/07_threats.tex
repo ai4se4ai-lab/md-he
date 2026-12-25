@@ -11,6 +11,8 @@ FIXED includes a composite derived from smoke debugging, which favours FIXED.
 Local model serving is not bitwise deterministic, which we observed directly.
 The shared response cache removes this noise from paired contrasts, but it also means that one sampled completion per distinct request represents the model.
 Different seeds remain necessary to estimate model variance.
+In the pilot, NOEVO's requests differ from those of every other arm from the first programmer call, so contrasts against NOEVO contain sampling variation that the cache removes from the other contrasts; once two arms' harnesses differ, their trajectories also diverge by sampling, which is why we do not attribute single-pair differences to an edit without tracing it.
+The pilot's SWE-CI controller required a fully valid candidate, which differs from the incumbent-relative rule of E2-seq; its S5 results describe that controller, not the approach as E2-seq evaluates it.
 All arms share the proposer, opportunities and budgets, and the integration tests check identical deterministic replays.
 \subsection{External validity}
 Results come from small local models on Python repositories in an arm64 rebuild.
@@ -20,4 +22,5 @@ E2-seq R1--R3 use one editor model and one chain of seven requests; v4 uses thre
 The E2-seq R1--R3 seeds are repeated measures of one chain; for them we report counts only.
 For v4 we resample trajectories and pair contrasts by trajectory, but chains are treated as fixed, so the intervals do not cover other intent orders or harness families.
 The lenient parser was introduced after seeing the first v4 run; we report both runs and keep the strict run as primary.
+The pilot has 22 task--seed pairs per condition, its intervals are not adjusted for multiple comparisons, and we report them as descriptive.
 For the confirmatory runs, the analysis plan clusters by task and repository with a bootstrap, pairs contrasts by task and seed and adjusts for multiple comparisons across the primary contrasts.

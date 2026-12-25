@@ -1,0 +1,1 @@
+{"text": "{\n  \"files\": [\n    \"src/mistune/directives/toc.py\",\n    \"src/mistune/toc.py\"\n  ]\n}", "input_tokens": 1867, "output_tokens": 33, "model": "qwen3-coder:30b"}
